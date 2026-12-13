@@ -1,0 +1,37 @@
+Lean (version 4.19.0, x86_64-w64-windows-gnu, commit 6caaee842e94, Release)
+mathlib c44e0c8ee63ca166450922a373c7409c5d26b00b
+Mode isolated local build
+GeoMI.lean  exit 0  47 theorems  19 audits  SHA256 c4cc435588416097d1aa8359aa474da492712d997c8e1ba4c918cae3cd707872
+Entropy.lean  exit 0  13 theorems  0 audits  SHA256 c0f066ff35f9e92bd29ef244bb64f30e208a39561d65247b08011a6c8ed28e53
+EntropyLaws.lean  exit 0  4 theorems  2 audits  SHA256 981a23534f0b9ee426ce2233d07bf05be2a3ed0991aa1554927bf938c82ec336
+Roof.lean  exit 0  11 theorems  0 audits  SHA256 2247988e6d441687d20d4c53a9b8430698c587636ea883a73a097f1978b99a71
+Bridge.lean  exit 0  12 theorems  0 audits  SHA256 84fc5dbff1de1e830cf8686e4ce46e7cc1dc01c394a65fc4282f108a0aeaab0d
+FreeClosure.lean  exit 0  8 theorems  4 audits  SHA256 50ae28d8ca60567757e3e081498e70fff319051aa64e03cbf46335fa493494c4
+Nested.lean  exit 0  6 theorems  4 audits  SHA256 bb083a1f9cb5eab8c098765412eb57a6c3f202ec81a20dc60e82a79b8d28e2d7
+TreeGeometry.lean  exit 0  3 theorems  2 audits  SHA256 e0baca52d02e6bb1626ae54fa4076e763930a3cc784e6ea8ad48ef63e1fe4cb8
+TreeSplit.lean  exit 0  4 theorems  2 audits  SHA256 3a457ac2bf2c5519dea0a4819aaa08ed1c59be3f3af5ba3b61f7136c4d4af890
+TreeGate.lean  exit 0  17 theorems  4 audits  SHA256 a9a4752264f48ab15ea4aab0d0466e69da86a6b30b199fd7f1b30c2eabf754ec
+TreeWitness.lean  exit 0  19 theorems  7 audits  SHA256 179234050d365ad2c1ac3666549ce1649746601b9696c8e2ac8959ea8e2a132c
+TreeRouting.lean  exit 0  6 theorems  5 audits  SHA256 ca8575d331ca3c24b6f8b02ff9232dec75af9b916f76263ecc39fa71a8c279c9
+PASS  49 theorem declarations, 20 audits in five tree modules
+
+'GeoEntropy.Tree.geometry' depends on axioms: [propext, Classical.choice, Quot.sound]
+'GeoEntropy.Tree.obstruction' depends on axioms: [propext, Classical.choice, Quot.sound]
+'GeoEntropy.Tree.factors' depends on axioms: [propext, Classical.choice, Quot.sound]
+'GeoEntropy.Tree.bellman' depends on axioms: [propext, Classical.choice, Quot.sound]
+'GeoEntropy.Tree.Gate.Branch.rigid' depends on axioms: [propext, Classical.choice, Quot.sound]
+'GeoEntropy.Tree.Gate.envelope' depends on axioms: [propext, Classical.choice, Quot.sound]
+'GeoEntropy.Tree.Gate.lower' depends on axioms: [propext, Classical.choice, Quot.sound]
+'GeoEntropy.Tree.Gate.bias' depends on axioms: [propext, Classical.choice, Quot.sound]
+'GeoEntropy.Tree.Gate.allFree' depends on axioms: [propext, Classical.choice, Quot.sound]
+'GeoEntropy.Tree.Gate.gain' depends on axioms: [propext, Classical.choice, Quot.sound]
+'GeoEntropy.Tree.Gate.gap' depends on axioms: [propext, Classical.choice, Quot.sound]
+'GeoEntropy.Tree.Gate.output_direct' depends on axioms: [propext, Classical.choice, Quot.sound]
+'GeoEntropy.Tree.Gate.calibrated' depends on axioms: [propext, Classical.choice, Quot.sound]
+'GeoEntropy.Tree.Gate.detector' depends on axioms: [propext, Classical.choice, Quot.sound]
+'GeoEntropy.Tree.Gate.classification' depends on axioms: [propext, Classical.choice, Quot.sound]
+'GeoEntropy.Tree.Gate.common' depends on axioms: [propext, Classical.choice, Quot.sound]
+'GeoEntropy.Tree.Gate.decode' depends on axioms: [propext, Classical.choice, Quot.sound]
+'GeoEntropy.Tree.Gate.splice_avg' depends on axioms: [propext, Classical.choice, Quot.sound]
+'GeoEntropy.Tree.Gate.joint' depends on axioms: [propext, Classical.choice, Quot.sound]
+'GeoEntropy.Tree.Gate.raw_gap' depends on axioms: [propext, Classical.choice, Quot.sound]

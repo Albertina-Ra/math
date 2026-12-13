@@ -27,6 +27,7 @@ def main():
     group = parser.add_mutually_exclusive_group()
     group.add_argument("--gap", action="store_true", help="Check the two-scale counterexample")
     group.add_argument("--nested", action="store_true", help="Check nested prices and both block converses")
+    group.add_argument("--tree", action="store_true", help="Check the ultrametric criterion and AND test")
     args = parser.parse_args()
     gap = args.gap
     modules = (("GeoMI", "Entropy", "Roof", "Bridge", "Gap", "GapStability", "GapBlocks", "GapTV")
@@ -39,7 +40,11 @@ def main():
         modules = ("GeoMI", "Entropy", "EntropyLaws", "Roof", "Bridge", "Gap",
                    "GapStability", "GapBlocks", "GapTV", *new)
         entry, check, record = "Scalene", "Visibility.separation", "nested-verification.txt"
-    counted = set(new) if args.nested else {
+    if args.tree:
+        new = ("TreeGeometry", "TreeSplit", "TreeGate", "TreeWitness", "TreeRouting")
+        modules = ("GeoMI", "Entropy", "EntropyLaws", "Roof", "Bridge", "FreeClosure", "Nested", *new)
+        entry, check, record = "TreeRouting", "Gate.raw_gap", "tree-verification.txt"
+    counted = set(new) if args.nested or args.tree else {
         name for name in modules if (name.startswith("Gap") if gap else name != "GeoMI")
     }
     tools = ROOT / ".tools"
@@ -93,6 +98,13 @@ def main():
                     "TwoScale.Repair.Network.full_gap", "Visibility.converse")
         if not all(any(name + "'" in line for line in checks) for name in required):
             raise SystemExit("Missing nested-price audit")
+    if args.tree:
+        summary = f"PASS  {total} theorem declarations, {len(checks)} audits in five tree modules"
+        required = ("Tree.geometry", "Tree.obstruction", "Tree.factors", "Tree.bellman",
+                    "Gate.Branch.rigid", "Gate.envelope", "Gate.lower", "Gate.gap", "Gate.detector",
+                    "Gate.classification", "Gate.common", "Gate.joint")
+        if not all(any(name + "'" in line for line in checks) for name in required):
+            raise SystemExit("Missing tree audit")
     if not any(check + "'" in line for line in checks):
         raise SystemExit("Missing final audit")
     (ROOT / record).write_bytes(

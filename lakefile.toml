@@ -1,6 +1,6 @@
 name = "geomi"
 version = "1.0.0"
-defaultTargets = ["GeoMI", "Masked", "Fixed", "GeneralizedEntropy", "GapTV", "Scalene"]
+defaultTargets = ["GeoMI", "Masked", "Fixed", "GeneralizedEntropy", "GapTV", "Scalene", "TreeRouting"]
 
 [[lean_lib]]
 name = "GeoMI"
@@ -61,6 +61,21 @@ name = "CutBound"
 
 [[lean_lib]]
 name = "Scalene"
+
+[[lean_lib]]
+name = "TreeGeometry"
+
+[[lean_lib]]
+name = "TreeSplit"
+
+[[lean_lib]]
+name = "TreeGate"
+
+[[lean_lib]]
+name = "TreeWitness"
+
+[[lean_lib]]
+name = "TreeRouting"
 
 [[require]]
 name = "mathlib"

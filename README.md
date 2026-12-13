@@ -1,6 +1,23 @@
 # 几何成本与广义熵
 
-## 最新结果　尺度嵌套与接收者的可见性
+## 最新结果　四种输出就能识别超度量几何
+
+[普遍精确性的充要条件](TreeCriterion.md) · [几何判据](TreeGeometry.lean) · [分支递推](TreeSplit.lean) · [反例证书](TreeWitness.lean) · [原始源归约](TreeRouting.lean) · [核验记录](tree-verification.txt)
+
+**何时尺度嵌套对所有有限联合分布都给出真实的渐近费用？** 对非负单调长度表，要求空集和单点长度为零、不同两点有正长度、空间费率为正。此时答案是一个纯几何条件。
+
+$$
+\bigl[\ \forall P,\ \mathcal E^{\rm nest}_L(P)=\Phi_L(P)=K_{\rm tv}(P)\ \bigr]
+\ \Longleftrightarrow\
+\bigl[\ S\cap T\ne\varnothing\ \Longrightarrow\
+ L(S\cup T)=\max\{L(S),L(T)\}\ \text{对所有 }S,T\ \bigr].
+$$
+
+等价地，两点价格构成超度量，每个集合按直径计费。树上的真实费用由一个递推给出。只要几何条件失效，两个独立偏置比特和它们的逻辑与就能构造严格间隙。任意多个站点只需四种联合输出。即使每个真子集都通过所有分布的检验，全集仍可能失败。
+
+五个 Lean 模块共 49 条定理声明和 20 项公理审计，覆盖几何判据、单次分裂、偏置逻辑与的分离证书和原始源归约。整树递归实现、阈值积分与归约账单的比较及长块生成定理采用解析证明。[一般变分公式](VisibleCost.md)也已补齐支撑、连续性、软覆盖和两种极限定义等价的细节。
+
+## 尺度嵌套与接收者的可见性
 
 [嵌套链与第二个间隙](NestedEntropy.md) · [真实生成费用的变分公式](VisibleCost.md) · [三角形求值](ScaleneValue.md) · [Lean 核验记录](nested-verification.txt)
 
@@ -68,7 +85,7 @@ $$
 
 ## 本地复验
 
-广义熵部分的复验脚本使用 Python 3.10 以上的标准库。运行 `python verify_entropy.py --nested` 核验嵌套可加性和两个间隙的块下界，运行 `python verify_entropy.py --gap` 单独核验第二篇的原始模块，运行 `python verify_entropy.py` 核验第一篇。脚本检查所需的模块、Lean 版本、mathlib 提交及公理依赖，分别生成 `nested-verification.txt`、`gap-verification.txt` 和 `entropy-verification.txt`。三角形的有理区间可单独运行 `python check_scalene.py` 复验。已有本地缓存时会在临时目录重新构建，否则使用下方已初始化的 Lake 环境。
+广义熵部分的复验脚本使用 Python 3.10 以上的标准库。运行 `python verify_entropy.py --tree` 核验树判据和四结果测试，生成 `tree-verification.txt`。运行 `python check_tree.py` 穷举三、四站点的三档长度表。运行 `python verify_entropy.py --nested` 核验嵌套可加性和两个间隙的块下界，运行 `python verify_entropy.py --gap` 单独核验第二篇的原始模块，运行 `python verify_entropy.py` 核验第一篇。脚本检查所需的模块、Lean 版本、mathlib 提交及公理依赖，分别生成 `nested-verification.txt`、`gap-verification.txt` 和 `entropy-verification.txt`。三角形的有理区间可单独运行 `python check_scalene.py` 复验。已有本地缓存时会在临时目录重新构建，否则使用下方已初始化的 Lake 环境。
 
 已配置好依赖后，可以在 PowerShell 7 中复验主论文。verify.ps1 优先使用本地 .tools 下的缓存，否则使用已初始化的 Lake 项目。检查成功会刷新 verification.txt，并写入证明文件的 SHA-256。
 
@@ -90,6 +107,8 @@ lake env lean Fixed.lean
 python verify_entropy.py
 python verify_entropy.py --gap
 python verify_entropy.py --nested
+python verify_entropy.py --tree
+python check_tree.py
 python check_scalene.py
 ```
 
