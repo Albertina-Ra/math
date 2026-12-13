@@ -4,7 +4,11 @@
 
 [单点遮挡研究](Masked.md) · [补充证明](Masked.lean) · [补充验证记录](masked-verification.txt)
 
+[固定布局反演](Fixed.md) · [固定布局证明](Fixed.lean) · [Python 数值实验](fixed_demo.py) · [复验记录](fixed-verification.txt)
+
 **研究问题**　如果用直线把一组站点分开，两侧共享的信息能告诉我们多少关于整个系统的事？主论文给出几何分解，并找到了无法区分的副本与异或系统。补充研究证明，在可自由布置站点的前提下，恢复所有子集的总相关量所需的单点遮挡名单最少包含 $n-2$ 个站点（$n\ge 2$）。这个阈值只计算名单中的站点数。
+
+如果站点固定且两两不重合，改变参与观测的站点组合，也能恢复所有子集的总相关量。只关心至多三点的相互作用时，只需观测所有二点和三点子集。固定布局下，逐个遮去一个站点可能不够，见[正方形反例](Fixed.md)。
 
 这是一份中文研究札记。它讨论有限离散变量在平面上的关联，使用真实积分和任意有限类型。本文未做文献优先权认定，也未经过同行评议。引用的两篇 OpenAI 手稿只提供问题背景。
 
@@ -22,7 +26,7 @@
 - 每个样本有正概率，零概率样本先从有限空间移除。观测以等价关系编码。独立源的输入条件是所有子族的观测类概率乘积分解。一般分布的公式无独立性假设。所有对数以自然对数除以 ln 2 转成比特。
 - 读数采用实际的勒贝格积分和角度区间积分。有限和、积分交换所需的可积性和连续性均有证明。反例从四个样本出发，以内核可归约的 decide 核对纤维大小，没有数值积分或浮点判等。
 - 宽度是主定理使用的几何量。三点半周长无附加假设。对于任意多边形，boundary 接受切边计数条件，polygon 接受投影变差条件。把一个任意平面点集自动变成满足这些条件的凸包边表，属于文中引用的经典几何步骤，未在本项目中形式化。没有验证一般张量谱、算术近似下界、物理熵或开放猜想。
-- 证明文件含 47 个 theorem 声明。文件末尾对 19 项代表性结论用 #print axioms 检查传递依赖，详见 verification.txt。数学库为 mathlib v4.19.0，提交 c44e0c8ee63ca166450922a373c7409c5d26b00b。
+- 三个证明文件合计 90 个 theorem 声明，主论文、单点遮挡和固定布局分别为 47、18 和 25 个。主论文文件末尾对 19 项代表性结论用 #print axioms 检查传递依赖，详见 verification.txt。数学库为 mathlib v4.19.0，提交 c44e0c8ee63ca166450922a373c7409c5d26b00b。
 
 ## 本地复验
 
@@ -39,11 +43,15 @@
 ```sh
 lake update
 lake exe cache get Mathlib.Analysis.SpecialFunctions.Integrals Mathlib.Tactic.Linarith Mathlib.Tactic.Ring Mathlib.Tactic.FinCases
-lake build GeoMI
+lake build
+lake env lean GeoMI.lean
 lake env lean Masked.lean
+lake env lean Fixed.lean
 ```
 
-以最后一个命令退出码 0 且审计记录中只有 propext、Classical.choice、Quot.sound 为成功标准。也可在初始化依赖后使用 PowerShell 脚本。实际本地检测走已下载工具链分支。没有在第二台电脑上重装。
+数值实验单独运行 `python fixed_demo.py`（Python 3.10 以上，无第三方依赖）。GeoMI-v1.zip 与 GeoMI-Masked.zip 是早期快照，最新的完整工作可从仓库的 Code 菜单下载。
+
+以每个 Lean 命令退出码 0 且审计记录中只有 propext、Classical.choice、Quot.sound 为成功标准。也可在初始化依赖后使用 PowerShell 脚本。实际本地检测走已下载工具链分支。没有在第二台电脑上重装。
 
 ## 重排论文
 
@@ -52,4 +60,3 @@ lake env lean Masked.lean
 ```sh
 tectonic GeoMI.tex
 ```
-

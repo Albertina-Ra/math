@@ -1,12 +1,17 @@
 name = "geomi"
 version = "1.0.0"
-defaultTargets = ["GeoMI"]
+defaultTargets = ["GeoMI", "Masked", "Fixed"]
 
 [[lean_lib]]
 name = "GeoMI"
+
+[[lean_lib]]
+name = "Masked"
+
+[[lean_lib]]
+name = "Fixed"
 
 [[require]]
 name = "mathlib"
 git = "https://github.com/leanprover-community/mathlib4.git"
 rev = "v4.19.0"
-

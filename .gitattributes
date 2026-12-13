@@ -1,0 +1,4 @@
+# Preserve exact proof bytes for the recorded SHA-256 digests.
+*.lean -text
+*.pdf binary
+*.zip binary

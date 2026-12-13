@@ -1,0 +1,27 @@
+Fixed.lean
+Lean 4.19.0, mathlib c44e0c8ee63ca166450922a373c7409c5d26b00b
+GeoMI.lean SHA256 c4cc435588416097d1aa8359aa474da492712d997c8e1ba4c918cae3cd707872
+Masked.lean SHA256 b0e5ff4066e98bb4b647eaeee768af8d0024702e0c3fdcc1c454e05d79ce441a
+Fixed.lean SHA256 e0d8d19e1c3ea91f1cf6f6addfc588770904d1285f2d31509e1be2cd502b5885
+fixed_demo.py SHA256 ccb0ddf4ed8b75089bd60244a5e1e3164df85b81ff18460c2c5438fab8862a24
+Lean exit code 0
+25 theorems, 10 audited declarations
+
+'GeoMI.Fixed.diagonal' depends on axioms: [propext, Classical.choice, Quot.sound]
+'GeoMI.Fixed.width_pos' depends on axioms: [propext, Classical.choice, Quot.sound]
+'GeoMI.Fixed.invert' depends on axioms: [propext, Classical.choice, Quot.sound]
+'GeoMI.Fixed.fixed_iff' depends on axioms: [propext, Classical.choice, Quot.sound]
+'GeoMI.Fixed.visible_iff' depends on axioms: [propext, Classical.choice, Quot.sound]
+'GeoMI.Fixed.error_identity' depends on axioms: [propext, Classical.choice, Quot.sound]
+'GeoMI.Fixed.local_iff' depends on axioms: [propext, Classical.choice, Quot.sound]
+'GeoMI.Fixed.order_iff' depends on axioms: [propext, Classical.choice, Quot.sound]
+'GeoMI.Fixed.synthesize' depends on axioms: [propext, Classical.choice, Quot.sound]
+'GeoMI.Fixed.indispensable' depends on axioms: [propext, Classical.choice, Quot.sound]
+
+Python numerical checks (not kernel proofs)
+horizontal: 16 subsets, max error 0 bits
+vertical: 16 subsets, max error 0 bits
+same full/single-deletion readings, different pair AB: 1.0 0.0
+irregular: 64 subsets, max error 8.88e-16 bits
+collinear: 64 subsets, max error 4.44e-16 bits
+parity: 16 subsets, max error 0 bits
