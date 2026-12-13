@@ -1,0 +1,911 @@
+% !TeX program = pdflatex
+% Standard pdflatex source compatible with arXiv AutoTeX.
+% The only external figure is ising-entropy-en.png.
+\documentclass[11pt,a4paper]{article}
+\usepackage{iftex}
+\ifPDFTeX
+  \usepackage[utf8]{inputenc}
+  \usepackage[T1]{fontenc}
+\fi
+\usepackage{lmodern}
+\usepackage{microtype}
+\usepackage[left=26mm,right=26mm,top=25mm,bottom=25mm,headheight=15pt,headsep=8mm,footskip=11mm]{geometry}
+\usepackage{amsmath,amssymb,array,booktabs,tikz,fancyhdr,graphicx,hyperref}
+\definecolor{ink}{HTML}{18334B}
+\definecolor{deep}{HTML}{006963}
+\definecolor{rust}{HTML}{A34A29}
+\definecolor{pale}{HTML}{E4F1EE}
+\hypersetup{
+  colorlinks=true,
+  urlcolor=deep,
+  linkcolor=deep,
+  citecolor=deep,
+  pdftitle={Geometric Costs of Shared Randomness and an Ultrametric Criterion},
+  pdfauthor={Albert Duan},
+  pdfsubject={Information Theory and Discrete Geometry},
+  pdfkeywords={common information, distributed simulation, soft covering, geometric cost, ultrametrics, independent random sources}
+}
+\pagestyle{fancy}\fancyhf{}
+\fancyhead[L]{\small\sffamily\color{ink}Geometric Costs of Shared Randomness and an Ultrametric Criterion}
+\fancyhead[R]{\footnotesize\sffamily\color{deep}GEOMETRIC ENTROPY}
+\fancyfoot[C]{\small\color{ink}\thepage}
+\renewcommand{\headrulewidth}{0.35pt}
+\makeatletter
+\renewcommand\section{\@startsection{section}{1}{0pt}{-3ex plus -.5ex minus -.2ex}{1.15ex}{\sffamily\Large\bfseries\color{ink}}}
+\renewcommand\subsection{\@startsection{subsection}{2}{0pt}{-2.2ex plus -.4ex minus -.2ex}{.8ex}{\sffamily\large\bfseries\color{deep}}}
+\makeatother
+\renewcommand{\arraystretch}{1.20}
+\setlength{\parindent}{1.5em}
+\setlength{\parskip}{2.5pt plus .6pt}
+\setlength{\emergencystretch}{2em}
+\linespread{1.15}
+\raggedbottom
+\widowpenalty=9000 \clubpenalty=9000
+\setcounter{topnumber}{2}
+\renewcommand{\topfraction}{.88}
+\renewcommand{\textfraction}{.1}
+\numberwithin{equation}{section}
+\newcounter{claim}[section]
+\renewcommand{\theclaim}{\thesection.\arabic{claim}}
+\newcommand{\claim}[2]{\par\medskip\noindent\refstepcounter{claim}{\sffamily\bfseries\color{deep}#1~\theclaim\ (#2).}\quad\ignorespaces}
+\newcommand{\lead}[1]{\par\smallskip\noindent{\sffamily\bfseries\color{ink}#1}\quad\ignorespaces}
+\newcommand{\done}{\unskip\nobreak\hfill\(\square\)\par}
+\newcommand{\E}{\mathcal E}
+\newcommand{\B}{\mathcal B}
+\newcommand{\Nes}{\mathcal E^{\mathrm{nest}}}
+\newcommand{\F}{\mathcal F}
+\newcommand{\TV}{\mathrm{TV}}
+\newcommand{\Ktv}{K_{\mathrm{tv}}}
+\newcommand{\Kex}{K_{\mathrm{ex}}}
+\newcommand{\CW}{C_{\mathrm W}}
+\newcommand{\ind}{\mathbf 1}
+\newcommand{\Ex}{\mathbb E}
+\newcommand{\R}{\mathbb R}
+\newcommand{\supp}{\operatorname{supp}}
+\newcommand{\diam}{\operatorname{diam}}
+\newcommand{\law}{\mathcal L}
+\newcommand{\kb}{k_{\mathrm B}}
+\newcommand{\sg}{S_{\mathrm G}}
+\newcommand{\sgeo}{S_{\mathrm{geo}}}
+\newcommand{\file}[1]{\texttt{\detokenize{#1}}}
+\newcommand{\doi}[1]{\href{https://doi.org/#1}{doi:\nolinkurl{#1}}}
+\newcommand{\arxiv}[1]{\href{https://arxiv.org/abs/#1}{arXiv:#1}}
+
+\begin{document}
+\setlength{\abovedisplayskip}{7pt plus 1.5pt minus 1pt}
+\setlength{\belowdisplayskip}{7pt plus 1.5pt minus 1pt}
+\thispagestyle{plain}
+
+\begin{center}
+{\sffamily\small\color{deep}Information Theory and Discrete Geometry\qquad December 14, 2026\quad Preprint}\par
+\vspace{12pt}
+{\sffamily\bfseries\fontsize{19}{24}\selectfont\color{ink}Geometric Costs of Shared Randomness\\and an Ultrametric Criterion\par}
+\vspace{10pt}
+{\large\color{ink}Albert Duan\par}
+\vspace{4pt}
+{\small\color{deep}\href{https://github.com/Albertina-Ra/math}{https://github.com/Albertina-Ra/math}\par}
+\end{center}
+
+\medskip
+\noindent{\color{deep}\sffamily\bfseries Abstract.}\quad
+We study the distributed generation of finite joint probability distributions across a finite set of sites using mutually independent random sources and local deterministic functions. Each source pays its Shannon entropy multiplied by an affine function of the spatial length of its recipient set, with private randomness charged as well. Under vanishing block total-variation distance, we prove that the minimum asymptotic cost equals a single-letter variational functional $\Phi_L(P)$ that reveals sources in decreasing order of price and charges each conditional mutual-information increment. A support-compression argument obtained by averaging sparse extreme probability vectors preserves the target output law exactly while controlling the objective uniformly, allowing source alphabets to grow arbitrarily with blocklength. The resulting functional is continuous across the entire closed probability simplex and strictly additive on independent products. For uniform distributions on finite-field linear subspaces, the optimal cost equals the minimum-weight basis cost against arbitrary nonlinear competitors, yet the full Shannon entropy vector does not determine this cost.
+
+Scale-by-scale optimization overlooks cross-scale compatibility, while nested auxiliary variables overlook recipient visibility constraints. We strictly separate these two relaxations via a three-outcome duplicated-site example and a logical-AND system on a scalene triangle, and construct a single distribution where all four hierarchy steps are simultaneously strict. For monotone length tables with strictly positive pairwise lengths and positive spatial rate, nested auxiliaries are universally exact if and only if every nonempty subset is priced by the diameter of an ultrametric. Every violation is detected by a binary system supported on at most four joint outcomes. Finally, an exact two-spin calculation clarifies why geometric entropy measures the formation cost of spatial correlations rather than thermodynamic state entropy.
+
+\smallskip
+\noindent\textbf{Keywords.}\quad Common information, distributed simulation, soft covering, geometric cost, ultrametrics, independent random sources.
+
+\vfill
+\noindent{\color{ink}\rule{\linewidth}{.4pt}}\par
+\noindent{\small\sffamily\color{ink}Main Results}\hfill
+{\small\hyperref[th:one]{Single-Letter Formula}\quad
+\hyperref[th:lin]{Minimum-Weight Basis}\quad
+\hyperref[th:strict]{Strict Hierarchy}\quad
+\hyperref[th:tree]{Ultrametric Criterion}\quad
+\hyperref[th:nogo]{Subadditivity No-Go}\quad
+\hyperref[sec:audit]{Verification Index}}
+\smallskip
+\clearpage
+
+\section{Introduction}\label{sec:intro}
+Suppose two sites separated by distance $d$ each require a fair coin flip. If their outputs must always agree, a generator can sample a single fair bit and deliver it to both sites. If their outputs must be independent, each site can draw a private bit. Classical joint Shannon entropy charges $1$ and $2$ bits, respectively. When every bit delivered across distance $d$ incurs an additional spatial fee $\lambda d$, the minimum costs become $1+\lambda d$ and $2$. With three or more sites, a single random source may serve an arbitrary subset of terminals, and the problem turns into choosing the optimal spatial scopes of shared randomness.
+
+Pricing shared indices by the geometric width of their recipient set is inspired by recent work on Euclidean geometry in the asymptotic spectrum of tensors and arithmetic tensor geometry~\cite{openaiE,openaiA}. Passing from algebraic tensors to classical probability distributions requires specifying the allowed free local operations. Writing $e_{ijk}=e_i\otimes e_j\otimes e_k$, set
+\[
+ D=e_{000}+e_{111},\quad P=e_{000}+e_{011}+e_{101}+e_{110},
+ \qquad M=\begin{pmatrix}1&1\\1&-1\end{pmatrix}.
+\]
+Direct expansion gives $M^{\otimes 3}D=2P$. Over $\R$, the matrix $M$ is invertible and the nonzero scalar $2$ can be absorbed into one local linear map. Consequently, any functional monotone under local linear restrictions must assign the same value to $D$ and $P$. Yet interpreting the supported basis labels as equiprobable classical outcomes yields joint entropies $1$ and $2$, respectively. To recover classical joint Shannon entropy in the degenerate geometric limit, such local basis changes cannot be bidirectional free operations. We therefore preserve the observation basis and restrict free local operations to local deterministic functions. The Hadamard example rules out full linear invariance without uniquely singling out this operation class; allowing free private randomness would likewise conflict with the single-site entropy normalization.
+
+\subsection{Questions and Main Results}
+Given a spatial length table and a target joint distribution, each site may read multiple independent sources and must compute its output deterministically from the sources it receives. We address three questions. First, does the asymptotic block-generation cost reduce to a single-letter variational problem? Second, what information is lost when common information is optimized separately at each spatial scale, or along a nested chain of scales? Third, for precisely which geometries does a totally ordered hierarchy of scales suffice?
+
+Section~\ref{sec:model} introduces four geometric information functionals forming a hierarchy. Section~\ref{sec:one} proves the operational identity $\Ktv=\Phi_L$ (Theorem~\ref{th:one}), and Section~\ref{sec:laws} establishes additivity, local monotonicity, geometric stability, and a tagged-mixture law. Section~\ref{sec:lin} solves uniform linear-subspace distributions exactly via minimum-weight bases and exhibits equal-entropy-vector distributions with different geometric costs. Sections~\ref{sec:copy} and~\ref{sec:and} separate the two intermediate relaxations and provide verified rational interval certificates, culminating in a single distribution where all four steps are simultaneously strict. Section~\ref{sec:tree} establishes our main classification theorem: assuming strictly positive pairwise lengths and $\lambda>0$,
+\begin{gather*}
+ \bigl[\Nes(P)=\Phi_L(P)\ \text{for all finite laws }P\bigr]\\
+ \Longleftrightarrow\
+ \bigl[L(S\cup T)=\max\{L(S),L(T)\}\ \text{whenever }S\cap T\ne\varnothing\bigr].
+\end{gather*}
+The right-hand side is purely geometric and equivalent to $L$ being the diameter function of an ultrametric. Remarkably, on the left-hand side it suffices to test binary-per-site distributions supported on at most four joint outcomes. Section~\ref{sec:limits} analyzes subadditivity failure and the boundary between spatial formation cost and thermodynamic state entropy.
+
+\subsection{Relation to Common Information and Multiterminal Simulation}
+G\'acs and K\"orner~\cite{gk} studied the common randomness extractable deterministically by two terminals, whereas Wyner~\cite{wyner} introduced the minimum rate of shared randomness required to make two variables conditionally independent. The former underlies our positive-support certificate $\B$, while the latter appears at the finest positive scale of $\E$. Multivariate extensions were studied by Liu, Xu, and Chen~\cite{liu}, and a comprehensive survey covering common information and exact simulation is given by Yu and Tan~\cite{yu}. In the Gray--Wyner network~\cite{gray}, an encoder observes a source sequence and transmits common and private descriptions; in contrast, our model has no prior external source sequence and charges all generated randomness, including private randomness. Exact common information~\cite{kumar} studies exact simulation of shared randomness; we distinguish one-shot exact ($K_1$), asymptotic exact ($\Kex$), and vanishing-total-variation ($\Ktv$) costs.
+
+Two multiterminal models are especially close to ours. Chitambar, Hsieh, and Winter~\cite{chit} studied tripartite correlation generation using one global shared resource and one pairwise resource between two parties; our model simultaneously allows all $2^{|V|}-1$ nonempty recipient subsets (including mutually incomparable subsets) and incorporates private randomness into a single weighted objective. Kurri, Prabhakaran, and Sarwate~\cite{kurri} analyzed coordination when processors access subsets of independent shared randomness assisted by a broadcast coordinator; we forbid communication altogether and purchase the global source itself as an independent random variable, since allowing a coordinator to depend on other sources alters the independence structure.
+
+Our achievability proof follows Cuff's soft-covering approach~\cite{cuff} and multi-codebook resolvability techniques for multiple-access channels~\cite{frey,frey2}, providing an explicit variance bound for any fixed number of independent sources followed by joint optimization over local functions and source laws. Cardinality bounds preserving observable distributions in finite latent-variable networks are known~\cite{rosset}, but our converse must simultaneously preserve the output law and control source-output mutual informations. Section~\ref{sec:compact} resolves both requirements by averaging random sparse extreme points.
+
+\section{Generation Model and Four-Level Geometric Entropy}\label{sec:model}
+\subsection{Resources and Pricing}
+Let $V$ be a nonempty finite set of sites, and let $X=(X_v)_{v\in V}\sim P$ take values in a finite product alphabet $\mathcal X=\prod_{v\in V}\mathcal X_v$ of size $N=|\mathcal X|$. Unless stated otherwise, logarithms are base $2$, $H$ and $I$ are measured in bits, and $h$ denotes the binary entropy function. A length table $L:2^V\to[0,\infty)$ is monotone with respect to inclusion and vanishes on the empty set and on all singletons. Put $D=L(V)$ and fix a spatial rate $\lambda\ge 0$. We usually suppress the dependence on $L$ and $\lambda$.
+
+Enumerate the $k=2^{|V|}-1$ nonempty subsets of $V$ as $S_1,\ldots,S_k$. A single-sample realization $\mathcal Y\to P$ consists of mutually independent finite random variables $Y_1,\ldots,Y_k$ and deterministic local maps $f_v$ such that
+\begin{equation}\label{eq:real}
+ X_v=f_v\bigl((Y_i)_{i:v\in S_i}\bigr),\qquad \law(X)=P,\qquad
+ J=\sum_{i=1}^k (1+\lambda L_i) H(Y_i),\quad L_i=L(S_i).
+\end{equation}
+Multiple sources sharing the same recipient set can be bundled into a tuple, and unused sources can be taken constant. In block generation of length $m$, each site computes its entire length-$m$ output block jointly from its received block sources, whose finite alphabets may grow arbitrarily with $m$. Define
+\begin{align}
+ K_1(P)&=\inf_{\mathcal Y\to P}J,\qquad
+ \Kex(P)=\inf_{m\ge 1} m^{-1} K_1(P^{\otimes m}),\label{eq:exact}\\
+ \Ktv(P)&=\inf_{\|Q_m-P^{\otimes m}\|_{\TV}\to 0}\limsup_{m\to\infty} J_m/m .
+ \label{eq:ktv}
+\end{align}
+The infimum in~\eqref{eq:ktv} ranges over sequences of block generators with output laws $Q_m$ and bills $J_m$, where $\|\cdot\|_{\TV}=\frac{1}{2}\|\cdot\|_1$. Concatenating independent exact block schemes yields subadditivity, so the infimum in~\eqref{eq:exact} is also a limit. Delivering $X$ via a single global source is always feasible.
+
+\subsection{What Bipartite Cuts Can See}
+For a planar placement $p=(p_v)_{v\in V}$ in $\R^2$, let $u_\theta=(\cos\theta,\sin\theta)$, $A_{\theta,t}=\{v:\langle p_v,u_\theta\rangle\le t\}$, and $C_H(A)=I(X_A;X_{V\setminus A})$. Define
+\[
+ \mathcal G_H(p)=\tfrac12\int_0^\pi\!\int_{\R} C_H(A_{\theta,t})\,dt\,d\theta,\qquad
+ L(S)=\tfrac12\int_0^\pi w_S(\theta)\,d\theta ,
+\]
+where $w_S(\theta)=\max_{v\in S}\langle p_v,u_\theta\rangle-\min_{v\in S}\langle p_v,u_\theta\rangle$. This normalization yields segment length for two points and half-perimeter for a triangle; for any convex polygon, traversing the boundary gives total projection variation $2w_S(\theta)$, yielding the half-perimeter formula by Cauchy's projection theorem.
+
+Conditioned on all sources crossing a cut $A$, the two sides are independent, so $C_H(A)$ is at most the sum of entropies of crossing sources. A source on $S$ crosses the line $A_{\theta,t}$ precisely on a $t$-interval of length $w_S(\theta)$. Integrating over $(\theta,t)$ and bounding $H(P)$ by total source entropy gives $H(P)+\lambda\mathcal G_H(p)\le K_1(P)$. Applying the same bound to block generators and using the marginal entropy continuity of Section~\ref{sec:converse} extends this lower bound to $\Ktv$ since there are finitely many cuts. This cut bound and the scale-based lower bounds below are valid separately and cannot be summed. Note that the uniform copy and even-parity laws of Section~\ref{sec:intro} both have $C_H(A)=1$ bit on every nontrivial cut, hence identical $\mathcal G_H(p)$ for all placements $p$. Section~\ref{sec:lin} exhibits an even stronger pair of laws sharing all subset Shannon entropies.
+
+\subsection{From Support Components to Visible Sources}
+At scale $0<r\le D$, call sources with $L_i<r$ \emph{cheap}, let $\F_r$ be the set of laws on $\mathcal X$ generable using only cheap sources, and let $U_r=(Y_i:L_i\ge r)$ denote the tuple of expensive sources. By independence,
+\begin{equation}\label{eq:layer}
+ J=H(Y_{[k]})+\lambda\int_0^D H(U_r)\,dr .
+\end{equation}
+Let $0=r_0<r_1<\cdots<r_m=D$ list all distinct positive values of $L$, with $\delta_j=r_j-r_{j-1}$ (here $m$ denotes the number of distinct positive scales). Each integrand is constant on $(r_{j-1},r_j]$, and when $D=0$ the integral vanishes.
+
+\lead{Level 1: Support components.}
+On $\supp P$, place an edge between two outcomes if they differ only on some subset $S$ with $L(S)<r$. Let $Z_r$ index the connected component of $X$, and define
+\begin{equation}\label{eq:B}
+ \B(P)=H(P)+\lambda\int_0^D H(Z_r)\,dr .
+\end{equation}
+
+\lead{Level 2: Scale-by-scale common information.}
+Optimize a finite auxiliary variable separately at each threshold:
+\begin{equation}\label{eq:W}
+ W_r(P)=\inf_{U:\,P_{X|u}\in\F_r} I(X;U),\qquad
+ \E(P)=H(P)+\lambda\int_0^D W_r(P)\,dr .
+\end{equation}
+The constraint applies only to positive-probability branches $u$, and the cheap realization inside branch $u$ may depend on $u$. For any $g:\mathcal X\to\R$ satisfying $\Ex_Q g\ge H(Q)$ for all $Q\in\F_r$, we have $W_r(P)\ge H(P)-\Ex_P g$; taking the supremum over all such affine majorants attains equality, since $H(P)-W_r(P)$ is the upper concave envelope of $\{(Q,H(Q)):Q\in\F_r\}$, and any point strictly above this compact convex hull can be strictly separated by a hyperplane (with any additive constant absorbed into $g$).
+
+\lead{Level 3: Nested common information.}
+Take finite auxiliary variables $U_1,\ldots,U_m$ on a common probability space with $X\sim P$ such that $U_{j+1}$ is a deterministic function of $U_j$ and $P_{X|U_j=u}\in\F_{r_j}$ for all positive-probability $u$. Define
+\begin{equation}\label{eq:nest}
+ \Nes(P)=H(P)+\lambda\inf_{\text{feasible chains}}\sum_{j=1}^m\delta_j I(X;U_j).
+\end{equation}
+Equivalently, in a coarse-to-fine probability tree, recording ancestor labels in each child enforces the deterministic relation. Refining an interval on which $\F_r$ is constant leaves $\Nes(P)$ unchanged (duplicate labels in one direction; retain the minimum-mutual-information label on that segment in the reverse direction).
+
+\lead{Level 4: Actual source visibility.}
+Order recipient subsets so that $L_1\ge\cdots\ge L_k$, set $w_i=1+\lambda L_i$, and write $Y_{<i}=(Y_1,\ldots,Y_{i-1})$. For any realization $\mathcal Y\to P$, set
+\begin{equation}\label{eq:phi}
+ \begin{aligned}
+ C_L(\mathcal Y)&=\sum_{i=1}^k w_i I(X;Y_i\mid Y_{<i})
+ = H(P)+\lambda\int_0^D I(X;U_r)\,dr,\\
+ \Phi_L(P)&=\inf_{\mathcal Y\to P} C_L(\mathcal Y).
+ \end{aligned}
+\end{equation}
+The equality follows from the chain rule and $H(X\mid Y_{[k]})=0$, and is invariant to tie-breaking among equal-length subsets. Crucially, the tuples $U_r$ must arise from one common realization: sites that do not receive an expensive source cannot alter their local functions as that source varies.
+
+\claim{Proposition}{Hierarchy and Attainment}\label{th:hier}
+For every distribution $P$,
+\begin{equation}\label{eq:hier}
+ H(P)\le\B(P)\le\E(P)\le\Nes(P)\le\Phi_L(P)\le(1+\lambda D)H(P).
+\end{equation}
+Moreover, the infima defining $\E$ and $\Nes$ are attained, and both functionals are continuous on the probability simplex $\Delta(\mathcal X)$.
+
+\lead{Proof.}
+Every positive-weight conditional branch lies in $\supp P$. The positive support of independent cheap sources is a Cartesian product, so any two input tuples are connected by changing one cheap source at a time, each step changing $X$ only on a subset of length $<r$. Hence each conditional branch lies inside a single connected component, so $Z_r$ is determined by both $X$ and $U$, giving $H(Z_r)\le W_r$. Every nested chain is feasible layer by layer; every actual realization yields a feasible nested chain via $U_r=(Y_i:L_i\ge r)$ because remaining sources stay mutually independent given $U_r$; and a single global source gives the rightmost bound.
+
+Fixing all sources except one and all decoding maps, varying that source's distribution moves the output within the convex hull of its conditional output laws. By Carath\'eodory's theorem, reducing each source sequentially to at most $N$ symbols preserves the output law. Since finitely many decoding-function tuples exist on fixed finite alphabets, each $\F_r$ is compact. For a nested tree, retaining at each node the child distribution and one scalar subtree reward shows by Carath\'eodory's theorem that at most $N+1$ children per node suffice (padding with zero-weight duplicates of positive-weight nodes). Since mixture constraints and membership in $\F_r$ are closed, the supremum of weighted conditional entropies is attained and upper semicontinuous in the root law $P$.
+
+Conversely, if $P_n\to P$, set $\alpha_n=\min_{P(x)>0}P_n(x)/P(x)\to 1$. Mixing the optimal tree for $P$ at weight $\alpha_n$ with point-mass trees for the remaining mass yields a reward at least $\alpha_n$ times that of $P$, proving lower semicontinuity. The single-scale case $\E$ is a special case.\done
+
+\section{From Block Cost to a Single-Letter Variational Problem}\label{sec:one}
+
+\claim{Theorem}{Single-Letter Formula}\label{th:one}
+For any nonempty finite site set $V$, finite alphabet $\mathcal X$, monotone length table $L$, and $\lambda\ge 0$,
+\begin{equation}\label{eq:oper}
+ \boxed{\displaystyle \inf\liminf_{m\to\infty}\frac{J_m}{m}=\Ktv(P)=\Phi_L(P)
+ \ \le\ \Kex(P)\ \le\ K_1(P),}
+\end{equation}
+where both asymptotic infima range over all block-generator sequences satisfying $\|Q_m-P^{\otimes m}\|_{\TV}\to 0$, with no growth restriction on block source alphabets. Furthermore, $\Phi_L$ is continuous on the entire closed probability simplex $\Delta(\mathcal X)$. Combining with Proposition~\ref{th:hier} yields
+\[
+ H\le\B\le\E\le\Nes\le\Phi_L=\Ktv\le\Kex\le K_1 .
+\]
+Corollary~\ref{th:strict} gives a single distribution on which the first four inequalities are simultaneously strict; we make no general claim of strictness for the last two inequalities.
+
+\subsection{Rate Allocation for a Fixed Realization}
+Fix a realization $\mathcal Y\to P$ and write $I_F=I(X;Y_F)$ for $F\subseteq[k]$. Consider the contra-polymatroid
+\begin{equation}\label{eq:poly}
+ \sum_{i\in F} R_i\ge I_F\qquad(\varnothing\ne F\subseteq[k]).
+\end{equation}
+Set $r_i=I(X;Y_i\mid Y_{<i})$. By independence of the sources, whenever $A\subseteq B$ and $i\notin B$,
+\[
+ I(X;Y_i\mid Y_A)=H(Y_i)-H(Y_i\mid X,Y_A)\le I(X;Y_i\mid Y_B).
+\]
+Summing along the indices of $F$ in increasing order shows that $r$ satisfies~\eqref{eq:poly}, with equality on every prefix $\{1,\ldots,i\}$. Putting $w_{k+1}=0$ and multiplying the $i$-th prefix constraint by $w_i-w_{i+1}\ge 0$ shows that $r$ minimizes $\sum_{i=1}^k w_i R_i$ over~\eqref{eq:poly}, with $\sum_{i=1}^k r_i=H(P)$. Note that~\eqref{eq:poly} depends on the chosen realization and cannot be imposed across competing realizations.
+
+\subsection{Multi-Codebook Soft Covering}\label{sec:cover}
+Fix $\eta>0$. For each $i\in[k]$, independently draw a codebook of $M_i=\lceil 2^{m(r_i+2\eta)}\rceil$ codewords i.i.d.\ from $P_{Y_i}^{\otimes m}$, mutually independent across $i$. At runtime, deliver only the $i$-th independent uniform index to $S_i$; each site looks up its received codewords and applies the single-letter function~\eqref{eq:real} coordinatewise. The random codebook is used solely to prove existence of a deterministic codebook design.
+
+Write $p=P^{\otimes m}$, and let $W(x\mid y)\in\{0,1\}$ denote the deterministic block output kernel. For $p(x)>0$, define
+\[
+ Z(x,y)=\frac{W(x\mid y)}{p(x)},\qquad
+ Z_F(x,y_F)=\Ex_{Y_{F^c}} Z(x,Y),
+\]
+where $Y=(Y_1,\ldots,Y_k)$ temporarily denotes an i.i.d.\ length-$m$ input block drawn from $\prod_i P_{Y_i}^{\otimes m}$. For each $x$ with $p(x)>0$, $\Ex_Y Z(x,Y)=1$, and the codebook output almost surely stays inside $\supp p$. Define the truncated function $\widetilde Z$ by zeroing out $Z$ whenever $Z_F>2^{m(I_F+\eta)}$ for at least one nonempty $F\subseteq[k]$, and set
+\[
+ e_m=\sum_{p(x)>0} p(x)\,\Ex_Y[Z-\widetilde Z].
+\]
+Under the joint law of $(X^m,Y)$, $e_m$ is precisely the probability that at least one threshold is violated. On the finite joint positive support, $\log Z_F$ is a sum of $m$ i.i.d.\ bounded information densities with mean $m I_F$. By the weak law of large numbers and a union bound over the $2^k-1$ nonempty subsets $F$, $e_m\to 0$ as $m\to\infty$.
+
+Fix $x$ with $p(x)>0$ and let $T_x$ be the average of $\widetilde Z$ over all codeword index tuples. Partition ordered pairs of index tuples by their exact agreement set $F\subseteq[k]$. When $F=\varnothing$, the two terms are independent and have zero covariance. When $F\ne\varnothing$, conditioned on the shared codewords $Y_F$, the two terms are independent (or constant when $F=[k]$) with common conditional mean $b(Y_F)$ satisfying
+\[
+ 0\le b\le Z_F\,\ind_{\{Z_F\le 2^{m(I_F+\eta)}\}},\qquad \Ex b\le 1.
+\]
+Hence $\Ex b^2\le 2^{m(I_F+\eta)}$. The fraction of ordered pairs agreeing exactly on $F$ is at most $\prod_{i\in F}M_i^{-1}$, so by~\eqref{eq:poly} and $|F|\ge 1$,
+\[
+ \operatorname{Var}(T_x)\le
+ \sum_{F\ne\varnothing} 2^{m(I_F+\eta)}\prod_{i\in F}M_i^{-1}
+ \le (2^k-1)2^{-m\eta}.
+\]
+The untruncated average is the density of the random codebook's output law $Q_m$ relative to $p$. Splitting $|Q_m/p-1|$ into truncation loss, centered fluctuation, and truncation bias gives
+\[
+ \Ex\|Q_m-p\|_1\le 2e_m+\sqrt{(2^k-1)2^{-m\eta}}.
+\]
+Thus for each $m$ there exists a deterministic codebook achieving error at most the right-hand side. Since $2^{m(r_i+2\eta)}>1$, we have $M_i<2^{m(r_i+2\eta)+1}$, so the normalized entropy of the $i$-th uniform index is at most $r_i+2\eta+1/m$. Taking the infimum over sequences, letting $\eta\downarrow 0$, and optimizing over realizations yields $\Ktv\le\Phi_L$.
+
+\subsection{Support Compression via Averages of Sparse Distributions}\label{sec:compact}
+The single Carath\'eodory reduction of Section~\ref{sec:model} preserves the output law $P$ but can significantly change the objective~\eqref{eq:phi}. This is a genuine obstacle for the converse because block source alphabets have no uniform size bound.
+
+\claim{Lemma}{Uniform Support Compression}\label{th:sparse}
+For any positive integer $B$, let $\Phi_{L,B}(P)$ denote the infimum of $C_L(\mathcal Y)$ restricted to realizations in which every source takes at most $BN$ values. There exists $\epsilon_B\to 0$, depending only on $N$ and $B$, such that for every distribution $P\in\Delta(\mathcal X)$,
+\begin{equation}\label{eq:support}
+ 0\le \Phi_{L,B}(P)-\Phi_L(P)\le k\lambda D\,\epsilon_B .
+\end{equation}
+
+\lead{Proof.}
+Fix a realization $\mathcal Y\to P$ and an index $i\in[k]$. Hold all other source distributions and all local functions fixed, and let $Q_y\in\Delta(\mathcal X)$ denote the output law when $Y_i=y$. The distribution $p_i$ lies in the polytope
+\[
+ \mathcal P_i=\Bigl\{q\ge 0:\ \sum_y q(y)Q_y=P\Bigr\}.
+\]
+Summing over $x$ shows that $\sum_y q(y)=1$ is automatic. Every extreme point of $\mathcal P_i$ has support size at most $N$; otherwise the vectors $\{Q_y\}$ on its support would be linearly dependent, permitting small bidirectional perturbations inside $\mathcal P_i$. Express $p_i=\sum_\ell a_\ell e^{(\ell)}$ as a convex combination of extreme points with strictly positive weights $a_\ell$. By nonnegativity, $\supp e^{(\ell)}\subseteq\supp p_i$, so replacing $p_i$ introduces no new positive-probability conditioning events.
+
+Draw $B$ extreme points independently according to $(a_\ell)$ and set $p_i'$ to be their arithmetic average. Every realization of $p_i'$ preserves $P$ exactly, has support size at most $BN$, and satisfies $\Ex p_i'=p_i$. For any subset $F\subseteq[k]$:
+\begin{itemize}
+\setlength{\itemsep}{1pt}
+\item If $i\in F$, then $H(X\mid Y_F)$ is affine (linear) in $p_i$ by independence of the sources, so $\Ex[I'_F]=I_F$.
+\item If $i\notin F$, the distribution of $Y_F$ is unchanged. Fix any $y_F$ with positive mass; the new conditional output law $q'$ of $X$ given $Y_F=y_F$ is the average of $B$ i.i.d.\ probability vectors in $\Delta(\mathcal X)$ with mean equal to the original conditional law $q$. Since every probability vector has squared Euclidean norm at most $1$,
+\[
+ \sum_x\operatorname{Var}\bigl(q'(x)\bigr)\le B^{-1},\qquad
+ \Ex\|q'-q\|_1\le\sqrt{N/B}.
+\]
+\end{itemize}
+Set $\tau=(N/B)^{1/4}$ and let $\omega_N$ be the modulus of continuity of Shannon entropy on $\Delta(\mathcal X)$ with respect to $\ell^1$ distance. By uniform continuity of $H$ on the compact simplex, $\omega_N(\tau)\to 0$ as $B\to\infty$. Splitting according to $\|q'-q\|_1\le\tau$ and applying Markov's inequality gives
+\[
+ \Ex|H(q')-H(q)|\le\omega_N(\tau)+\tau\log N=:\epsilon_B .
+\]
+Averaging over $y_F$ and integrating over $r\in(0,D]$ in~\eqref{eq:phi}, the expected cost increase from replacing $p_i$ by $p_i'$ is at most $\lambda D\,\epsilon_B$. Hence there exists a deterministic replacement within this bound. Applying the step sequentially to all $k$ sources and taking the infimum over initial realizations yields~\eqref{eq:support}. Random sampling is used purely to select a deterministic probability table and adds no shared randomness to the protocol.\done
+
+\lead{Continuity of $\Phi_L$.}
+For every $P$ and any sequence $P_n\to P$, generating $X\sim P_n$ via the global source uses at most $N\le BN$ symbols, so the $B$-restricted feasible set is always nonempty. Padding alphabets to size $BN$, there are finitely many local function tuples, source distributions lie in a compact product simplex, the output constraint is closed, and the objective is a continuous linear combination of joint entropies. Hence the minimum $\Phi_{L,B}(P_n)$ is attained; extracting a subsequence along the $\liminf$ with constant function tuple and convergent source laws shows that the limit is feasible for $P$, proving lower semicontinuity of $\Phi_{L,B}$. Uniform convergence~\eqref{eq:support} then gives lower semicontinuity of $\Phi_L$.
+
+For upper semicontinuity, write $P_n=\alpha_n P+(1-\alpha_n)R_n$ with $\alpha_n=\min_{P(x)>0}P_n(x)/P(x)\to 1$. Place an independent selection coin $C\sim\mathrm{Bern}(\alpha_n)$ inside the global source $Y_V$ and prepare independent realizations of $P$ and $R_n$ across all recipient subsets, letting sites select the branch indicated by $C$. Given $C$, the unused branch sources are independent of the output. Applying the chain rule to the base entropy and each positive threshold, with $w_*=1+\lambda D$, yields
+\[
+ \Phi_L(P_n)\le w_* h(\alpha_n)+\alpha_n\Phi_L(P)+(1-\alpha_n)w_*\log N .
+\]
+Thus $\Phi_L$ is continuous on $\Delta(\mathcal X)$. Note that~\eqref{eq:support} provides arbitrarily accurate finite-alphabet approximations without claiming attainment of $\Phi_L$ at a fixed finite alphabet size.
+
+\subsection{Single-Letter Converse for Arbitrary Block Generators}\label{sec:converse}
+Consider any block generator of length $m$ with joint output law $Q$ and time-coordinate marginals $Q_1,\ldots,Q_m$. Put $T(Q)=\sum_{j=1}^m H(Q_j)-H(Q)$. By subadditivity of conditional entropy, any expensive-source tuple $U=U_r$ satisfies
+\[
+ H(U)\ge I(X^m;U)\ge\sum_{j=1}^m I(X_j;U)-T(Q).
+\]
+Composing each site's block map with the $j$-th coordinate projection while keeping all block sources yields a valid single-sample realization of $Q_j$ simultaneously for every threshold $r$. By~\eqref{eq:layer} and $H(Y_{[k]})\ge H(Q)$,
+\begin{equation}\label{eq:block}
+ J_m\ge \sum_{j=1}^m\Phi_L(Q_j)-(1+\lambda D)T(Q).
+\end{equation}
+Let $\varepsilon_m=\|Q-P^{\otimes m}\|_{\TV}\to 0$. Marginalization gives $\|Q_j-P\|_{\TV}\le\varepsilon_m$ for every $j$. Decompose
+\[
+ T(Q)=\sum_{j=1}^m\bigl(H(Q_j)-H(P)\bigr)+\bigl(mH(P)-H(Q)\bigr).
+\]
+Under a maximal coupling of two distributions on an alphabet $\mathcal A$ with mismatch probability $e$, conditioning on the mismatch indicator bounds the entropy difference by $h(e)+e\log|\mathcal A|$. For $\varepsilon_m\le 1/2$,
+\[
+ \begin{aligned}
+ \Bigl|\sum_{j=1}^m\bigl(H(Q_j)-H(P)\bigr)\Bigr|&\le m\bigl[h(\varepsilon_m)+\varepsilon_m\log N\bigr]=o(m),\\
+ |H(Q)-mH(P)|&\le h(\varepsilon_m)+\varepsilon_m m\log N=o(m).
+ \end{aligned}
+\]
+For any $\eta>0$, lower semicontinuity of $\Phi_L$ at $P$ provides a TV-neighborhood of $P$ on which $\Phi_L\ge\Phi_L(P)-\eta$; for large $m$, every $Q_j$ lies in this neighborhood. Dividing~\eqref{eq:block} by $m$, taking $\liminf_{m\to\infty}$, and letting $\eta\downarrow 0$ yields $\liminf_{m\to\infty} J_m/m\ge\Phi_L(P)$. Combined with Section~\ref{sec:cover} and~\eqref{eq:exact}, this proves Theorem~\ref{th:one}. (The normalized cost along a single sequence may still oscillate.)\done
+
+\clearpage
+\section{Algebraic Laws and Geometric Calibration}\label{sec:laws}
+
+\claim{Theorem}{Products, Local Processing, and Tagged Mixtures}\label{th:laws}
+For every $F\in\{\B,\E,\Nes,\Phi_L\}$, pairing two independent systems site-by-site on the same site set satisfies $F(P\otimes Q)=F(P)+F(Q)$. Applying any site-wise deterministic map does not increase $F$. Moreover, if every site can deterministically read a common branch label $B$ with $\Pr(B=b)=v_b$ and conditional branch law $P_b$, then
+\begin{equation}\label{eq:flag}
+ F\Bigl(\bigoplus_b v_b P_b\Bigr)=(1+\lambda D)H(v)+\sum_b v_b F(P_b).
+\end{equation}
+
+\lead{Proof.}
+On an independent product, the positive-support connected components are the Cartesian products of the factor components: paths project coordinatewise, and conversely one may move one coordinate at a time. For $\E,\Nes,\Phi_L$, pairing independent realizations or auxiliary chains across recipient sets or layers gives subadditivity. Conversely, projecting any joint realization or chain onto the two factors preserves feasibility and nesting, and for independent $X,X'$,
+\[
+ I(X,X';U)=I(X;U)+I(X';U)+I(X;X'\mid U),
+\]
+giving superadditivity. Site-wise deterministic maps send allowed paths to allowed paths (so new components are coarsenings of old ones) and preserve free and actual realizations; data processing and monotonicity of joint entropy then imply monotonicity of $F$.
+
+For $0<r\le D$, no cheap source reaches all of $V$. Changing one cheap source leaves at least one site---and hence the common label $B$---unchanged; stepping coordinatewise across the product support shows that $B$ is constant on every free conditional branch and every support component. For an actual realization, fixing the global source $Y_V$ and stepping through all remaining sources shows that $B$ depends only on $Y_V$, so conditioned on $B$ the sources remain mutually independent and every expensive tuple $U_r$ determines $B$. The chain rule yields the lower bound in~\eqref{eq:flag}. Conversely, placing $B$ in $Y_V$ and preparing independent branch realizations selected by $B$ achieves equality, since unused sources drop out of conditional mutual information. When $D=0$,~\eqref{eq:flag} reduces to the grouping axiom of Shannon entropy.\done
+
+\lead{Calibration and Stability.}
+Independent sites are generated exactly by private sources, and as $\lambda D\to 0$,~\eqref{eq:hier} recovers $H(P)$. Adding independent private coins preserves monotonicity of $\Phi_L-H$ while possibly increasing $H$. Deleting sites restricts recipient subsets by intersection; adding or removing constant sites leaves the cost unchanged.
+
+For any fixed realization, the corner rate vector $r$ of~\eqref{eq:poly} sums to $H(P)$. Evaluating a second length table $L'$ at the $L$-optimal rate vector $r$ (which minimizes $\sum w'_i R_i$ over~\eqref{eq:poly} only up to an upper bound), swapping $L$ and $L'$, and taking infima yields the Lipschitz bound
+\[
+ |\Phi_L(P)-\Phi_{L'}(P)|\le \lambda H(P)\|L-L'\|_\infty ,
+\]
+together with coordinatewise monotonicity in $L$. Under Euclidean mean width, $\Phi_L$ is rigid-motion invariant and scaling space by $s$ scales $\lambda$ by $s$. Optimizing~\eqref{eq:flag} over $v$ via Gibbs' inequality gives $w_*\log\sum_b 2^{F(P_b)/w_*}$, providing an additive structure for tagged sums without implying concavity for unlabeled mixtures.
+
+\section{Uniform Linear Laws and Limitations of the Entropy Vector}\label{sec:lin}
+
+\claim{Theorem}{Minimum-Weight Basis}\label{th:lin}
+Let $C\le\bigoplus_{v\in V}\mathbb F_q^{m_v}$ be a $k_0$-dimensional linear subspace over $\mathbb F_q$, and let $P$ be the uniform law on $C$. Write $\ell(x)=L(\{v:x_v\ne 0\})$ for $x\in C$. Then
+\begin{equation}\label{eq:basis}
+ \begin{aligned}
+ \B(P)=\E(P)=\Nes(P)&=\Phi_L(P)=\Ktv(P)=\Kex(P)=K_1(P)\\
+ &=\left(k_0+\lambda\min_{\mathcal A\text{ basis of }C}\sum_{x\in\mathcal A}\ell(x)\right)\log q .
+ \end{aligned}
+\end{equation}
+Competing generators may use arbitrary nonlinear local maps and non-uniform finite sources.
+
+\lead{Proof.}
+Let $C_{<r}$ be the linear span of all $x\in C$ with $\ell(x)<r$. Every cheap step changes the codeword by an element of this generating set, and conversely adding scalar multiples one term at a time traces a cheap path because scalar multiplication does not enlarge supports. Thus the connected components of $Z_r$ are precisely the cosets of $C_{<r}$, and uniformity gives $H(Z_r)=(k_0-\dim C_{<r})\log q$.
+
+Scanning nonzero codewords in nondecreasing order of $\ell(x)$ and greedily selecting vectors that increase rank produces, below every threshold $r$, a basis of $C_{<r}$; no basis can contain more vectors of length $<r$. By the Rado--Edmonds greedy theorem~\cite{rado,edmonds} for linear matroids, layer-by-layer integration yields
+\[
+ \min_{\mathcal A}\sum_{x\in\mathcal A}\ell(x)=\int_0^D (k_0-\dim C_{<r})\,dr .
+\]
+Assigning an independent uniform $\mathbb F_q$-element to each selected basis vector and delivering it to its support generates $P$ via local linear combinations at exact one-shot cost $\B(P)$. Combining~\eqref{eq:hier} and Theorem~\ref{th:one} collapses all seven quantities.\done
+
+\lead{Copy and Parity.}
+The binary all-copy subspace is spanned by the all-ones vector and costs $1+\lambda D$. For the zero-sum parity code $\sum_v x_v=0$, connect pairs of sites with $L(\{u,v\})<r$. Every cheap parity codeword has support inside a single connected component of this graph, and edge-difference vectors span each component's zero-sum subspace. Hence the minimum-weight basis is given by a minimum spanning tree (MST) of pairwise lengths, costing $|V|-1+\lambda\,\mathrm{MST}$ bits. On a triangle with sides $a\le b\le c$, parity exceeds copy in spatial cost by $\lambda(a+b-c)/2$.
+
+\claim{Corollary}{Equal Entropy Vectors Can Have Different Geometric Costs}\label{th:vector}
+Take a non-degenerate planar triangle with edge lengths $a,b,c$ on edges $12,23,31$, where $c$ is longest and $D=(a+b+c)/2$. Let $u,v,w$ be independent fair bits, and consider the following two three-site systems:
+\begin{center}
+\begin{tabular}{lccc}
+\toprule
+System & Site 1 & Site 2 & Site 3\\
+\midrule
+$T$ (one bit per edge) & $(u,w)$ & $(u,v)$ & $(v,w)$\\
+$F$ (common bit plus parity) & $(u,v)$ & $(u,v\oplus w)$ & $(u,w)$\\
+\bottomrule
+\end{tabular}
+\end{center}
+Each single site has entropy $2$, and every pair of sites recovers all three bits; thus all $2^3$ subset Shannon entropies coincide for $T$ and $F$. In $T$, flipping any bit changes both endpoints of its edge, so $C_{<r}$ is spanned by cheap edges; in $F$, flipping $u$ changes all three sites while $(v,w)$ form a parity code. By Theorem~\ref{th:lin},
+\[
+ \Phi_L(T)=3+\lambda(a+b+c),\qquad \Phi_L(F)=3+\lambda(a+b+D).
+\]
+Their difference is $\lambda(a+b-c)/2$, strictly positive whenever $\lambda>0$ (yielding $6$ versus $13/2$ on a unit equilateral triangle at $\lambda=1$). Hence no function---linear or nonlinear---of the full Shannon entropy vector determines $\Phi_L$.\done
+
+\section{First Strict Gap: Cross-Scale Compatibility}\label{sec:copy}
+
+\subsection{Exact Solution for Duplicated Observations}
+Let three sites output $X=(A,A,C)$, where the duplicated pair has length $a$ and the triple has length $D$. Write $\CW(A;C)=\min_{A\perp C\mid U} I(A,C;U)$.
+
+\claim{Theorem}{Duplicated Observations}\label{th:copy}
+For every finite joint distribution $P$ of $(A,A,C)$,
+\begin{align}
+ \E(P)&=H(A,C)+\lambda\bigl[aH(A)+(D-a)\CW(A;C)\bigr],\label{eq:ecopy}\\
+ \Nes(P)=\Phi_L(P)&=H(A,C)+\lambda\min_{A\perp C\mid U}\bigl[D\,I(A,C;U)+aH(A\mid U)\bigr].\label{eq:copy}
+\end{align}
+
+\lead{Proof.}
+Whenever two local outputs agree almost surely, conditioning on all sources visible to both makes the two outputs conditionally independent and equal, hence constant. Thus every free branch must fix $A$ for $r\le a$, and must satisfy $A\perp C$ for $a<r\le D$ (where the duplicate pair can rely only on its exclusive pairwise source). Both conditions are sufficient via private randomness at the third site, or via one pairwise source plus one private source, giving~\eqref{eq:ecopy}.
+
+For a nested chain, let $U$ be the coarse label and $Z$ the fine refinement. Since $Z$ determines $(U,A)$, we have $I(A,C;Z)\ge I(A,C;U)+H(A\mid U)$, achieved by $Z=(U,A)$, which gives $\Nes$. For $\Phi_L$, sample $U$ via the global source and pre-generate independent pairwise and private conditional samples for each $u$; revealing $U$ and then the pairwise source yields increments $I(A,C;U)$ and $H(A\mid U)$, attaining~\eqref{eq:copy}. The boundary cases $a=0$ or $a=D$ drop the zero-weight layer (taking $U=A$ when $a=D$). Compactness of product laws ensures attainment.\done
+
+For $0<a<D$ and $\lambda>0$, subtracting~\eqref{eq:ecopy} from~\eqref{eq:copy} and dividing by $\lambda$ gives the exact cross-scale conflict
+\begin{equation}\label{eq:conflict}
+ \min_{A\perp C\mid U}\Bigl[(D-a)\bigl(I(A,C;U)-\CW(A;C)\bigr)+a\,I(C;U\mid A)\Bigr].
+\end{equation}
+Both nonnegative terms vanish simultaneously if and only if some Wyner-optimal $U$ also satisfies $C\perp U\mid A$. Let $T(A)=P_{C|A}$ be the minimal sufficient statistic of $A$ for $C$. Under both conditional independencies, $P_{C|A=a'}=P_{C|U=u}$ on every positive-probability $(a',u)$, so $U$ determines $T(A)$; conversely, $U=T(A)$ satisfies both. Hence equality holds if and only if $\CW(A;C)=H(T(A))$.
+
+\subsection{A Three-Outcome Counterexample}
+Place probabilities $p,q,s>0$ ($p+q+s=1$) on $(A,A,C)\in\{000,110,001\}$, and define the homogeneous entropy function
+\[
+ g(u,v)=(u+v)\,h\bigl(u/(u+v)\bigr),\qquad g(0,0)=0 .
+\]
+Any conditionally independent branch cannot assign positive mass to the forbidden pair $(A,C)=(1,1)$, so every branch lies on either the axis $C=0$ or the axis $A=0$. Merging same-axis branches by concavity, let $x\in[0,p]$ be the mass of $000$ assigned to the $C=0$ axis, and write $H=H(A,C)$. For $\lambda>0$,
+\begin{align*}
+ \CW&=H-\max_{0\le x\le p}\{g(q,x)+g(s,p-x)\}=H-h(p),\\
+ (\Phi_L-H)/\lambda&=D H-\max_{0\le x\le p}\{(D-a)g(q,x)+Dg(s,p-x)\}.
+\end{align*}
+Since $\partial_x g(t,x)=\log(1+t/x)$, the first maximum is attained at $x_W=pq/(q+s)$. At $x=0$ one may take $U=A$, giving mutual information $H(A)$; strict concavity implies $\CW<H(A)=H(T(A))$, so every triple $(p,q,s)>0$ exhibits a strict gap whenever $0<a<D$.
+
+\claim{Example}{Exact Logarithmic Gap}\label{th:copygap}
+Set $a=1$, $D=2$, $\lambda=1$ (realized on the line at $0,1,2$ or on a triangle of sides $1,3/2,3/2$), and take $(p,q,s)=(1/3,1/2,1/6)$ with $\ell=\log 3$. Then $H=2/3+\ell/2$, $H(A)=1$, and $\CW=4/3-\ell/2$, so separate scale optimization yields $\E=3$. Joint optimization sets the derivative to zero at $x=1/6$, giving branch weights $2/3,1/3$ with conditional probabilities $3/4,1/2$ and maximum reward $2-\ell/2$. Thus
+\begin{equation}\label{eq:gapone}
+ \boxed{\E=3<\Nes=\Phi_L=\Ktv=\log 9 .}
+\end{equation}
+Accordingly, fine-scale optimization alone puts all mass of $000$ on $A=0$, coarse optimization requires $x_W=1/4$, and joint optimization compromises at $x=1/6$.
+
+\lead{Direct Block Converse.}
+To explain how the Lean formalization bypasses general soft covering, consider any block generator outputting $(\widehat A,\widehat B,\widehat C)$ within TV error $\varepsilon$. Bundle global sources into $U$ and duplicate-pair sources into $R$. Given $(U,R)$, $\widehat A$ and $\widehat B$ are independent with conditional laws $p_x,q_x$, so $\sum_x p_x q_x\le\max_x p_x$. Replacing $\widehat A$ by its conditional mode $\widetilde A=f(U,R)$ incurs error at most $\Pr[\widehat A\ne\widehat B]\le\varepsilon$, so $Q=\law(\widetilde A,\widehat C)$ lies within TV distance $2\varepsilon$ of the target endpoint block law. Given $U$, $\widetilde A\perp\widehat C$ and $H(R)\ge H(\widetilde A\mid U)$, yielding
+\[
+ J_m\ge H(Q)+\lambda\bigl\{D H(Q)-(D-a)H(\widetilde A\mid U)-D H(\widehat C\mid U)\bigr\}.
+\]
+For Example~\ref{th:copygap}, tangent lines at $3/4$ and $1/2$ give $h(\alpha)+2h(\gamma)\le 2-\alpha\ell$ whenever $\alpha\gamma=0$; by compactness, adding $\eta+M_\eta\alpha\gamma$ extends the inequality to all $(\alpha,\gamma)\in[0,1]^2$, where $\Ex[\alpha\gamma]$ is controlled by the vanishing probability of the forbidden pattern $(1,1)$. This stabilization method powers the kernel-verified block converse in Appendix~\ref{sec:audit}.
+
+\section{Second Strict Gap: Recipient Visibility}\label{sec:and}
+
+\subsection{A Scalene Triangle Without Duplicated Sites}
+Let $B,C$ be independent fair bits and $A=B\land C$, with $X=(A,B,C)$ (identifying sites with their outputs). Set
+\[
+ a=L(AB)=2,\qquad b=L(AC)=3,\qquad c=L(BC)=9/2,\qquad D=19/4,\quad \lambda=1 .
+\]
+In the plane (Figure~\ref{fig:and}), this is realized by $A=(0,0)$, $B=(2,0)$, and $C=(-29/16,\sqrt{1463}/16)$. No pair of sites shares identical outputs, and no single site determines another.
+
+\begin{figure}[htb]
+\centering
+\begin{minipage}[c]{.36\linewidth}
+\centering
+\begin{tikzpicture}[scale=1.02, every node/.style={font=\small}]
+\coordinate (a) at (0,0);
+\coordinate (b) at (2,0);
+\coordinate (c) at (-1.8125,2.3906);
+\fill[pale] (a)--(b)--(c)--cycle;
+\draw[deep,very thick] (c)--node[left=4pt]{$3$}(a)--node[below]{$2$}(b);
+\draw[ink,thick] (b)--node[above right=1pt]{$9/2$}(c);
+\fill[rust] (a) circle(2.4pt) node[left=3pt]{$A$};
+\fill[ink] (b) circle(2.4pt) node[right=2pt]{$B$};
+\fill[ink] (c) circle(2.4pt) node[above=2pt]{$C$};
+\end{tikzpicture}
+\end{minipage}\hfill
+\begin{minipage}[c]{.62\linewidth}
+\centering\small
+\begin{tabular}{cccc}
+\toprule
+Scale & Label & Remaining randomness & MI\\
+\midrule
+$(3,D]$ & const. & independent $AB,AC$ bits & $0$\\
+$(2,3]$ & $C$ & $B$ private or $AB$ shared & $1$\\
+$(0,2]$ & $(C,A)$ & $B$ private only if $C=0$ & $3/2$\\
+\bottomrule
+\end{tabular}
+\end{minipage}
+\caption{Scalene triangle and a feasible nested chain. The middle layer lets $B$ switch sampling rules depending on $C$, even though an $AC$-source cannot inform $B$ which rule to use.}\label{fig:and}
+\end{figure}
+
+\claim{Proposition}{Optimum-Free Separation}\label{th:cut}
+The system above satisfies $\Nes\le 6<13/2\le\Ktv\le 7$.
+
+\lead{Proof.}
+The nested chain in Figure~\ref{fig:and} gives cost $2+1+2\cdot(3/2)=6$. Sending $B$ on $AB$ and $C$ on $AC$ and computing $A=B\land C$ locally gives $\Ktv\le 2+2+3=7$. For any block generator with error $\varepsilon$, fix the tuple $U$ of all sources crossing the cut $B\mid AC$. At each coordinate and branch, let $\beta,\gamma$ be the conditional probabilities of $B=1,C=1$, and $e$ the probability that $A\ne B\land C$. Since $B\perp(A,C)\mid U$, when $C=1$ site $A$'s guess of $B$ fails with probability at least $\min\{\beta,1-\beta\}$, so $e\ge\gamma\min\{\beta,1-\beta\}$. For any $\eta>0$, pick $\delta\in(0,1/2)$ with $h(\delta)<\eta$; then
+\[
+ h(\beta)+h(\gamma)\le 1+\eta+e/\delta^2 ,
+\]
+since if either factor is $<\delta$ its binary entropy is $<\eta$, and otherwise $e\ge\delta^2$. Averaging over branches and summing across $m$ coordinates gives
+\[
+ 2m-o(m)\le H(B^m,C^m)\le H(U)+m(1+\eta+\varepsilon/\delta^2).
+\]
+Letting $m\to\infty$ ($\varepsilon\to 0$) and then $\eta\downarrow 0$ shows that the sources crossing $B\mid AC$ carry at least $1$ bit per sample; symmetrically for $C\mid AB$. Weighting the two cut bounds by $3/2$ and $3$ assigns total weights $3/2,3,9/2,9/2$ to $AB,AC,BC,ABC$, each at most its length. Adding the base entropy $2$ gives $\Ktv\ge 2+9/2=13/2$.\done
+
+\subsection{Cubic Equation for the Exact Nested Cost}
+Taking a constant label for $r>3$ is feasible and optimal. Denote the remaining two labels by $U$ (coarse) and $Z$ (fine), so $\Nes=8-\max[H(X\mid U)+2H(X\mid Z)]$. Given $U$, $(A,B)\perp C$; if $C$ varies, then $C=0\Rightarrow A=0$ and $C=1\Rightarrow A=B$, forcing $B=0$. Hence every branch falls into one of three classes: $C=0$ (reward $3H(B)$), $C=1$ ($A=B$ must freeze at the fine scale, reward $H(B)$), and $B=0$ (reward $3H(C)$).
+
+Merging within each class by concavity and scaling the four cells $BC=00,01,10,11$ to mass $1$ each, assign mass $x$ of $00$ to the first class, mass $y$ of $01$ to the second, and the remainder to the third ($10,11$ belong uniquely to the first two):
+\begin{equation}\label{eq:cubic}
+ \Nes=8-\tfrac14\max_{0\le x,y\le 1}\bigl\{3g(x,1)+g(y,1)+3g(1-x,1-y)\bigr\}.
+\end{equation}
+The objective is strictly concave; its interior stationary point satisfies $x(1-y)=1-x$ and $(1+y)/y=(1+x)^3$, reducing to
+\[
+ 2x^3+5x^2+3x-4=0,\qquad y=2-1/x .
+\]
+The cubic is strictly increasing on $(1/2,1)$ with opposite signs at the endpoints, so its unique root yields the global optimum.
+
+\subsection{Branch Classification for Visible Sources}
+The following rigidity lemma is the key bridge from a single triangle to arbitrary site counts.
+
+\claim{Lemma}{Rectangular Rigidity of Logical AND}\label{th:rigid}
+On any nonempty product set, if $f(i,k)\land g(j,k)=A(i,j)$ for all $(i,j,k)$ and $A(i_0,j_0)=1$, then $f$ depends only on $i$ and $g$ depends only on $j$. Indeed, $f(i_0,k)=g(j_0,k)=1$ for all $k$, and substituting back gives $f(i,k)=A(i,j_0)$ and $g(j,k)=A(i_0,j)$.\done
+
+Reveal the global source $U$, the $BC$-source $G$, the $AC$-source, the $AB$-source, and finally private sources. Relative to pricing all information at $D$, these four tiers earn per-bit discounts $r_*=D-c=1/4$, $q=D-b=7/4$, $p=D-a=11/4$, and $D$. Fix $U=u$ and restrict to positive support.
+
+\lead{Type 1: $11$ has positive mass.}
+Let $i,j$ be the $AB,AC$ sources and bundle $G$ with $B,C$'s private sources into $k$; $A$ cannot see $k$, and $A$'s private source can be fixed without affecting $B,C$. By Lemma~\ref{th:rigid}, $B$ depends only on $i$ and $C$ only on $j$, giving an independent product law $Q_{\beta,\gamma}$ with saving
+\[
+ S(\beta,\gamma)=p\,h(\beta)+q\,h(\gamma).
+\]
+Every product law (including degenerate parameters) is achievable by $AB$ and $AC$ alone.
+
+\lead{Type 2: $A\equiv 0$ identically.}
+Write $Q=(z,x,y,0)$. Given $G$, $B$ and $C$ are independent and cannot both be $1$, so at least one vanishes and $H(X\mid G)\le h(z)$. Choosing between allowing $01$ or $10$ via $G$ in ratio $x:y$ and sampling the active bit privately with probability $1-z$ attains equality (with constants if $x+y=0$). Information from $G$ earns discount $r_*$ and the rest earns at most $D$, yielding optimal saving and homogeneous extension
+\[
+ T(z,x,y)=D\,g(z,x+y)+r_*\,g(x,y),
+\]
+which equals $r_*H(Q)+(D-r_*)h(z)$ when normalized. Preparing independent branch sources selected by $U$ shows that $\Phi_L$ equals $23/2$ minus the maximum average saving over the two compact branch families with uniform barycenter.
+
+\subsection{Primal Scheme and Four-Cell Dual Certificate}
+Take the exact rationals $u=0.82315353304158$ and $v=0.76797021794176$, and split $(1,1,1,1)$ into
+\[
+ (uv,u,v,1),\qquad (z,x,y,0)=(1-uv,1-u,1-v,0).
+\]
+The first row is proportional to $Q_{\beta_0,\gamma_0}$ with $\beta_0=1/(1+u)$, $\gamma_0=1/(1+v)$. Setting $f=z+x+y$,
+\[
+ S_0=p(1+v)g(u,1)+q(1+u)g(v,1),\qquad J_0=23/2-\{S_0+T(z,x,y)\}/4
+\]
+gives a primal upper bound $J_0$. To bound all mixtures, assign four cell prices
+\[
+ \begin{aligned}
+ t_{00}&=D\log(f/z),&
+ t_{11}&=S_0-uvt_{00}-ut_{01}-vt_{10},\\
+ t_{01}&=D\log\frac{f}{x+y}+r_*\log\frac{x+y}{x},&
+ t_{10}&=D\log\frac{f}{x+y}+r_*\log\frac{x+y}{y}.
+ \end{aligned}
+\]
+The first three are the gradient of the concave homogeneous function $T$, so every Type-2 branch has saving at most its average cell price, with equality on $(z,x,y,0)$. For Type-1 branches, put
+\[
+ F(\beta,\gamma)=S(\beta,\gamma)-\langle t,Q_{\beta,\gamma}\rangle,\qquad d=t_{00}+t_{11}-t_{01}-t_{10}.
+\]
+At $(\beta_0,\gamma_0)$, $F=0$. Its Hessian has diagonal entries $-p/[(\ln 2)\beta(1-\beta)]$ and $-q/[(\ln 2)\gamma(1-\gamma)]$ and off-diagonal entry $-d$. Rational arithmetic certifies $|d|<1$, hence $\nabla^2 F\preceq -I$ on $(0,1)^2$. Completing the square and extending continuously to $[0,1]^2$ yields
+\[
+ F\le \eta_*:=\tfrac12\bigl\{(p\log u-t_{10}+t_{00}-d\gamma_0)^2+(q\log v-t_{01}+t_{00}-d\beta_0)^2\bigr\}<10^{-24}.
+\]
+Every mixture reproducing the uniform law has average cell price $\sum_{ij}t_{ij}/4=(S_0+T)/4$, whence $J_0-\eta_*\le\Ktv\le J_0$.
+
+\begin{table}[htb]
+\centering
+\caption{Certified rational enclosures for fair logical AND (interval width $10^{-12}$).}\label{tab:bounds}
+\begin{tabular}{lrr}
+\toprule
+Quantity & Lower bound & Upper bound\\
+\midrule
+$\Nes$ & 5.820671522868 & 5.820671522869\\
+$\Ktv$ & 6.960730680702 & 6.960730680703\\
+$\Ktv-\Nes$ & 1.140059157833 & 1.140059157834\\
+\bottomrule
+\end{tabular}
+\end{table}
+
+Table~\ref{tab:bounds} is computed in exact rational interval arithmetic via 92 bisection steps for the cubic, monotonicity of $g$, and the geometric-tail logarithm enclosure for $1\le t\le 2$ with $s=(t-1)/(t+1)$:
+\[
+ 0\le \ln t-2\sum_{j=0}^{n-1}\frac{s^{2j+1}}{2j+1}\le\frac{2s^{2n+1}}{(2n+1)(1-s^2)},\qquad n=36.
+\]
+Opposite endpoints are used when dividing by $\ln 2$, and the gap is subtracted before outward rounding.
+
+\claim{Corollary}{Four Simultaneous Strict Inequalities on One Distribution}\label{th:strict}
+On the triangle of this section, independently pair fair logical AND with the three-outcome duplicated system of Section~\ref{sec:copy} (placing the two duplicate sites on $AB$). On this single distribution,
+\[
+ H<\B<\E<\Nes<\Phi_L=\Ktv\le\Kex\le K_1 .
+\]
+Indeed, for the duplicated factor, $Z_r$ records the duplicate bit for $r\le a$ and merges all three outcomes via $000$ for $r>a$, so $\B-H=aH(A)>0$ and $\E-\B=(D-a)\CW>0$. Since $0<a=2<19/4=D$,~\eqref{eq:conflict} yields the third strict step, Proposition~\ref{th:cut} yields the fourth, and Theorem~\ref{th:laws} adds the two independent factors.\done
+
+\section{An Ultrametric Diameter Criterion}\label{sec:tree}
+
+The triangle gap arises because a single piece of information plays two roles: generating a site's output and routing subsequent random choices. Whenever a source can be extended at no extra cost to an entire overlapping cluster, every site that needs to branch can see the same label. We now prove that this property admits an exact geometric characterization.
+
+\claim{Main Theorem}{Four-Outcome Ultrametric Criterion}\label{th:tree}
+Assume $\lambda>0$ and $L(\{i,j\})>0$ for all $i\ne j$, under the standing assumptions of Section~\ref{sec:model}. The following four conditions are equivalent:
+\begin{enumerate}
+\setlength{\itemsep}{1pt}
+\item $\Nes(P)=\Phi_L(P)$ for all finite alphabets and joint distributions $P$.
+\item $\Nes(P)=\Phi_L(P)$ for all distributions $P$ that are at most binary at every site and supported on at most four joint outcomes.
+\item For all subsets $S,T\subseteq V$ with $S\cap T\ne\varnothing$,
+\begin{equation}\label{eq:union}
+ L(S\cup T)=\max\{L(S),L(T)\}.
+\end{equation}
+\item $d(i,j)=L(\{i,j\})$ is an ultrametric---i.e., $d(i,k)\le\max\{d(i,j),d(j,k)\}$---and every nonempty $S\subseteq V$ satisfies $L(S)=\diam_d S=\max_{i,j\in S} d(i,j)$.
+\end{enumerate}
+In~(1) and~(2), $\Phi_L$ may be replaced by $\Ktv$. Whenever~(3) fails, the separating witness constructed below attains its true cost already in one-shot exact generation ($K_1=\Phi_L$).
+
+\subsection{From Overlapping Unions to Double Deletions}
+Applying~\eqref{eq:union} to $\{i,j\}$ and $\{j,k\}$ yields the strong triangle inequality. Fixing an anchor in $S$ and writing $S$ as the union of anchor pairs proves the diameter formula by induction. Conversely, given $k\in S\cap T$, the strong triangle inequality through $k$ bounds all cross pairs, proving $(3)\Leftrightarrow(4)$.
+
+\claim{Lemma}{Double Deletion}\label{th:fork}
+Condition~\eqref{eq:union} fails if and only if there exist $W\subseteq V$ with $|W|\ge 3$ and distinct $i,j\in W$ such that
+\begin{equation}\label{eq:fork}
+ \max\bigl\{L(W\setminus\{i\}),\,L(W\setminus\{j\})\bigr\}<L(W).
+\end{equation}
+\lead{Proof.}
+Given a violating pair $(S,T)$ with $r=\max\{L(S),L(T)\}$ and $k\in S\cap T$, choose a minimum-cardinality $W\subseteq S\cup T$ containing $k$ with $L(W)>r$. Then $W\not\subseteq S$ and $W\not\subseteq T$; pick $i\in W\setminus T$ and $j\in W\setminus S$. Then $i,j,k$ are distinct, and removing $i$ or $j$ retains $k$, forcing length $\le r<L(W)$ by minimality. The converse substitutes $W\setminus\{i\}$ and $W\setminus\{j\}$ into~\eqref{eq:union}.\done
+
+\subsection{Sufficiency and Tree Recursion}
+Assume~(4). Finite ultrametrics correspond canonically to hierarchical clustering trees~\cite{carlsson}. Construct the tree rooted at $V$: for each non-singleton cluster $C$ of height $d_C=L(C)$, partition $C$ by the equivalence relation $d(i,j)<d_C$ (guaranteed transitive by the strong triangle inequality) into subclusters $C_1,\ldots,C_k$ of strictly smaller diameters, terminating at singletons. At threshold $d_C$, every cheap source lies inside a single subcluster, so $\F_{d_C}$ consists precisely of product laws across $C_1,\ldots,C_k$.
+
+\claim{Proposition}{Bellman Recursion on the Tree}\label{th:bell}
+Set $F_{\{v\}}(P)=H(P)$ at leaves, and for each internal cluster $C$ define
+\begin{equation}\label{eq:bell}
+ F_C(P)=\min_{P=\sum_u t_u\bigotimes_j Q_{j,u}}
+ \left\{(1+\lambda d_C)I(X_C;U)+\sum_u t_u\sum_j F_{C_j}(Q_{j,u})\right\},
+\end{equation}
+where $\Pr(U=u)=t_u$ and the conditional law given $U=u$ is the indicated product. Then $F_C=\Nes=\Phi_L$ on the length table restricted to $C$, and at most $|\mathcal X_C|+1$ branches are needed per node.
+
+\lead{Proof.}
+Let $U$ be the coarsest label of a nested chain on $C$; its conditional laws must be subcluster products. Every finer label determines $U$, so $I(X_C;U)$ is charged once in the base entropy and at rate $\lambda$ across $(0,d_C]$. Given $U=u$, projecting any finer label $Z$ onto each subcluster $C_j$ (intersecting source scopes with $C_j$) remains feasible, and conditional entropy subadditivity across the independent subclusters gives
+\[
+ I(X_C;Z\mid U=u)\ge \sum_j I(X_{C_j};Z\mid U=u),
+\]
+with constant labels above each subcluster's diameter. Conversely, pairing independent subcluster chains on a common threshold refinement and appending $u$ attains equality, proving $F_C=\Nes$. Branch-count reduction follows as in Proposition~\ref{th:hier}.
+
+To realize $F_C$ in $\Phi_L$, induct on tree height. Deliver an independent root source $U$ to all of $C$, and prepare mutually independent recursive realizations for every $(j,u)$; sites read ancestor labels to select the active branch, bundling sources with identical scopes. For every $0<r\le d_C$, $U$ lies in $U_r$. Conditioned on $U=u$, unused branch sources are independent of the output and active subcluster realizations are mutually independent, so
+\[
+ I(X_C;U_r)=I(X_C;U)+\sum_u t_u\sum_j I_{Q_{j,u}}(X_{C_j};U_{r,j,u}).
+\]
+Integrating over $r$ and adding $H(X_C)$ recovers~\eqref{eq:bell}. (Here mutual-information pricing~\eqref{eq:phi} is essential; raw source entropy would overcharge unused branches.) Thus $\Phi_L\le F_C=\Nes\le\Phi_L$.\done
+
+This proves $(4)\Rightarrow(1)$, and $(1)\Rightarrow(2)$ is trivial. We now prove $(2)\Rightarrow(3)$.
+
+\subsection{Necessity via a Biased Logical-AND Detector}
+Suppose~\eqref{eq:fork} holds. Restricting to $W$ and padding $V\setminus W$ with constants leaves costs unchanged. Set
+\[
+ R=W\setminus\{i,j\},\qquad a=L(R\cup\{i\}),\quad b=L(R\cup\{j\}),\quad D=L(W).
+\]
+Swapping $i,j$ if necessary gives $0<a\le b<D$ (since $R\ne\varnothing$ and pairwise lengths are strictly positive), with no assumption on $L(\{i,j\})$. Draw i.i.d.\ biased bits $B,C\sim\pi$ with
+\begin{equation}\label{eq:bias}
+ \pi(0)=\epsilon=2^{-2D/(D-b)},\qquad h_*=h(\epsilon).
+\end{equation}
+Assign output $B$ to site $i$, output $C$ to site $j$, and output $A=B\land C$ to every site in $R$, denoting the resulting four-outcome law by $P_*$. We prove
+\begin{equation}\label{eq:witness}
+ \begin{aligned}
+ \Nes(P_*)&\le [2+\lambda(a+b-a\epsilon)]h_*,\\
+ \Phi_L(P_*)=\Ktv(P_*)=\Kex(P_*)=K_1(P_*)&=[2+\lambda(a+b)]h_*.
+ \end{aligned}
+\end{equation}
+
+\lead{Nested Upper Bound.}
+Mimicking Figure~\ref{fig:and}, assign labels constant, $C$, and $(C,A)$ on $(b,D]$, $(a,b]$, and $(0,a]$ respectively (even if $a=b$). The mutual informations are $0$, $h_*$, and $(2-\epsilon)h_*$, yielding the first line of~\eqref{eq:witness}. Sending $B$ to $R\cup\{i\}$ and $C$ to $R\cup\{j\}$ yields the one-shot upper bound $[2+\lambda(a+b)]h_*$.
+
+\lead{Reduction from an Arbitrary Realization.}
+Group sources covering all of $R$ into $U$ (reaches both $i,j$), $I$ (reaches $i$ only), $J$ (reaches $j$ only), and $Z$ (reaches neither); bundle all remaining sources (including any reaching only $\{i,j\}$) into $G$. These five tuples are mutually independent. Restrict to positive support and fix $U=u$. Changing any single source in $G$ misses some site in $R$, leaving the common output $A$ invariant; stepping through $G$ shows that $A$ is independent of $G$. Neither endpoint sees $Z$, and $A=B\land C$, so $Z$ affects no output. Hence
+\[
+ B=f_u(I,G),\quad C=g_u(J,G),\quad f_u(i',k)\land g_u(j',k)=A_u(i',j')
+\]
+on all positive-support inputs. Letting both endpoints read all of $G$ and discounting the spatial price of $G$ to zero (and pricing $U,J,I$ at $D,b,a$) can only lower the threshold integral, since every new expensive tuple is a projection of the old one.
+
+\lead{A Single Four-Cell Price Table Controls Every Branch.}
+Write $X=(B,C)$, let $Q_u$ be its conditional law given $U=u$, and write $H_u$ for entropy conditioned on $U=u$. Revealing $U,J,I,G$ in the discounted system saves $\Ex s_U$ below $D H(X)$ (before multiplying by $\lambda$), where
+\begin{equation}\label{eq:saving}
+ s_u=(D-b)H(Q_u)+(b-a)H_u(X\mid J)+a\,H_u(X\mid I,J),
+\end{equation}
+obtained by expanding $DH(X)-[DI(X;U)+bI(X;J\mid U)+aI(X;I\mid U,J)]$. Define the four cell prices
+\[
+ t_{xy}=(D-a)\log\frac{1}{\pi(x)}+(D-b)\log\frac{1}{\pi(y)} .
+\]
+If $Q_u(11)>0$, Lemma~\ref{th:rigid} forces $B$ to depend only on $I$ and $C$ only on $J$; thus the last term in~\eqref{eq:saving} vanishes, $H_u(X\mid J)\le H_u(B)$, and Gibbs' inequality gives
+\[
+ s_u\le (D-a)H_u(B)+(D-b)H_u(C)\le \langle Q_u,t\rangle .
+\]
+If $Q_u(11)=0$, each entropy in~\eqref{eq:saving} is at most $2$, so $s_u\le 2D$. Meanwhile every $(x,y)\ne(1,1)$ contains a zero, and~\eqref{eq:bias} ensures $t_{xy}\ge (D-b)\log(1/\epsilon)=2D$, so again $s_u\le\langle Q_u,t\rangle$.
+
+Averaging over $U$ (using $\sum_u\Pr(U=u)Q_u=\pi\otimes\pi$) yields $\Ex s_U\le(2D-a-b)h_*$. Subtracting from $2Dh_*$, restoring $\lambda$, and adding $H(P_*)=2h_*$ gives $\Phi_L(P_*)\ge [2+\lambda(a+b)]h_*$. Theorem~\ref{th:one} completes~\eqref{eq:witness}, yielding
+\[
+ \boxed{\Phi_L(P_*)-\Nes(P_*)\ \ge\ \lambda a\epsilon h_*>0 .}
+\]
+This contradicts~(2) and completes the proof of Main Theorem~\ref{th:tree}.\done
+
+\subsection{Valuation Trees, Graph Path Metrics, and Test Size}
+On finite distinct $p$-adic numbers with $d(x,y)=p^{-v_p(x-y)}$ ($v_p(0)=+\infty$), the valuation inequality $v_p(x-z)\ge\min\{v_p(x-y),v_p(y-z)\}$ yields an ultrametric. Every nonempty finite subset is covered by a closed ball of radius equal to its diameter, and no smaller ball suffices; hence pricing subsets by their minimal enclosing $p$-adic ball radius makes~\eqref{eq:bell} universally exact.
+
+Ordinary tree path metrics behave differently: on $\{0,1,2\}$ under path diameter with the midpoint computing logical AND, $a=b=1$, $D=2$, $\epsilon=1/16$, and at $\lambda=1$ we get $\Nes\le(63/16)h(1/16)<4h(1/16)=\Phi_L$. Under planar Euclidean mean width, \emph{every} three distinct points exhibit a strict gap: if the longest side is unique, the strong triangle inequality fails; if the longest sides tie, the points are non-collinear and the half-perimeter strictly exceeds the longest side (including the equilateral triangle).
+
+While four outcomes always suffice, no uniform bound exists on the number of sites needed to test~\eqref{eq:union}: for any $|V|\ge 3$, pricing all proper subsets of size $\ge 2$ at $1$ and $V$ at $2$ satisfies~(4) on every proper subset yet fails on $V$. Positivity of pair lengths is also necessary: if all edges have length $0$ while the triple has positive length, only one positive scale exists and $\Nes=\Phi_L$ holds despite violating~\eqref{eq:union}.
+
+\clearpage
+\section{Subadditivity Obstructions and Physical Interpretation}\label{sec:limits}
+
+\subsection{Two Measures of the Same Distribution}
+When $X$ specifies the complete microstate of a finite classical system, its Gibbs entropy is $\sg=-\kb\sum_x P(x)\ln P(x)=\kb\ln 2\,H(P)$, recovering $\kb\ln\Omega$ on $\Omega$ equiprobable microstates. (Coarse-grained readouts omit internal microstate degeneracy.) Setting $\sgeo=\kb\ln 2\,\Phi_L$ converts geometric entropy to physical entropy units.
+
+Fixing temperature $T>0$ and Hamiltonian $E(x)$, define the nonequilibrium free energy $F_T(Q)=\Ex_Q E-T\sg(Q)$. Using the same $E$ across every positive-probability conditional branch $P_{X|u}$, the average energy cancels, yielding the standard identity of information thermodynamics~\cite{parrondo}:
+\[
+ \Delta F_T(X;U):=\sum_u P(u)F_T(P_{X|u})-F_T(P)=\kb T\ln 2\,I(X;U).
+\]
+Substituting layer by layer into~\eqref{eq:phi} gives
+\begin{equation}\label{eq:phys}
+ T(\sgeo-\sg)=\lambda\inf_{\mathcal Y\to P}\int_0^D \Delta F_T(X;U_r)\,dr .
+\end{equation}
+When $P$ is the canonical Gibbs state $\pi_T(x)=e^{-E(x)/(\kb T)}/Z$, each increment equals $\kb T\,D_{\mathrm{KL}}(P_{X|u}\Vert\pi_T)$ in nats. Because $E$ cancels identically at fixed $P$, equation~\eqref{eq:phys} alone does not determine physical preparation work, and overlapping layers cannot be read as separately extractable work in a single cycle.
+
+\subsection{Exact Two-Spin Solution}
+Consider $\sigma_1,\sigma_2\in\{-1,1\}$ at separation $d$ with $E=-J\sigma_1\sigma_2$, $\beta=1/(\kb T)$, and $\alpha=\lambda d$. The partition function is $4\cosh(\beta J)$, giving
+\[
+ P_\rho(x,y)=(1+\rho xy)/4,\qquad \rho=\tanh(\beta J).
+\]
+Both marginals are uniform. Define $s(t)=(\ln 2)\,h\bigl((1+\sqrt{t})/2\bigr)$ and $\CW^{(e)}=(\ln 2)\CW$ (Wyner common information in nats).
+
+\claim{Proposition}{Two-Spin Geometric Entropy}\label{th:spins}
+For all $-1\le\rho\le 1$ (with continuous extension at $\pm 1$),
+\begin{equation}\label{eq:spin}
+ \begin{aligned}
+ \sg/\kb&=\ln 2+s(\rho^2),\\
+ \CW^{(e)}(\rho)&=\ln 2+s(\rho^2)-2s(|\rho|),\\
+ \sgeo/\kb&=\ln 2+s(\rho^2)+\alpha\CW^{(e)}(\rho).
+ \end{aligned}
+\end{equation}
+
+\lead{Proof.}
+Direct summation gives $\sg/\kb$. With two sites there is a single shared source, so $\E=\Nes=\Phi_L$ with spatial term $\CW$. We include a short proof of the symmetric binary source formula~\cite{wyner,lapidoth}: given $U$ with $\sigma_1\perp\sigma_2\mid U$, let $m_U,n_U$ be the conditional means, so $\Ex[m_U n_U]=\rho$. The series
+\[
+ s(t)=\ln 2-\sum_{k=1}^\infty\frac{t^k}{2k(2k-1)}
+\]
+shows that $s$ is decreasing and concave on $[0,1]$. Hence by Jensen's inequality and $2|mn|\le m^2+n^2$,
+\[
+ \Ex\bigl[s(m_U^2)+s(n_U^2)\bigr]\le 2s\bigl(\Ex[m_U^2+n_U^2]/2\bigr)\le 2s(|\rho|).
+\]
+Taking a fair sign $U=\pm 1$ with conditional means $U\sqrt{|\rho|}$ and $\operatorname{sgn}(\rho)U\sqrt{|\rho|}$ reproduces $P_\rho$ and attains both inequalities. Subtracting from joint entropy yields~\eqref{eq:spin}.\done
+
+\begin{figure}[htb]
+\centering
+\includegraphics[width=.98\linewidth]{ising-entropy-en.png}
+\caption{Gibbs entropy and geometric entropy for two spins at $\lambda d=1/2$. The right panel subtracts the common independent value $2\kb\ln 2$, highlighting the linear cusp versus quadratic drop.}\label{fig:spin}
+\end{figure}
+
+\subsection{Universal Subadditivity Obstruction}
+Expanding~\eqref{eq:spin} around independence ($\rho=0$) at fixed $\alpha$ yields
+\begin{equation}\label{eq:cusp}
+ \begin{aligned}
+ \sg/\kb&=2\ln 2-\tfrac12\rho^2+O(\rho^4),\\
+ \CW^{(e)}&=|\rho|-\tfrac13\rho^2+O(|\rho|^3),\\
+ \sgeo/\kb&=2\ln 2+\alpha|\rho|-\bigl(\tfrac12+\tfrac{\alpha}{3}\bigr)\rho^2+O(|\rho|^3).
+ \end{aligned}
+\end{equation}
+In Figure~\ref{fig:spin}, the $\sqrt{|\rho|}$ optimal conditional mean produces a V-shaped $|\rho|$ cusp in $\sgeo$; because $Z=4\cosh(\beta J)$ is analytic at $J=0$, this cusp comes purely from optimization rather than a thermodynamic phase transition.
+
+\claim{Theorem}{Subadditivity No-Go}\label{th:nogo}
+Fix any $\lambda d>0$. If a bit-valued functional $F$ equals Shannon entropy on single sites and satisfies $F\ge\E$ on two sites, then there exists a strictly positive binary joint law $(X,Y)$ such that
+\[
+ F(X,Y)>F(X)+F(Y).
+\]
+\lead{Proof.}
+For sufficiently small $\rho\ne 0$,~\eqref{eq:cusp} gives $\E(P_\rho)=\Phi_L(P_\rho)>2$, whereas each marginal has entropy $1$ bit.\done
+
+This rules out strong subadditivity for $\E,\Nes,\Phi_L$ (requiring nonempty intersections is handled by adding a constant site), while remaining fully compatible with product additivity across independent systems. Moreover, since $P_0=(P_\rho+P_{-\rho})/2$ has strictly smaller geometric entropy than both endpoints, $\Phi_L$ is not concave under unlabeled mixtures.
+
+Finally, under a zero Hamiltonian with each spin flipping independently at rate $\gamma>0$, detailed balance holds for the uniform equilibrium $P_0$, and $\rho(t)=\rho_0 e^{-4\gamma t}$. For small $\rho_0>0$, along relaxation toward equilibrium $\sg$ strictly increases while $\sgeo$ strictly decreases (as the right derivative at $\rho=0^+$ is $\alpha>0$).
+
+\lead{Conclusion.}
+Theorem~\ref{th:one} gives geometric entropy a sharp operational meaning: the asymptotic randomness cost of forming a spatially correlated state under prescribed recipient scopes, local deterministic processing, and spatial pricing. Main Theorem~\ref{th:tree} characterizes precisely when a single nested chain of labels suffices to compute it. Equation~\eqref{eq:phys} expresses the spatial term via conditional free energy, while the two-spin analysis delineates its physical role as a correlation formation cost rather than a Second-Law state entropy.
+
+\lead{Acknowledgments and AI-Assistance / Verification Disclosure.}
+Portions of the mathematical exploration, proof drafting, Lean~4 formalization, Python certificate scripts, and English translation of this manuscript were carried out with the assistance of large language model agents (GPT and Gemini). In accordance with scholarly authorship standards, the human author (Albert Duan) takes full responsibility for all mathematical statements, proofs, and interpretations in this work. All machine-checked statements are independently verified in Lean~4.19.0 (\file{mathlib} v4.19.0) without \file{sorry} or custom axioms, depending solely on the standard axioms \file{propext}, \file{Classical.choice}, and \file{Quot.sound}; the exact boundary between machine-checked and analytic prose proofs is documented in Appendix~\ref{sec:audit}.
+
+\clearpage
+\begingroup
+\small
+\linespread{1.05}\selectfont
+\begin{thebibliography}{99}
+\setlength{\itemsep}{4.5pt plus 1pt}
+\setlength{\parskip}{0pt}
+\bibitem{openaiE}
+OpenAI. \emph{Euclidean Geometry in the Asymptotic Spectrum of Tensors}.
+\href{https://github.com/openai/math/blob/main/preprints/Euclidean-geometry-in-the-asymptotic-spectrum-of-tensors-November-24-2026/paper.pdf}{Preprint, 24 November 2026}.
+\bibitem{openaiA}
+OpenAI. \emph{Arithmetic Tensor Geometry}.
+\href{https://github.com/openai/math/blob/main/preprints/Arithmetic-tensor-geometry-December-11-2026/paper.pdf}{Preprint, 11 December 2026}.
+\bibitem{gk}
+P. G\'acs and J. K\"orner.
+\href{https://cs-web.bu.edu/faculty/gacs/papers/commoninf.pdf}{Common information is far less than mutual information}.
+\emph{Problems of Control and Information Theory}, 2(2), 149--162, 1973.
+\bibitem{wyner}
+A. D. Wyner. The common information of two dependent random variables.
+\emph{IEEE Transactions on Information Theory}, 21(2), 163--179, 1975. \doi{10.1109/TIT.1975.1055346}.
+\bibitem{liu}
+W. Liu, G. Xu and B. Chen. The common information of $N$ dependent random variables.
+\emph{48th Annual Allerton Conference on Communication, Control, and Computing}, 2010. \arxiv{1010.3613}.
+\bibitem{yu}
+L. Yu and V. Y. F. Tan. Common information, noise stability, and their extensions.
+\emph{Foundations and Trends in Communications and Information Theory}, 19(3), 264--546, 2022. \doi{10.1561/0100000122}.
+\bibitem{gray}
+R. M. Gray and A. D. Wyner. Source coding for a simple network.
+\emph{Bell System Technical Journal}, 53(9), 1681--1721, 1974. \doi{10.1002/j.1538-7305.1974.tb02812.x}.
+\bibitem{kumar}
+G. R. Kumar, C. T. Li and A. El Gamal. Exact common information.
+\emph{IEEE International Symposium on Information Theory}, 2014. \arxiv{1402.0062}.
+\bibitem{chit}
+E. Chitambar, M.-H. Hsieh and A. Winter. The private and public correlation cost of three random variables with collaboration.
+\emph{IEEE Transactions on Information Theory}, 62(4), 2034--2043, 2016. \doi{10.1109/TIT.2016.2530086}.
+\bibitem{kurri}
+G. R. Kurri, V. M. Prabhakaran and A. D. Sarwate. Coordination through shared randomness.
+\emph{IEEE Transactions on Information Theory}, 67(8), 4948--4974, 2021. \doi{10.1109/TIT.2021.3091604}.
+\bibitem{cuff}
+P. Cuff. Distributed channel synthesis.
+\emph{IEEE Transactions on Information Theory}, 59(11), 7071--7096, 2013. \doi{10.1109/TIT.2013.2279330}.
+\bibitem{frey}
+M. Frey, I. Bjelakovi\'c and S. Sta\'nczak. MAC resolvability: First and second order results.
+\emph{IEEE Conference on Communications and Network Security}, 560--564, 2017. \doi{10.1109/CNS.2017.8228683}.
+\bibitem{frey2}
+M. Frey, I. Bjelakovi\'c and S. Sta\'nczak. The MAC resolvability region, semantic security and its operational implications.
+Preprint, 2017. \arxiv{1710.02342}.
+\bibitem{rosset}
+D. Rosset, N. Gisin and E. Wolfe. Universal bound on the cardinality of local hidden variables in networks.
+\emph{Quantum Information and Computation}, 18(11--12), 910--926, 2018. \arxiv{1709.00707}.
+\bibitem{rado}
+R. Rado. Note on independence functions.
+\emph{Proceedings of the London Mathematical Society}, (3) 7, 300--320, 1957. \doi{10.1112/plms/s3-7.1.300}.
+\bibitem{edmonds}
+J. Edmonds. Matroids and the greedy algorithm.
+\emph{Mathematical Programming}, 1, 127--136, 1971. \doi{10.1007/BF01584082}.
+\bibitem{carlsson}
+G. Carlsson and F. M\'emoli.
+\href{https://www.jmlr.org/papers/v11/carlsson10a.html}{Characterization, stability and convergence of hierarchical clustering methods}.
+\emph{Journal of Machine Learning Research}, 11, 1425--1470, 2010.
+\bibitem{parrondo}
+J. M. R. Parrondo, J. M. Horowitz and T. Sagawa. Thermodynamics of information.
+\emph{Nature Physics}, 11, 131--139, 2015. \doi{10.1038/nphys3230}.
+\bibitem{lapidoth}
+A. Lapidoth and M. Wigger.
+\href{https://perso.telecom-paristech.fr/wigger/lapidothwigger_ISIT2016.pdf}{A necessary condition for the transmissibility of correlated sources over a MAC}.
+\emph{IEEE International Symposium on Information Theory}, 2016, Example 2.
+\end{thebibliography}
+\endgroup
+
+\clearpage
+\appendix
+\section{Proof and Verification Index}\label{sec:audit}
+Every mathematical proof appears in the main text. The table below records the exact steps independently verified in Lean~4.19.0 or Python (omitting the \file{.lean} extension); a dash indicates that the row relies on the analytic proof in the text. The formalization represents positive supports and observations by finite types, requiring injectivity of joint observations when reconstructing outputs. Several modules absorb $\lambda$ into the length table.
+
+\begin{center}
+\footnotesize
+\linespread{1.06}\selectfont
+\setlength{\tabcolsep}{4pt}
+\renewcommand{\arraystretch}{1.16}
+\begin{tabular}{@{}>{\raggedright\arraybackslash}p{.20\linewidth}>{\raggedright\arraybackslash}p{.28\linewidth}>{\raggedright\arraybackslash}p{.48\linewidth}@{}}
+\toprule
+\textbf{Paper Result} & \textbf{Lean Module / Python Script} & \textbf{Verified Scope vs.\ Analytic Prose}\\
+\midrule
+Section~\ref{sec:model}, planar cuts & \file{GeoMI} & Cut integrals, triangle width, equal cuts for copy vs.\ parity. Generation lower bound in text.\\
+Proposition~\ref{th:hier} &
+\file{Entropy}, \file{EntropyLaws},\newline\file{Roof}, \file{Bridge} &
+Support bound, bill integral, frozen seeds, dual bound, integral sandwich. Compactness and strong duality in text.\\
+Theorem~\ref{th:one}, Lemma~\ref{th:sparse} & --- &
+Multi-codebook soft covering, extreme-point averaging, full-simplex continuity, and general block converse are proved analytically.\\
+Theorem~\ref{th:laws} &
+\file{FreeClosure}, \file{Nested},\newline and modules above &
+Product and marginal closure of free families; additivity of $\B,W_r,\Nes$. Additivity of $\Phi_L$ and tagged mixtures in text.\\
+Theorem~\ref{th:lin}, Corollary~\ref{th:vector} &
+\file{LinearCost}, \file{Triangle},\newline\file{GeneralizedEntropy} &
+Injective encoders, minimum-weight column exchange, nonlinear competitor bound, equal-entropy-vector separation. Block equality via Theorem~\ref{th:one}.\\
+Theorem~\ref{th:copy}, Example~\ref{th:copygap} &
+\file{Gap}, \file{GapStability},\newline\file{GapBlocks}, \file{GapTV}, \file{Repair} &
+Three-outcome certificates, stabilization, block converse, and raw-network mode repair. General endpoint formula and equality criterion in text.\\
+Proposition~\ref{th:cut} &
+\file{Visibility}, \file{CutBound},\newline\file{Scalene} &
+Nested upper bound and two-cut block converse independent of Theorem~\ref{th:one}, giving $6<13/2$.\\
+Lemma~\ref{th:rigid}, Table~\ref{tab:bounds}, Corollary~\ref{th:strict} &
+\file{check_scalene.py} &
+Rational interval verification of the cubic, curvature, and gradient bounds. Branch classification, duality, and product corollary in text.\\
+Main Theorem~\ref{th:tree}, Lemma~\ref{th:fork}, Proposition~\ref{th:bell} &
+\file{TreeGeometry}, \file{TreeSplit},\newline\file{check_tree.py} &
+Geometric equivalence, double deletion, single-split factorization, Bellman recursion. Script exhausts 3082 length tables. Full-tree realization in text.\\
+Equations~\eqref{eq:witness}--\eqref{eq:saving} &
+\file{TreeGate}, \file{TreeWitness},\newline\file{TreeRouting} &
+Rectangular rigidity, branch pricing, witness chain, and reduction from raw independent sources to discounted certificate. Integral conversion in text.\\
+Proposition~\ref{th:spins}, Theorem~\ref{th:nogo} &
+\file{check_ising.py} &
+Floating-point check of 199 signed correlations, endpoints, series, and relaxation. Identities and no-go proved analytically.\\
+Historical appendix &
+\file{Masked}, \file{Fixed},\newline\file{fixed_demo.py} &
+Earlier cut-inversion branch; no main result of this paper depends on it.\\
+\bottomrule
+\end{tabular}
+\end{center}
+
+\lead{Reproducibility.}
+All source files are hosted at \href{https://github.com/Albertina-Ra/math}{github.com/Albertina-Ra/math}. After setting up the environment per \file{README.md}, run \file{python verify_all.py}. The accompanying audit log \file{full-verification.txt} records hashes for all 25 Lean modules, 342 theorem declarations, 111 axiom reports (depending exclusively on \file{propext}, \file{Classical.choice}, and \file{Quot.sound}), and outputs of all four Python checks. The general single-letter variational theorem and full-tree universal exactness remain analytic proofs not yet formalized end-to-end in Lean.
+\end{document}
