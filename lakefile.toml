@@ -1,6 +1,6 @@
 name = "geomi"
 version = "1.0.0"
-defaultTargets = ["GeoMI", "Masked", "Fixed"]
+defaultTargets = ["GeoMI", "Masked", "Fixed", "GeneralizedEntropy"]
 
 [[lean_lib]]
 name = "GeoMI"
@@ -10,6 +10,27 @@ name = "Masked"
 
 [[lean_lib]]
 name = "Fixed"
+
+[[lean_lib]]
+name = "Entropy"
+
+[[lean_lib]]
+name = "EntropyLaws"
+
+[[lean_lib]]
+name = "LinearCost"
+
+[[lean_lib]]
+name = "Roof"
+
+[[lean_lib]]
+name = "Bridge"
+
+[[lean_lib]]
+name = "Triangle"
+
+[[lean_lib]]
+name = "GeneralizedEntropy"
 
 [[require]]
 name = "mathlib"
