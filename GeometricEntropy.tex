@@ -1,0 +1,935 @@
+% !TeX program = xelatex
+% Compile with Tectonic or XeLaTeX. The only external figure is ising-entropy.png.
+\documentclass[11pt,a4paper]{article}
+\usepackage[left=26mm,right=26mm,top=25mm,bottom=25mm,headheight=15pt,headsep=8mm,footskip=11mm]{geometry}
+\usepackage{amsmath,amssymb,xeCJK,xcolor,booktabs,tikz,fancyhdr,graphicx,hyperref}
+\IfFontExistsTF{Times New Roman}{\setmainfont{Times New Roman}}{}
+\IfFontExistsTF{Arial}{\setsansfont{Arial}}{}
+\IfFontExistsTF{Consolas}{\setmonofont{Consolas}}{}
+\IfFontExistsTF{SimSun}{
+ \setCJKmainfont{SimSun}[BoldFont=SimHei,ItalicFont=SimSun]
+ \setCJKsansfont{SimHei}[BoldFont=SimHei]
+ \setCJKmonofont{SimSun}
+}{
+ \setCJKmainfont{FandolSong-Regular.otf}[BoldFont=FandolHei-Regular.otf,ItalicFont=FandolKai-Regular.otf]
+ \setCJKsansfont{FandolHei-Regular.otf}[BoldFont=FandolHei-Bold.otf]
+ \setCJKmonofont{FandolFang-Regular.otf}
+}
+% Keep small roman indices legible with a scaled seven-point design.
+\DeclareFontShape{OT1}{cmr}{m}{n}{<-7.5>cmr7<7.5-9>cmr8<9->cmr10}{}
+\DeclareFontShape{OMS}{cmsy}{m}{n}{<-7>cmsy6<7-9>cmsy8<9->cmsy10}{}
+\DeclareFontShape{OML}{cmm}{m}{it}{<-6.5>cmmi6<6.5-7.5>cmmi7<7.5-9>cmmi8<9->cmmi10}{}
+\definecolor{ink}{HTML}{18334B}
+\definecolor{deep}{HTML}{006963}
+\definecolor{rust}{HTML}{A34A29}
+\definecolor{pale}{HTML}{E4F1EE}
+\hypersetup{unicode=true,colorlinks=true,urlcolor=deep,linkcolor=deep,citecolor=deep,
+ pdftitle={共享随机性的几何成本与超度量判据},
+ pdfsubject={Geometric costs of shared randomness and an ultrametric criterion},
+ pdfkeywords={common information, simulation, resolvability, ultrametrics}}
+\pagestyle{fancy}\fancyhf{}
+\fancyhead[L]{\small\sffamily\color{ink}共享随机性的几何成本与超度量判据}
+\fancyhead[R]{\footnotesize\sffamily\color{deep}GEOMETRIC ENTROPY}
+\fancyfoot[C]{\small\color{ink}\thepage}
+\renewcommand{\headrulewidth}{0.35pt}
+\renewcommand{\refname}{参考文献}
+\renewcommand{\figurename}{图}
+\renewcommand{\tablename}{表}
+\makeatletter
+\renewcommand\section{\@startsection{section}{1}{0pt}{-3ex plus -.5ex minus -.2ex}{1.15ex}{\sffamily\Large\bfseries\color{ink}}}
+\renewcommand\subsection{\@startsection{subsection}{2}{0pt}{-2.2ex plus -.4ex minus -.2ex}{.8ex}{\sffamily\large\bfseries\color{deep}}}
+\makeatother
+\renewcommand{\arraystretch}{1.22}
+\setlength{\parindent}{2em}
+\setlength{\parskip}{2.3pt plus .6pt}
+\setlength{\emergencystretch}{1.8em}
+\linespread{1.24}
+\raggedbottom
+\widowpenalty=9000 \clubpenalty=9000
+\setcounter{topnumber}{2}
+\renewcommand{\topfraction}{.88}
+\renewcommand{\textfraction}{.1}
+\numberwithin{equation}{section}
+\newcounter{claim}[section]
+\renewcommand{\theclaim}{\thesection.\arabic{claim}}
+\newcommand{\claim}[2]{\par\medskip\noindent\refstepcounter{claim}{\sffamily\bfseries\color{deep}#1~\theclaim\quad #2}\quad\ignorespaces}
+\newcommand{\lead}[1]{\par\smallskip\noindent{\sffamily\bfseries\color{ink}#1}\quad\ignorespaces}
+\newcommand{\done}{\unskip\nobreak\hfill\(\square\)\par}
+\newcommand{\E}{\mathcal E}
+\newcommand{\B}{\mathcal B}
+\newcommand{\Nes}{\mathcal E^{\mathrm{nest}}}
+\newcommand{\F}{\mathcal F}
+\newcommand{\TV}{\mathrm{TV}}
+\newcommand{\Ktv}{K_{\mathrm{tv}}}
+\newcommand{\Kex}{K_{\mathrm{ex}}}
+\newcommand{\CW}{C_{\mathrm W}}
+\newcommand{\ind}{\mathbf 1}
+\newcommand{\Ex}{\mathbb E}
+\newcommand{\R}{\mathbb R}
+\newcommand{\supp}{\operatorname{supp}}
+\newcommand{\diam}{\operatorname{diam}}
+\newcommand{\law}{\mathcal L}
+\newcommand{\kb}{k_{\mathrm B}}
+\newcommand{\sg}{S_{\mathrm G}}
+\newcommand{\sgeo}{S_{\mathrm{geo}}}
+\newcommand{\file}[1]{\texttt{\detokenize{#1}}}
+\newcommand{\doi}[1]{\href{https://doi.org/#1}{doi:\nolinkurl{#1}}}
+\newcommand{\arxiv}[1]{\href{https://arxiv.org/abs/#1}{arXiv:#1}}
+\begin{document}
+\DeclareFontShape{OMX}{cmex}{m}{n}{<->cmex10}{}
+\setlength{\abovedisplayskip}{7pt plus 1.5pt minus 1pt}
+\setlength{\belowdisplayskip}{7pt plus 1.5pt minus 1pt}
+\thispagestyle{plain}
+\begin{center}
+{\sffamily\small\color{deep}信息论与离散几何\qquad 2026 年 12 月 14 日\quad 预印本}\par
+\vspace{11pt}
+{\sffamily\bfseries\fontsize{21}{27}\selectfont\color{ink}共享随机性的几何成本与超度量判据\par}
+\vspace{5pt}
+{\large Geometric Costs of Shared Randomness and an Ultrametric Criterion\par}
+\end{center}
+\smallskip
+\noindent{\color{deep}\sffamily\bfseries 摘要}\quad
+有限个站点通过独立随机源和局部确定性函数生成联合分布。每份随机性按熵计费，另加与接收集合长度成正比的空间费。我们证明，允许整块总变差趋零时，最小渐近费用等于一个单样本变分量。它按价格从高到低揭示各源，对每次新增的输出互信息计价。证明给出不改变输出律的近似支撑压缩，允许原始源字母表随块长任意增长。所得泛函在整个概率单纯形上连续，对独立乘积可加。有限域均匀线性律的费用等于最低成本基的费用，且全体边缘熵不足以决定这一费用。
+
+逐尺度优化遗漏分支之间的相容性，嵌套辅助变量又会遗漏接收者约束。我们分别用重复观测和不等边三角形上的逻辑与严格分离这两个松弛。对不同两点长度为正的单调长度表，嵌套价格对所有分布精确，当且仅当每个集合按某个超度量的直径计费。任何违反条件的长度表都能由仅有四种联合输出的二元系统检测。最后以双自旋为例，区分空间关联的生成费用与热力学状态熵。
+
+\smallskip
+\noindent\textbf{关键词}\quad 公共信息，分布模拟，软覆盖，几何成本，超度量，独立随机源
+
+\medskip
+\noindent{\color{deep}\bfseries Abstract.}
+We study distributed generation of finite joint laws by independent random sources and local deterministic maps. Each source pays its entropy times an affine function of the length of its recipient set. Under vanishing block total variation, we give a single-letter formula that charges conditional information increments in decreasing order of price. A support reduction by averaging sparse probability vectors preserves the output law exactly and controls the objective uniformly. The cost is continuous and additive on independent products. For uniform linear laws it reduces to a minimum-weight basis, yet the full entropy vector does not determine it. Two examples separate scale-by-scale optimization, nested auxiliaries, and actual source visibility. For positive pair lengths and positive spatial rate, nested auxiliaries are universally exact precisely for ultrametric diameters. Four joint outcomes suffice to detect every violation. A two-spin calculation clarifies the distinction between the cost of forming correlations and thermodynamic entropy.
+
+\medskip
+\noindent\textbf{Keywords}\quad Common information, distributed simulation, soft covering, ultrametrics.
+
+\vfill
+\noindent{\color{ink}\rule{\linewidth}{.4pt}}\par
+\noindent{\small\sffamily\color{ink}主要结果}\hfill
+{\small\hyperref[th:one]{单样本公式}\quad
+\hyperref[th:lin]{最低成本基}\quad
+\hyperref[th:strict]{严格层级}\quad
+\hyperref[th:tree]{超度量判据}\quad
+\hyperref[th:nogo]{次可加性障碍}\quad
+\hyperref[sec:audit]{核验索引}}
+\smallskip
+\clearpage
+
+\section{引言}\label{sec:intro}
+两个相距 $d$ 的站点各自需要一个公平比特。若要求两端输出完全相同，生成器可以只抽取一次，再把同一比特交给两端。若两端必须独立，则各自抽取即可。联合熵给出的费用是 1 和 2。若把每比特每单位长度的空间费记作 $\lambda$，这两项任务的最低费用分别变为 $1+\lambda d$ 和 2。三点以上，一个随机源可以同时到达许多端点，问题随即涉及共享范围的选择。
+
+用接收集合的几何宽度标定共享指标，受到欧氏张量渐近谱与算术张量几何工作的启发\cite{openaiE,openaiA}。转到经典分布时，有必要先明确允许哪些局部操作。设 $e_{ijk}=e_i\otimes e_j\otimes e_k$，令
+\[
+ D=e_{000}+e_{111},\quad P=e_{000}+e_{011}+e_{101}+e_{110},
+ \qquad M=\begin{pmatrix}1&1\\1&-1\end{pmatrix}.
+\]
+展开得 $M^{\otimes3}D=2P$。在实数域上，$M$ 可逆，非零标量可吸收到一个局部映射中。对任意局部线性限制单调的泛函在这两个张量上必然相等。而把支撑上的标签视为等概率输出时，两者的联合熵分别为 1 和 2。若要求几何退化时恢复经典联合熵，就不能同时把这样的基变换视为双向免费。本文保留观测标签，采用局部确定性处理。Hadamard 例子排除了更强的线性不变性，并不唯一刻画这个操作类。允许免费添加私有随机性也会破坏单站点的熵标定。
+
+\subsection{问题与结论}
+给定空间构型及目标律，允许每个站点同时读取若干独立源，要求它只用实际收到的源产生输出。我们研究三件事。第一，长块上的优化是否能化为一个单样本问题？第二，沿距离尺度逐一计算公共信息，会丢失什么？第三，在哪些几何上，只保留尺度的全序关系就足够？
+
+第~\ref{sec:model} 节引入四个含几何的泛函。第~\ref{sec:one} 节证明操作等式，第~\ref{sec:laws} 节给出可加性等结构性质。第~\ref{sec:lin} 节求解均匀线性律。第~\ref{sec:copy} 和第~\ref{sec:and} 节依次分离两个松弛，并给出可复算的数值区间。第~\ref{sec:tree} 节证明以下分类。设不同两点长度为正、空间费率为正，则
+\[
+ \left[\Nes(P)=\Phi_L(P)\ \text{对所有有限律成立}\right]
+ \ \Longleftrightarrow\
+ \left[L(S\cup T)=\max\{L(S),L(T)\}\ \text{只要 }S\cap T\ne\varnothing\right].
+\]
+右端只涉及长度表。左端甚至可以只检查各站点至多二元且联合支撑至多四点的分布。第~\ref{sec:limits} 节讨论次可加性与统计物理解释的界限。
+
+\subsection{与公共信息和多端模拟的关系}
+Gács 与 Körner 研究两方各自能确定的共同部分\cite{gk}。Wyner 研究通过共享辅助变量使两方条件独立的最小信息率\cite{wyner}。前者将导出我们的正支撑证书，后者将出现在最细的正尺度上。多变量推广见 Liu、Xu 与 Chen\cite{liu}，公共信息与精确模拟等问题的综述见 Yu 与 Tan\cite{yu}。Gray--Wyner 网络由观察到源序列的编码器发送公共与私有描述\cite{gray}。本文没有先验输入样本可供编码器描述，所有随机性都在生成账单内。精确公共信息问题\cite{kumar}关注共享随机量的精确模拟费用。本文将单次精确、长块精确与允许小误差的代价分开定义。
+
+与本文尤其接近的是两类多端模型。Chitambar、Hsieh 与 Winter 允许三方共享一种资源且其中两方另享一种资源，研究公有和私有相关性的转化\cite{chit}。本文同时允许所有非空接收集合，包含互不包含的多份源，并把每个站点的私有随机性也计入同一目标。Kurri、Prabhakaran 与 Sarwate 允许处理器接触独立随机源的子集，还允许协调者广播消息，分析不同可见性下的通信率\cite{kurri}。我们禁止额外消息，将全体可见源也作为独立随机源购买。允许协调者依赖其他源产生广播，与这里的独立性要求不同。
+
+可达性沿用 Cuff 的软覆盖思想\cite{cuff}和多址信道分辨率的独立码本方法\cite{frey,frey2}。我们给出任意固定输入数所需的方差计算，随后对局部函数和输入分布共同优化。有限独立隐变量网络有保持可观测分布的基数界\cite{rosset}。本问题还须控制源与输出的互信息。第~\ref{sec:compact} 节通过对稀疏表示取随机平均，同时处理这两个要求。
+
+\section{生成模型与四层几何熵}\label{sec:model}
+\subsection{资源与价格}
+设 $V$ 是非空有限站点集，$X=(X_v)_{v\in V}\sim P$，各 $\mathcal X_v$ 有限，$\mathcal X=\prod_v\mathcal X_v$，$N=|\mathcal X|$。除特别说明，$\log$ 以 2 为底，$H$、$I$ 以比特计，$h$ 为二元熵。$L:2^V\to[0,\infty)$ 对包含关系单调，在空集与单点上取零。以下 $D=L(V)$，$\lambda\ge0$ 为给定空间费率。通常省略泛函对 $L,\lambda$ 的依赖。
+
+非空接收集合编号为 $S_1,\ldots,S_k$，$k=2^{|V|}-1$。单样本实现 $\mathcal Y\to P$ 由相互独立的有限源 $Y_i$ 和确定性局部函数构成，满足
+\begin{equation}\label{eq:real}
+ X_v=f_v((Y_i)_{i:v\in S_i}),\qquad \law(X)=P,\qquad
+ J=\sum_{i=1}^k (1+\lambda L_i) H(Y_i),\quad L_i=L(S_i).
+\end{equation}
+相同范围的源合并为元组，缺席的源补常量。整块生成时各站点可以联合计算自己的全部 $m$ 个输出，源字母表允许随 $m$ 增长。定义
+\begin{align}
+ K_1(P)&=\inf_{\mathcal Y\to P}J,\qquad
+ \Kex(P)=\inf_{m\ge1}m^{-1} K_1(P^{\otimes m}),\label{eq:exact}\\
+ \Ktv(P)&=\inf_{\|Q_m-P^{\otimes m}\|_{\TV}\to0}\limsup_{m\to\infty}J_m/m .
+ \label{eq:ktv}
+\end{align}
+式~\eqref{eq:ktv} 的下确界遍历生成器序列，$Q_m$ 为输出律，$J_m$ 为账单，$\|\cdot\|_{\TV}$ 是 $\ell^1$ 距离的一半。拼接独立精确方案给出次可加性，故式~\eqref{eq:exact} 中的分块下确界也是极限。全部站点共享一份 $X$ 总能精确生成。
+
+\subsection{二部切割能看到什么}
+平面构型 $p=(p_v)$ 上令 $u_\theta=(\cos\theta,\sin\theta)$，$A_{\theta,t}=\{v:\langle p_v,u_\theta\rangle\le t\}$，$C_H(A)=I(X_A;X_{V\setminus A})$。定义
+\[
+ \mathcal G_H(p)=\tfrac12\int_0^\pi\!\int_{\R} C_H(A_{\theta,t})\,dt\,d\theta,\qquad
+ L(S)=\tfrac12\int_0^\pi w_S(\theta)\,d\theta ,
+\]
+其中 $w_S$ 是 $S$ 中点的投影极差。此归一化给出线段长度和三角形半周长。对凸多边形，沿边走一周的投影总变差是极差的两倍，逐边积分即可得到半周长公式。
+
+给定跨过切割的源元组后，两侧独立，故切割互信息至多是跨越源的熵。对同一份源，恰好在宽度为 $w_S(\theta)$ 的偏移区间内发生跨越。积分后，再以总源熵控制输出熵，得到 $H(P)+\lambda\mathcal G_H(p)\le K_1(P)$。对块生成器用同一不等式。每个子集的单位块熵在总变差趋零时收敛到目标边缘熵，见第~\ref{sec:converse} 节的耦合估计。切割类型有限，故下界也适用于 $\Ktv$。此下界与下面的逐尺度下界可以分别使用，不能直接相加。引言中副本与偶校验的均匀律在每个非平凡二部切割上都有一比特互信息，因而所有构型上的 $\mathcal G_H$ 相同。第~\ref{sec:lin} 节将给出连全部子集熵也相同的更强例子。
+
+\subsection{由支撑到可见源}
+在尺度 $0<r\le D$，称 $L_i<r$ 的源为便宜源，$\F_r$ 为只用便宜源可生成的律的集合。记 $U_r=(Y_i:L_i\ge r)$。由源的独立性，
+\begin{equation}\label{eq:layer}
+ J=H(Y_{[k]})+\lambda\int_0^D H(U_r)\,dr .
+\end{equation}
+设 $0=r_0<r_1<\cdots<r_m=D$ 列出所有不同的正长度，$\delta_j=r_j-r_{j-1}$。本节 $m$ 指尺度数。各积分在 $(r_{j-1},r_j]$ 上取常值，$D=0$ 时按空和处理。
+
+\lead{第一层，支撑分量。}
+在 $\supp P$ 上，若两个结果的差异仅发生于某个 $L(S)<r$ 的集合内，就连一条边。令 $Z_r$ 为 $X$ 所属连通分量的编号。定义
+\begin{equation}\label{eq:B}
+ \B(P)=H(P)+\lambda\int_0^D H(Z_r)\,dr .
+\end{equation}
+
+\lead{第二层，逐尺度的公共信息。}
+分别为每个阈值选取有限标签，令
+\begin{equation}\label{eq:W}
+ W_r(P)=\inf_{U:\,P_{X|u}\in\F_r}I(X;U),\qquad
+ \E(P)=H(P)+\lambda\int_0^D W_r(P)\,dr .
+\end{equation}
+条件只约束正权重分支。分支内的生成方案可以依赖标签。对任意在 $\F_r$ 上满足 $\Ex_Q g\ge H(Q)$ 的函数 $g$，有 $W_r(P)\ge H(P)-\Ex_Pg$。反向对所有这些仿射上界取上确界即得等号。事实上 $H(P)-W_r(P)$ 是点集 $(Q,H(Q))$ 的凸包上边界。将上边界正上方的点与紧凸包分离，再令高度差趋零即可。仿射常数可以吸收到 $g$ 中。紧性见下文。
+
+\lead{第三层，嵌套公共信息。}
+取同一联合律中的有限标签 $U_1,\ldots,U_m$，满足 $U_{j+1}$ 是 $U_j$ 的函数，且 $P_{X|U_j=u}\in\F_{r_j}$。令
+\begin{equation}\label{eq:nest}
+ \Nes(P)=H(P)+\lambda\inf_{\text{可行链}}\sum_{j=1}^m\delta_j I(X;U_j).
+\end{equation}
+例如，在由远到近的细分树中，子节点记录祖先编号就保证了确定性关系。若加细一个免费族不变的区间，可以复制标签。反向保留该段互信息最小的标签，删除其余标签仍可行。故定义与加细无关。
+
+\lead{第四层，真实可见性。}
+按 $L_1\ge\cdots\ge L_k$ 排列接收集合，$w_i=1+\lambda L_i$，$Y_{<i}=(Y_1,\ldots,Y_{i-1})$。对一套实现定义
+\begin{equation}\label{eq:phi}
+ \begin{aligned}
+ C_L(\mathcal Y)&=\sum_i w_i I(X;Y_i\mid Y_{<i})
+ = H(P)+\lambda\int_0^D I(X;U_r)\,dr,\\
+ \Phi_L(P)&=\inf_{\mathcal Y\to P}C_L(\mathcal Y).
+ \end{aligned}
+\end{equation}
+等式由互信息链式法则及 $H(X\mid Y_{[k]})=0$ 得到。等长源的顺序无关紧要。这里的 $U_r$ 必须取自同一套源和函数。给定昂贵源后，未收到它们的站点不能随标签更换函数。
+
+\claim{命题}{层级与极值}\label{th:hier}
+恒有
+\begin{equation}\label{eq:hier}
+ H(P)\le\B(P)\le\E(P)\le\Nes(P)\le\Phi_L(P)\le(1+\lambda D)H(P).
+\end{equation}
+$\E$ 与 $\Nes$ 的最优化都能达到，且在固定输出字母表上连续。
+
+\lead{证明。}
+正权重条件律的支撑包含于 $\supp P$。任一免费实现的正支撑输入是直积，任意两个输入可逐份替换，每次只在便宜源的接收集合上改变输出。因此每个条件分支落在一个连通分量内。$Z_r$ 同时由输出和标签决定，故 $H(Z_r)\le W_r$。嵌套链在每层都可行。真实实现给定 $U_r$ 后，其余源仍相互独立，构成一条可行链。全局源直接生成 $X$ 给出最后的不等式。
+
+固定其他源与解码函数，只改变一个源的概率表，输出便在若干条件律之间作凸组合。由 Carathéodory 定理，每个源依次压到至多 $N$ 个符号即可保持输出。解码表只有有限种选择，所以 $\F_r$ 紧。对嵌套树，逐层保留子节点的概率向量和一个实数收益，即该子树对加权条件熵之和的贡献。每个节点至多需要 $N+1$ 个孩子。补足分支数时可复制正权重节点并给副本零权。各节点的混合等式与免费约束闭，故最优加权条件熵可以取到，并关于根分布上半连续。
+
+若 $P_n\to P$，取 $\alpha_n=\min_{P(x)>0}P_n(x)/P(x)\to1$。根部以权重 $\alpha_n$ 接入 $P$ 的最优树，剩余质量用点质量树。收益至少为原收益的 $\alpha_n$ 倍，故也下半连续。单尺度为同一论证的特例。\done
+
+\section{从长块费用到单样本变分问题}\label{sec:one}
+
+\claim{定理}{单样本公式}\label{th:one}
+在任意有限站点、有限字母表及上述单调长度表上，
+\begin{equation}\label{eq:oper}
+ \boxed{\displaystyle \inf\liminf_m J_m/m=\Ktv(P)=\Phi_L(P)
+ \ \le\ \Kex(P)\ \le\ K_1(P).}
+\end{equation}
+两种极限的下确界取遍同一类块总变差趋零的序列。$\Phi_L$ 在整个输出概率单纯形上连续。这里不限制块源字母表的增长速度。结合命题~\ref{th:hier} 得到完整层级
+\[
+ H\le\B\le\E\le\Nes\le\Phi_L=\Ktv\le\Kex\le K_1 .
+\]
+推论~\ref{th:strict} 给出前四步同时严格的例子。后两个不等号不作严格性断言。
+
+\subsection{固定实现的费率分配}
+固定 $\mathcal Y\to P$。对 $F\subseteq[k]$ 记 $I_F=I(X;Y_F)$。考虑多面体
+\begin{equation}\label{eq:poly}
+ \sum_{i\in F}R_i\ge I_F\qquad(\varnothing\ne F\subseteq[k]).
+\end{equation}
+令 $r_i=I(X;Y_i\mid Y_{<i})$。由源独立性，若 $A\subseteq B$ 且 $i\notin B$，则
+\[
+ I(X;Y_i\mid Y_A)=H(Y_i)-H(Y_i\mid X,Y_A)\le I(X;Y_i\mid Y_B).
+\]
+在 $F$ 内按指标顺序求和得 $r$ 可行，每个前缀均取等。令 $w_{k+1}=0$，将第 $i$ 条前缀界乘 $w_i-w_{i+1}$ 相加可知 $r$ 最小化 $\sum_i w_iR_i$，且 $\sum_i r_i=H(P)$。这些约束依赖于所选实现。不能要求同一输出律的其他实现满足这组特定的下界。
+
+\subsection{多码本软覆盖}\label{sec:cover}
+固定 $\eta>0$。每份源独立生成含 $M_i=\lceil2^{m(r_i+2\eta)}\rceil$ 个码字的码本，码字分别独立服从 $P_{Y_i}^{\otimes m}$。运行时只向 $S_i$ 提供第 $i$ 个独立均匀索引。站点用所收索引查表，按坐标施行式~\eqref{eq:real} 的函数。随机码本只用于选取确定设计。
+
+记 $p=P^{\otimes m}$，$W(x\mid y)$ 为给定全部输入块 $y$ 后输出 $x$ 的概率，在此模型中取值为零或一。对 $p(x)>0$ 令
+\[
+ Z(x,y)=\frac{W(x\mid y)}{p(x)},\qquad
+ Z_F(x,y_F)=\Ex_{Y_{F^c}}Z(x,Y).
+\]
+这里 $Y_i$ 暂指按原分布独立抽取的长度 $m$ 的输入块。对固定 $x$ 有 $\Ex_Y Z=1$，且输出几乎必然在目标支撑内。若存在非空 $F$ 使 $Z_F>2^{m(I_F+\eta)}$，则将 $Z$ 截断为零，所得函数记为 $\widetilde Z$。令
+\[
+ e_m=\sum_xp(x)\Ex_Y[Z-\widetilde Z].
+\]
+这是联合律下至少一次违反阈值的概率。联合正支撑上的 $\log Z_F$ 是 $m$ 个独立同分布信息密度的和，均值为 $mI_F$。单样本信息密度在有限正支撑上有界。由弱大数定律和有限并界，$e_m\to0$。
+
+固定 $x$，令 $T_x$ 为所有码字索引元组上的 $\widetilde Z$ 平均。按两组索引恰好在哪些坐标重合来计算方差。没有重合时协方差为零。若重合集合为 $F\ne\varnothing$，给定重合码字后两项条件独立，包括完全重合时两项均为常数的情形。二者的条件均值是同一函数 $b(Y_F)$，满足
+\[
+ 0\le b\le Z_F\ind_{\{Z_F\le2^{m(I_F+\eta)}\}},\qquad \Ex b\le1.
+\]
+所以乘积期望 $\Ex b^2\le2^{m(I_F+\eta)}$。恰好重合在 $F$ 的有序对占比至多为 $\prod_{i\in F}M_i^{-1}$。由式~\eqref{eq:poly}，
+\[
+ \operatorname{Var}(T_x)\le
+ \sum_{F\ne\varnothing}2^{m(I_F+\eta)}\prod_{i\in F}M_i^{-1}
+ \le (2^k-1)2^{-m\eta}.
+\]
+未截断平均正是码本输出律 $Q_m$ 相对于 $p$ 的密度。截断损失、中心化波动和截断偏差三项合计给出
+\[
+ \Ex\|Q_m-p\|_1\le 2e_m+\sqrt{(2^k-1)2^{-m\eta}} .
+\]
+各块长可选一套确定码本，使误差不超过右端。由 $M_i<2^{m(r_i+2\eta)+1}$，归一化索引熵至多为 $r_i+2\eta+1/m$。先对序列取下确界，再令 $\eta\downarrow0$ 并优化实现，得到 $\Ktv\le\Phi_L$。
+
+\subsection{用稀疏概率表的平均压缩支撑}\label{sec:compact}
+第~\ref{sec:model} 节的单次凸组合约化能保持输出律，却可能大幅改变式~\eqref{eq:phi}。这对于反向界是实质性困难，因为块源的字母表大小没有上界。
+
+\claim{引理}{一致的支撑压缩}\label{th:sparse}
+给定正整数 $B$，限制各源至多取 $BN$ 个值，记最优值为 $\Phi_{L,B}$。存在只依赖于 $N,B$ 的 $\epsilon_B\to0$，使得对所有 $P$，
+\begin{equation}\label{eq:support}
+ 0\le\Phi_{L,B}(P)-\Phi_L(P)\le k\lambda D\,\epsilon_B .
+\end{equation}
+
+\lead{证明。}
+在当前实现中，固定除 $Y_i$ 外的源分布和全部函数。将 $Y_i$ 设为 $y$ 时，输出律记为 $Q_y$。当前概率向量 $p_i$ 位于多面体
+\[
+ \mathcal P_i=\{q\ge0:\ \textstyle\sum_y q(y)Q_y=P\}.
+\]
+等式已蕴含归一化。每个极点支撑至多为 $N$，否则对应向量线性相关，可在支撑内沿核方向作双向小扰动。写 $p_i=\sum_\ell a_\ell e^{(\ell)}$，其中各极点系数严格为正。非负性保证 $\supp e^{(\ell)}\subseteq\supp p_i$，替换不引入新的正概率条件事件。
+
+按系数 $a_\ell$ 独立抽取 $B$ 个极点，令 $p_i'$ 为这些概率表的算术平均。每次抽样都精确保留 $P$，支撑至多为 $BN$，且 $\Ex p_i'=p_i$。若 $i\in F$，则 $H(X\mid Y_F)$ 关于 $p_i$ 线性，故 $I_F$ 的期望不变。若 $i\notin F$，$Y_F$ 的分布不变。固定正概率的 $y_F$，新的输出条件律 $q'$ 是 $B$ 个独立同分布概率向量的平均，其均值为原来的 $q$。概率向量的平方范数至多为 1，故
+\[
+ \sum_x\operatorname{Var}(q'(x))\le B^{-1},\qquad
+ \Ex\|q'-q\|_1\le\sqrt{N/B}.
+\]
+令 $\tau=(N/B)^{1/4}$，以 $\omega_N$ 表示熵关于 $\ell^1$ 距离的连续模。熵在紧单纯形上一致连续，故 $\omega_N(\tau)\to0$。按距离是否超过 $\tau$ 分割，用 Markov 不等式得
+\[
+ \Ex|H(q')-H(q)|\le\omega_N(\tau)+\tau\log N=:\epsilon_B .
+\]
+对 $y_F$ 平均，再沿式~\eqref{eq:phi} 积分，期望增费不超过 $\lambda D\epsilon_B$。选取一个不超过此界的确定替换，逐份处理全部 $k$ 个源，最后对初始实现取下确界即得式~\eqref{eq:support}。抽样只用于选择概率表，无需在协议中共享额外标签。\done
+
+\lead{连续性。}
+对每个 $P$ 以及每个趋于它的 $P_n$，直接让全局源抽取联合输出，用至多 $N\le BN$ 个值就可实现。受限问题的可行集始终非空。补齐字母表后响应函数的选择有限，概率表属于紧集，输出约束闭，目标是有限个联合熵的线性组合。因此最优值达到。取沿下极限的最优解收敛子列，极限在 $P$ 上可行，得到 $\Phi_{L,B}$ 下半连续。一致逼近给出 $\Phi_L$ 下半连续。
+
+反向将 $P_n$ 写成 $\alpha_n P+(1-\alpha_n)R_n$，其中 $\alpha_n$ 如命题~\ref{th:hier}。在全局源中加入独立选择币，按接收集合预备两分支的独立随机数。给定选择币后，未选分支的源与输出独立。对基础熵和每个正阈值用链式法则，以 $w_*=1+\lambda D$ 记全局单价，得
+\[
+ \Phi_L(P_n)\le w_* h(\alpha_n)+\alpha_n\Phi_L(P)
+                 +(1-\alpha_n)w_*\log N .
+\]
+故 $\Phi_L$ 连续。这不要求原问题存在统一有限字母表上的精确最优解。
+
+\subsection{从任意块生成器反推单样本费用}\label{sec:converse}
+设实际块律为 $Q$，时间边缘为 $Q_j$。令 $T(Q)=\sum_{j=1}^m H(Q_j)-H(Q)$。由条件熵次可加性，任一昂贵源元组 $U$ 满足
+\[
+ H(U)\ge I(X^m;U)\ge\sum_{j=1}^m I(X_j;U)-T(Q).
+\]
+在每个站点的块输出函数之后接上第 $j$ 个坐标投影，保留全部块源，便得到 $Q_j$ 的精确实现。同一投影适用于所有阈值。用式~\eqref{eq:layer} 和 $H(Y_{[k]})\ge H(Q)$ 得
+\begin{equation}\label{eq:block}
+ J_m\ge \sum_j\Phi_L(Q_j)-(1+\lambda D)T(Q).
+\end{equation}
+记 $\varepsilon_m=\|Q-P^{\otimes m}\|_{\TV}\to0$。投影使每个 $Q_j$ 离 $P$ 至多 $\varepsilon_m$。有
+\[
+ T(Q)=\sum_j(H(Q_j)-H(P))+(mH(P)-H(Q)).
+\]
+对有限字母表上的两分布取最大耦合，按失配指示变量展开条件熵，失配概率 $e$ 给出的熵差上界为 $h(e)+e\log|\mathcal A|$。充分大时 $\varepsilon_m\le1/2$，因此
+\[
+ \begin{aligned}
+ \left|\sum_j(H(Q_j)-H(P))\right|&\le m[h(\varepsilon_m)+\varepsilon_m\log N]=o(m),\\
+ |H(Q)-mH(P)|&\le h(\varepsilon_m)+\varepsilon_m m\log N=o(m).
+ \end{aligned}
+\]
+对任意 $\eta>0$，下半连续性给出 $P$ 的一个总变差邻域，其内 $\Phi_L\ge\Phi_L(P)-\eta$。最终全部边缘都落在同一邻域内。将式~\eqref{eq:block} 除以 $m$，先取下极限，再令 $\eta\downarrow0$，得到 $\liminf J_m/m\ge\Phi_L(P)$。结合软覆盖对上极限的可达性及精确模拟的定义，定理~\ref{th:one} 得证。单个序列的费用仍可以振荡。\done
+
+\clearpage
+\section{代数规律与尺度标定}\label{sec:laws}
+
+\claim{定理}{乘积、局部处理与带标签混合}\label{th:laws}
+对 $F\in\{\B,\E,\Nes,\Phi_L\}$，在同一组站点逐站配对两个独立系统有 $F(P\otimes Q)=F(P)+F(Q)$。任意逐站确定性映射使 $F$ 不增加。若所有站点均可读出分支标签 $B$，$\Pr(B=b)=v_b$，则
+\begin{equation}\label{eq:flag}
+ F\left(\bigoplus_b v_bP_b\right)
+   =(1+\lambda D)H(v)+\sum_bv_bF(P_b).
+\end{equation}
+
+\lead{证明。}
+独立乘积的正支撑分量正好是两边分量的直积。路径可以分别投影，反向可以先移动一个坐标再移动另一个。对于其余三者，逐接收集合配对独立源或逐层配对独立标签给出可加上界。反向投影到两个边缘，保留同一标签及所有父子关系。对独立的 $X,X'$ 有
+\[
+ I(X,X';U)=I(X;U)+I(X';U)+I(X;X'\mid U).
+\]
+这给出反向界。局部确定性处理把允许的路径送到允许的路径，因而新分量由旧分量决定。免费实现和真实实现均可复合该处理，互信息服从数据处理不等式，联合熵也不增。
+
+对 $0<r\le D$，没有便宜源到达全体。改变一份便宜源至少有一个站点的读数不变，故全体共同标签不变。逐个替换正支撑上的输入可知，每个免费分支都确定 $B$。支撑路径也不能跨越不同的 $B$。对真实实现，固定全局源 $Y_V$ 后逐份改变其余源，得到 $B$ 只依赖于 $Y_V$。因此给定 $B$ 后各源仍独立，每层昂贵源元组都确定 $B$。链式法则即给出式~\eqref{eq:flag} 的下界。反向在全局源中放入 $B$，预备各分支独立方案并按标签选择。未选中的源对输出无贡献。$D=0$ 时结论直接来自香农熵。\done
+
+\lead{标定与稳定性。}
+独立站点用私有源即可精确生成。$\lambda D\to0$ 时，式~\eqref{eq:hier} 给出联合熵极限。加入独立私有随机币时可保证 $\Phi_L-H$ 不增，基础熵则可能增加。若只保留部分站点，可将接收集合与之取交。其余站点输出常量时，反向直接补常量，故添删常量站点保持价格。
+
+对固定实现，式~\eqref{eq:poly} 的最小费率组合总和为 $H(P)$。用旧长度的最优费率估计新目标，再交换两表并取下确界，得到
+\[
+ |\Phi_L(P)-\Phi_{L'}(P)|\le\lambda H(P)\|L-L'\|_\infty .
+\]
+同一论证给出逐集合长度单调性。欧氏情形保持刚体不变，放大空间等于同比放大费率。式~\eqref{eq:flag} 只对可见标签成立。对分支权重取最大值得 $w_*\log\sum_b 2^{F(P_b)/w_*}$，由 Gibbs 不等式即证。这给出一种带标签的加法结构，不蕴含无标签混合的凹性。
+
+\section{均匀线性律与熵向量的局限}\label{sec:lin}
+
+\claim{定理}{最低成本基}\label{th:lin}
+设 $C\le\bigoplus_{v\in V}\mathbb F_q^{m_v}$ 是 $k_0$ 维线性子空间，$P$ 是其均匀律。对 $x\in C$ 记 $\ell(x)=L(\{v:x_v\ne0\})$。则
+\begin{equation}\label{eq:basis}
+ \begin{aligned}
+ \B(P)=\E(P)=\Nes(P)&=\Phi_L(P)=\Ktv(P)=\Kex(P)=K_1(P)\\
+ &=\left(k_0+\lambda\min_{\mathcal A\text{ 为 }C\text{ 的基}}
+                      \sum_{x\in\mathcal A}\ell(x)\right)\log q .
+ \end{aligned}
+\end{equation}
+竞争方案可以使用任意非线性局部函数和非均匀随机源。
+
+\lead{证明。}
+令 $C_{<r}$ 为所有 $\ell(x)<r$ 的向量张成的子空间。每个允许的单步改动之差都在该生成集内，反过来将线性组合逐项加到起点即可实现一条路径，因为标量乘法不会扩大支撑。因此 $Z_r$ 的分量恰是 $C_{<r}$ 的陪集。均匀性给出 $H(Z_r)=(k_0-\dim C_{<r})\log q$。
+
+将非零码字按成本递增扫描，只选取使秩增加的向量。对每个阈值，入选的便宜向量构成 $C_{<r}$ 的基，其他任何基都不可能在阈值下选出更多向量。这是 Rado--Edmonds 贪心原理\cite{rado,edmonds}的向量拟阵情形。逐层计数得到
+\[
+ \min_{\mathcal A}\sum_{x\in\mathcal A}\ell(x)
+   =\int_0^D(k_0-\dim C_{<r})\,dr .
+\]
+每个入选基向量配一份独立均匀域元素，送给支撑上的站点。各站点求局部线性组合，恰好生成 $P$，账单为 $\B(P)$。由式~\eqref{eq:hier} 和定理~\ref{th:one} 完成夹逼。\done
+
+\lead{副本与校验。}
+二元全体副本由全一向量生成，价格为 $1+\lambda D$。对零和码 $\sum_v x_v=0$，将长度小于 $r$ 的点对连边。便宜码字的非零支撑位于同一连通分量。每个分量上的零和子空间由边差张成，而边差均为便宜码字。故最低成本由点对长度的最小生成树给出，二元价格为 $|V|-1+\lambda\,\mathrm{MST}$。三角形三边 $a\le b\le c$ 时，副本与偶校验的空间费之差为 $\lambda(a+b-c)/2$，后者较高。
+
+\claim{推论}{全部子集熵仍不足以决定价格}\label{th:vector}
+取非退化平面三角形，边 $12,23,31$ 的长度分别为 $a,b,c$，$c$ 最长，$D=(a+b+c)/2$。设 $u,v,w$ 为独立公平比特。考虑以下两个三站点系统。
+\begin{center}
+\begin{tabular}{lccc}
+\toprule
+系统 & 站点 1 & 站点 2 & 站点 3\\
+\midrule
+$T$，每边一份比特 & $(u,w)$ & $(u,v)$ & $(v,w)$\\
+$F$，共同副本与偶校验 & $(u,v)$ & $(u,v\oplus w)$ & $(u,w)$\\
+\bottomrule
+\end{tabular}
+\end{center}
+每个单点熵为 2，任意两点都恢复全部三个比特。故两系统所有子集熵相同。在 $T$ 中每个非零系数迫使对应边的两端发生变化，便宜子空间由便宜边生成。在 $F$ 中改变 $u$ 必须改变三个点，其余方向组成校验码。定理~\ref{th:lin} 给出
+\[
+ \Phi_L(T)=3+\lambda(a+b+c),\qquad
+ \Phi_L(F)=3+\lambda(a+b+D).
+\]
+差值为 $\lambda(a+b-c)/2$，对正费率严格为正。单位等边三角形和单位费率时分别为 6 和 $13/2$。因此即便把全熵向量作任意非线性处理，也不能恢复几何费用。\done
+
+\section{第一道间隙：跨尺度的相容性}\label{sec:copy}
+
+\subsection{重复观测的一般解}
+令三个站点输出 $X=(A,A,C)$，前两个站点的集合长度为 $a$，全体长度为 $D$。记 $\CW(A;C)=\min_{A\perp C\mid U} I(A,C;U)$。
+
+\claim{定理}{重复观测}\label{th:copy}
+对任意有限联合律，
+\begin{align}
+ \E(P)&=H(A,C)+\lambda\bigl[aH(A)+(D-a)\CW(A;C)\bigr],\label{eq:ecopy}\\
+ \Nes(P)=\Phi_L(P)&=H(A,C)+\lambda\min_{A\perp C\mid U}
+             [D I(A,C;U)+aH(A\mid U)].\label{eq:copy}
+\end{align}
+
+\lead{证明。}
+当两个局部输出相等时，固定它们共同看到的源，剩余输入相互独立。条件独立且相等的输出必为常量。因此每个免费分支在 $r\le a$ 时必须固定 $A$，在 $a<r\le D$ 时必须满足 $A\perp C$。后一情形中副本只可依赖前两站点独享的源。两类条件均充分，分别用第三点私有源，或用一份两点源和一份私有源即可。这给出式~\eqref{eq:ecopy}。
+
+把远程标签记为 $U$，近程细分记为 $Z$。$Z$ 必须确定 $(U,A)$，故 $I(A,C;Z)\ge I(A,C;U)+H(A\mid U)$。选 $Z=(U,A)$ 达到等号，给出嵌套值。真实实现先用全局源抽 $U$，再用独立的两点源和私有源按 $U$ 选择对应条件样本。每份源可预抽各个 $u$ 所需的独立样本。先揭示 $U$ 再揭示两点源，互信息增量依次为 $I(A,C;U)$ 和 $H(A\mid U)$。由式~\eqref{eq:phi} 取等。$a=0$ 或 $a=D$ 时删去零权层即可，后一情形可取 $U=A$。有限乘积律的紧性与凸包论证保证最小值达到。\done
+
+若 $0<a<D$ 且 $\lambda>0$，将式~\eqref{eq:copy} 与式~\eqref{eq:ecopy} 相减，除以 $\lambda$ 得
+\begin{equation}\label{eq:conflict}
+ \min_{A\perp C\mid U}
+ \left[(D-a)\{I(A,C;U)-\CW(A;C)\}+a I(C;U\mid A)\right].
+\end{equation}
+两个非负项同时为零恰当且仅当某个 Wyner 最优标签还满足 $C\perp U\mid A$。记 $T(A)$ 为 $A$ 所决定的条件概率向量 $P_{C|A}$。同时满足两个条件独立关系时，在正概率 $(a',u)$ 上有 $P_{C|A=a'}=P_{C|U=u}$，故 $T(A)$ 由 $U$ 决定。反向令 $U=T(A)$ 即可。因此取等也等价于 $\CW(A;C)=H(T(A))$。
+
+\subsection{三个可能结果}
+只在 $000,110,001$ 上放置质量 $p,q,s>0$，总和为 1。下文用齐次熵函数
+\[
+ g(u,v)=(u+v)\,h\bigl(u/(u+v)\bigr),\qquad g(0,0)=0 .
+\]
+每个条件独立分支都落在 $A=0$ 或 $C=0$ 上，否则会产生禁用的 $(A,C)=(1,1)$。相同轴上的分支按凹性可合并。设原点质量中有 $x$ 分给 $C=0$ 轴，记 $H=H(A,C)$，以下取 $\lambda>0$。则
+\begin{align*}
+ \CW&=H-\max_{0\le x\le p}\{g(q,x)+g(s,p-x)\}=H-h(p),\\
+ (\Phi_L-H)/\lambda
+   &= D H-\max_{0\le x\le p}\{(D-a)g(q,x)+Dg(s,p-x)\}.
+\end{align*}
+第一行最大点为 $x_W=pq/(q+s)$，因为 $\partial_xg(t,x)=\log(1+t/x)$。在 $x=0$ 时标签可取 $A$，其互信息为 $H(A)$，严格凹性给出 $\CW<H(A)=H(T(A))$。故整个三点族在 $0<a<D$ 时都有严格间隙。
+
+\claim{例}{精确对数间隙}\label{th:copygap}
+置 $a=1,D=2,\lambda=1$，可取直线上的 $0,1,2$ 或三边 $1,3/2,3/2$ 的三角形。令 $(p,q,s)=(1/3,1/2,1/6)$，$\ell=\log 3$。此时 $H=2/3+\ell/2$，$H(A)=1$，$\CW=4/3-\ell/2$。两个尺度分别优化得到 $\E=3$。联合优化时导数为零给出 $x=1/6$，两轴的总权重为 $2/3,1/3$，非零条件概率为 $3/4,1/2$。最大收益为 $2-\ell/2$，故
+\begin{equation}\label{eq:gapone}
+ \boxed{\E=3<\Nes=\Phi_L=\Ktv=\log 9 .}
+\end{equation}
+与之相符，近层单独优化可将全部原点质量分给 $A=0$ 轴，远层最优则要求 $x_W=1/4$。共用一棵细分树改变了最优分配。
+
+\lead{独立的块下界。}
+为说明形式化证明如何绕开一般的软覆盖定理，设长块生成器输出 $(\widehat A,\widehat B,\widehat C)$，误差为 $\varepsilon$。把全局源和副本对独享源分别记为 $U,R$。给定二者，前两块条件独立，设条件概率为 $p_x,q_x$，则 $\sum_xp_xq_x\le\max_x p_x$。用条件众数 $\widetilde A=f(U,R)$ 替换第一块的错误率至多为副本失配率，故至多 $\varepsilon$。修复的端点律 $Q=\law(\widetilde A,\widehat C)$ 距目标端点块律至多 $2\varepsilon$。给定 $U$，$\widetilde A$ 与 $\widehat C$ 独立。由 $H(R)\ge H(\widetilde A\mid U)$ 得
+\[
+ J_m\ge H(Q)+\lambda\{D H(Q)-(D-a)H(\widetilde A\mid U)-D H(\widehat C\mid U)\}.
+\]
+右侧两个加权条件熵之和至多为各时间边缘的最优加权条件熵之和，由有限凸包的上半连续性和第~\ref{sec:converse} 节的熵估计即得渐近下界。例~\ref{th:copygap} 还可用切线逐项控制。设分支的端点成功概率为 $\alpha,\gamma$，则
+$h(\alpha)+2h(\gamma)\le2-\alpha\ell$ 在 $\alpha\gamma=0$ 时成立，分别用 $3/4$ 与 $1/2$ 的切线。由紧性，对任意 $\eta>0$ 可在右侧加 $\eta+M_\eta\alpha\gamma$ 使不等式处处成立。最后一项的平均由禁用格的误差控制。这是附录所列块证明采用的稳定化方法。
+
+\section{第二道间隙：接收者能否看见标签}\label{sec:and}
+
+\subsection{一个没有重复观测的三角形}
+令 $B,C$ 为独立公平比特，$A=B\land C$，$X=(A,B,C)$。以输出名指代站点。取
+\[
+ a=L(AB)=2,\qquad b=L(AC)=3,\qquad c=L(BC)=9/2,\qquad
+ D=19/4,\quad\lambda=1 .
+\]
+图~\ref{fig:and} 所示构型可取 $A=(0,0)$、$B=(2,0)$、$C=(-29/16,\sqrt{1463}/16)$。无一对站点的输出相同，也没有单个站点决定另一个站点。
+
+\begin{figure}[htb]
+\centering
+\begin{minipage}[c]{.36\linewidth}
+\centering
+\begin{tikzpicture}[scale=1.04, every node/.style={font=\small}]
+\coordinate (a) at (0,0);
+\coordinate (b) at (2,0);
+\coordinate (c) at (-1.8125,2.3906);
+\fill[pale] (a)--(b)--(c)--cycle;
+\draw[deep,very thick] (c)--node[left=4pt]{$3$}(a)--node[below]{$2$}(b);
+\draw[ink,thick] (b)--node[above right=1pt]{$9/2$}(c);
+\fill[rust] (a) circle(2.4pt) node[left=3pt]{$A$};
+\fill[ink] (b) circle(2.4pt) node[right=2pt]{$B$};
+\fill[ink] (c) circle(2.4pt) node[above=2pt]{$C$};
+\end{tikzpicture}
+\end{minipage}\hfill
+\begin{minipage}[c]{.62\linewidth}
+\centering\small
+\begin{tabular}{cccc}
+\toprule
+尺度 & 标签 & 剩余随机性 & 互信息\\
+\midrule
+$(3,D]$ & 常量 & $AB,AC$ 两独立源 & $0$\\
+$(2,3]$ & $C$ & $B$ 私有或 $AB$ 共享 & $1$\\
+$(0,2]$ & $(C,A)$ & 仅 $C=0$ 时 $B$ 私有 & $3/2$\\
+\bottomrule
+\end{tabular}
+\end{minipage}
+\caption{不等边三角形和一条可行嵌套链。中间层允许按 $C$ 的值改变 $B$ 的取样方式，但 $AC$ 源无法告知 $B$ 应当使用哪一种方式。}\label{fig:and}
+\end{figure}
+
+\claim{命题}{不依赖最优解的分离}\label{th:cut}
+上述系统满足 $\Nes\le6<13/2\le\Ktv\le7$。
+
+\lead{证明。}
+图中的链给出 $2+1+2\cdot(3/2)=6$。沿 $AB,AC$ 发送两比特并在 $A$ 求与给出真实费用上界 7。对任意长块生成器，设块误差为 $\varepsilon$，固定跨越 $B\mid AC$ 的源元组 $U$。在给定 $U$ 的每个分支、每个时间坐标，记 $B,C$ 取 1 的概率为 $\beta,\gamma$，逻辑与关系的错误率为 $e$。由 $B$ 与 $(A,C)$ 条件独立，$C=1$ 时用 $A$ 猜测 $B$，故 $e\ge\gamma\min\{\beta,1-\beta\}$。任取 $\eta>0$，取 $\delta\in(0,1/2)$ 使 $h(\delta)<\eta$，则
+\[
+ h(\beta)+h(\gamma)\le 1+\eta+e/\delta^2 .
+\]
+事实上两个因子中若有一个小于 $\delta$，相应熵小于 $\eta$，否则 $e\ge\delta^2$。分支平均后逐坐标相加得
+\[
+ 2m-o(m)\le H(B^m,C^m)\le H(U)+m(1+\eta+\varepsilon/\delta^2).
+\]
+先令块长趋于无穷、误差趋零，再令 $\eta$ 趋零。这个切割至少需要每样本一比特，$C\mid AB$ 同理。将两切割分别乘以 $3/2,3$，对 $AB,AC,BC,ABC$ 四种源累计权重为 $3/2,3,9/2,9/2$，均不超过其长度。基础费至少为 2，空间费至少为 $9/2$。\done
+
+\subsection{嵌套最优值的三次方程}
+在 $r>3$ 取常量始终可行，且不会增加费用。剩余两层标签由远到近记为 $U,Z$。于是 $\Nes=8-\max[H(X\mid U)+2H(X\mid Z)]$。给定 $U$ 后 $(A,B)$ 与 $C$ 独立。若 $C$ 可变，$C=0$ 要求 $A=0$，$C=1$ 要求 $A=B$，两者迫使 $B=0$。故分支只有三类。$C=0$ 时可保留 $B$ 的私有随机性，收益为 $3H(B)$。$C=1$ 时 $A=B$ 必须在近层固定，收益只有 $H(B)$。$B=0$ 时可保留 $C$ 的私有随机性，收益为 $3H(C)$。各熵在分支内计算。
+
+按凹性合并同类。将 $BC=00,01,10,11$ 四格质量均放大至 1。设 $00$ 中的 $x$ 归第一类，$01$ 中的 $y$ 归第二类，剩余部分归第三类。$10,11$ 分别只能归前两类，故
+\begin{equation}\label{eq:cubic}
+ \Nes=8-\tfrac14\max_{0\le x,y\le1}
+ \{3g(x,1)+g(y,1)+3g(1-x,1-y)\}.
+\end{equation}
+前两项给出严格凹性。内点驻点满足 $x(1-y)=1-x$ 和 $(1+y)/y=(1+x)^3$，即
+\[
+ 2x^3+5x^2+3x-4=0,\qquad y=2-1/x .
+\]
+多项式在 $(1/2,1)$ 上严格递增且两端异号。唯一根给出可行内点，因而给出全局最优值。
+
+\subsection{可见源的分支分类}
+下面的刚性是从三角形推向任意站点数的关键。
+
+\claim{引理}{逻辑与的矩形刚性}\label{th:rigid}
+在非空直积上若 $f(i,k)\land g(j,k)=A(i,j)$ 恒成立，且 $A(i_0,j_0)=1$，则 $f$ 只依赖 $i$，$g$ 只依赖 $j$。事实上 $f(i_0,k)=g(j_0,k)=1$ 对所有 $k$ 成立，代回原式得 $f(i,k)=A(i,j_0)$，$g(j,k)=A(i_0,j)$。\done
+
+依次揭示全局源 $U$、$BC$ 源 $G$、$AC$ 源、$AB$ 源和私有源。相对于全部信息按 $D$ 计价，后四类源每比特的折扣依次为 $r_*=D-c=1/4$、$q=D-b=7/4$、$p=D-a=11/4$ 和 $D$。以下固定 $U=u$，只在正支撑上讨论。
+
+\lead{分支一，$11$ 有正质量。}
+取 $i,j$ 分别为 $AB,AC$ 源，$k$ 合并 $G$ 和两端私有源。$A$ 看不见 $k$，自己的私有源又不影响两端，故可固定。由引理~\ref{th:rigid}，$B,C$ 只使用各自与 $A$ 共享的源，服从参数为 $\beta,\gamma$ 的乘积律 $Q_{\beta,\gamma}$。节省为
+\[
+ S(\beta,\gamma)=p h(\beta)+q h(\gamma).
+\]
+包括退化参数在内的所有乘积律均可用这两份源实现。
+
+\lead{分支二，$A$ 恒为零。}
+记条件律为 $Q=(z,x,y,0)$。给定 $G$ 后两端独立，且至少一端恒为零。剩余熵由是否出现 $00$ 的二元熵给出，故 $H(X\mid G)\le h(z)$。按 $x:y$ 用 $G$ 选择允许 $01$ 还是 $10$，再由所选端点以概率 $1-z$ 私下输出 1 即可取等。$x+y=0$ 时用常量。揭示 $G$ 的信息享受折扣 $r_*$，余下信息至多享受 $D$。最优节省及其齐次延拓为
+\[
+ T(z,x,y)=Dg(z,x+y)+r_*g(x,y).
+\]
+归一化时右侧等于 $r_*H(Q)+(D-r_*)h(z)$。两类分支可由全局源选择，按分支预备相互独立的源。与式~\eqref{eq:flag} 的构造相同，未选入的信息不计入增量。故 $\Phi_L$ 等于 $23/2$ 减去以均匀分布为重心的两类分支最大平均节省。两类律与收益的图像之并紧，凸包仍紧。
+
+\subsection{原始方案与四格价格证书}
+取有理数 $u=0.82315353304158$，$v=0.76797021794176$。把 $(1,1,1,1)$ 拆成两行
+\[
+ (uv,u,v,1),\qquad (z,x,y,0)=(1-uv,1-u,1-v,0).
+\]
+首行为乘积律的倍数，$\beta_0=1/(1+u),\ \gamma_0=1/(1+v)$。令 $f=z+x+y$，
+\[
+ S_0=p(1+v)g(u,1)+q(1+u)g(v,1),\qquad
+ J_0=23/2-\{S_0+T(z,x,y)\}/4.
+\]
+此方案给出上界 $J_0$。为控制所有分解，给每格标价
+\[
+ \begin{aligned}
+ t_{00}&=D\log(f/z),&
+ t_{11}&=S_0-uvt_{00}-ut_{01}-vt_{10},\\
+ t_{01}&=D\log\frac f{x+y}+r_*\log\frac{x+y}{x},&
+ t_{10}&=D\log\frac f{x+y}+r_*\log\frac{x+y}{y}.
+ \end{aligned}
+\]
+前三格是 $T$ 的梯度，凹性及一次齐次性保证所有第二类分支的节省不超过均价，所选第二行取等。对第一类令
+\[
+ F(\beta,\gamma)=S(\beta,\gamma)-\langle t,Q_{\beta,\gamma}\rangle,\qquad
+ d=t_{00}+t_{11}-t_{01}-t_{10}.
+\]
+在所选点 $F=0$。Hessian 对角元为 $-p/[(\ln2)\beta(1-\beta)]$ 和 $-q/[(\ln2)\gamma(1-\gamma)]$，非对角元为 $-d$。下述有理运算证得 $|d|<1$，故 $\nabla^2 F\preceq -I$。二次上界配方并连续延拓至边界得
+\[
+ F\le \eta_*:=\tfrac12\{(p\log u-t_{10}+t_{00}-d\gamma_0)^2+
+ (q\log v-t_{01}+t_{00}-d\beta_0)^2\}<10^{-24}.
+\]
+任何分解的格子均价都为 $\sum_{ij}t_{ij}/4=(S_0+T)/4$。平均后得 $J_0-\eta_*\le\Ktv\le J_0$。
+
+\begin{table}[htb]
+\centering
+\caption{公平逻辑与的有理包围区间。每行端点之差均为 $10^{-12}$。}\label{tab:bounds}
+\begin{tabular}{lrr}
+\toprule
+量 & 下端点 & 上端点\\
+\midrule
+$\Nes$ & 5.820671522868 & 5.820671522869\\
+$\Ktv$ & 6.960730680702 & 6.960730680703\\
+$\Ktv-\Nes$ & 1.140059157833 & 1.140059157834\\
+\bottomrule
+\end{tabular}
+\end{table}
+
+表~\ref{tab:bounds} 由有理区间计算得到。对三次方程二分 92 次，再用 $g$ 的逐坐标单调性。各对数先剥离 2 的整数次幂，对 $1\le t\le2$ 令 $s=(t-1)/(t+1)$，用几何级数积分给出的界
+\[
+ 0\le\ln t-2\sum_{j=0}^{n-1}\frac{s^{2j+1}}{2j+1}
+ \le\frac{2s^{2n+1}}{(2n+1)(1-s^2)},\qquad n=36.
+\]
+除以 $\ln 2$ 时交换分母的上下端点。差值在按展示精度向外舍入之前计算。脚本无须重现找到 $u,v$ 的过程。
+
+\claim{推论}{同一分布上的四处严格不等式}\label{th:strict}
+在本节三角形上，把公平逻辑与同第~\ref{sec:copy} 节的三结果系统逐站独立配对，让两个副本在 $AB$ 上。对所得单一分布，
+\[
+ H<\B<\E<\Nes<\Phi_L=\Ktv\le\Kex\le K_1 .
+\]
+事实上，副本系统在 $r\le a$ 的分量由副本值编号，在 $r>a$ 时两轴经原点连通。故 $\B-H=aH(A)>0$，$\E-\B=(D-a)\CW>0$，后者因端点不独立。这里采用本节的 $a,D$，仍有 $0<a<D$，从而式~\eqref{eq:conflict} 给出第三处严格性。命题~\ref{th:cut} 提供第四处，逐项用定理~\ref{th:laws} 相加即可。\done
+
+
+\section{超度量直径的充要判据}\label{sec:tree}
+
+三角形上的间隙来自一份信息的两种用途。接收者拿到它之后可以产生自己的输出，还可以据它选择下一步的随机源。若一个源能按原价扩展到整个相关簇，所有需要作选择的站点就能看见同一个标签。下面证明这种可能性恰有一个几何刻画。
+
+\claim{主定理}{四结果判据}\label{th:tree}
+设 $\lambda>0$，不同两点满足 $L(\{i,j\})>0$。在第~\ref{sec:model} 节的假设下，下列条件等价。
+\begin{enumerate}
+\setlength{\itemsep}{1pt}
+\item 对所有有限字母表及分布，$\Nes(P)=\Phi_L(P)$。
+\item 对每个站点至多二元、联合支撑至多四点的分布，$\Nes(P)=\Phi_L(P)$。
+\item 对所有相交的集合 $S,T$，
+\begin{equation}\label{eq:union}
+ L(S\cup T)=\max\{L(S),L(T)\}.
+\end{equation}
+\item $d(i,j)=L(\{i,j\})$ 是超度量，即 $d(i,k)\le\max\{d(i,j),d(j,k)\}$，且每个非空 $S$ 都有 $L(S)=\diam_d S=\max_{i,j\in S}d(i,j)$。
+\end{enumerate}
+前两项中均可用 $\Ktv$ 替换 $\Phi_L$。若条件 3 失败，下文给出的分离例在单次精确生成中就达到真实费用。
+
+\subsection{从相交并到删点条件}
+将式~\eqref{eq:union} 用于 $\{i,j\}$ 和 $\{j,k\}$ 得强三角不等式。固定 $S$ 中一点为锚，将 $S$ 写成连接锚与其余点的点对之并，反复应用同一等式得到直径公式。反向经由 $S\cap T$ 中任一点使用强三角不等式，即控制全部跨集合点对。故条件 3 与 4 等价。
+
+\claim{引理}{双删点}\label{th:fork}
+条件 3 失败当且仅当存在 $|W|\ge3$ 及相异的 $i,j\in W$ 使
+\begin{equation}\label{eq:fork}
+ \max\{L(W\setminus\{i\}),L(W\setminus\{j\})\}<L(W).
+\end{equation}
+\lead{证明。}
+取违规的 $S,T$，令 $r=\max\{L(S),L(T)\}$，固定 $k\in S\cap T$。在 $S\cup T$ 内选含 $k$ 且价格超过 $r$ 的最小基数集合 $W$。它不包含于任一原集合。取 $i\in W\setminus T$、$j\in W\setminus S$，两者互异且均异于 $k$。删去任一仍含 $k$，由最小性得式~\eqref{eq:fork}。反向取两个删点集即可。\done
+
+\subsection{充分性与树递推}
+假设条件 4。有限超度量与层次聚类树的对应可参见 Carlsson 与 Mémoli\cite{carlsson}。这里直接构造所需的树。以 $V$ 为根，每个非单点簇 $C$ 的高度为 $d_C=L(C)$。在 $C$ 内按 $d(i,j)<d_C$ 分类。强三角不等式使这成为等价关系，子簇 $C_1,\ldots,C_k$ 的直径严格下降，递归终于单点。在阈值 $d_C$ 下，每份便宜源局限在一个子簇中，故免费律必是子簇律的乘积。反向，每个子簇可用一份便宜源生成任意簇内律。
+
+\claim{命题}{树上递推公式}\label{th:bell}
+单点置 $F_{\{v\}}(P)=H(P)$。其余节点取
+\begin{equation}\label{eq:bell}
+ F_C(P)=
+ \min_{P=\sum_u t_u\bigotimes_j Q_{j,u}}
+ \left\{(1+\lambda d_C)I(X_C;U)+
+              \sum_u t_u\sum_j F_{C_j}(Q_{j,u})\right\},
+\end{equation}
+其中 $\Pr(U=u)=t_u$，给定 $U=u$ 的分布为所示乘积。则在限制到 $C$ 的长度表上 $F_C=\Nes=\Phi_L$。每个节点至多需 $|\mathcal X_C|+1$ 个分支。
+
+\lead{证明。}
+从嵌套链取最远标签 $U$。由上段，条件律恰须为子簇乘积。所有后续标签都确定 $U$，故基础熵提供一次 $I(X_C;U)$，每个正尺度再按 $\lambda$ 计费。给定 $U=u$，投影任一后续标签 $Z$ 所对应的方案到每个子簇，把各源范围同子簇取交即可。独立的子簇输出满足
+\[
+ I(X_C;Z\mid U=u)\ \ge\ \sum_j I(X_{C_j};Z\mid U=u).
+\]
+上式由条件熵次可加性得出。超过子簇直径的部分对子簇可用常量标签。反向在各子簇独立取链，按全部阈值的共同细分配对。在高于各自根的层次补常量，逐层互信息相加。再把 $u$ 附到每层，给出递推式恰为嵌套值。命题~\ref{th:hier} 给出最优链，保留条件概率向量和一个子树收益即可压缩分支数。
+
+现按树高归纳实现同一价格。向 $C$ 内所有成员提供独立根源 $U$。为每个 $u$、每个子簇预备相互独立的递归方案。站点根据祖先标签选择分支，相同接收范围上的源合并。对 $0<r\le d_C$，揭示的源中总有 $U$。给定 $U=u$ 后，未选中源与输出独立，选中的子方案相互独立。若 $U_{r,j,u}$ 是相应子方案的昂贵源元组，则
+\[
+ I(X_C;U_r)=I(X_C;U)+\sum_u t_u\sum_j I_{Q_{j,u}}(X_{C_j};U_{r,j,u}).
+\]
+右端下标指在具体子方案中计算。积分并加回联合熵就得到式~\eqref{eq:bell}。这一步依赖式~\eqref{eq:phi} 的互信息定价，直接计算预备源的原始熵会多付费。故 $\Phi_L\le F_C$，反向由命题~\ref{th:hier} 得到。\done
+
+这证明了 $4\Rightarrow1$。显然 $1\Rightarrow2$。以下证明 $2\Rightarrow3$。
+
+\subsection{必要性与偏置逻辑与实验}
+设式~\eqref{eq:fork} 成立。限制到 $W$，在其余站点补常量，不改变费用。写
+\[
+ R=W\setminus\{i,j\},\qquad a=L(R\cup\{i\}),\quad b=L(R\cup\{j\}),\quad D=L(W).
+\]
+交换端点后 $0<a\le b<D$。不需要限制 $L(\{i,j\})$。取独立同分布比特 $B,C$，其共同分布 $\pi$ 满足
+\begin{equation}\label{eq:bias}
+ \pi(0)=\epsilon=2^{-2D/(D-b)},\qquad h_*=h(\epsilon).
+\end{equation}
+令 $i,j$ 分别输出 $B,C$，每个 $R$ 内的站点输出 $A=B\land C$，所得律记作 $P_*$。我们将证明
+\begin{equation}\label{eq:witness}
+ \begin{aligned}
+ \Nes(P_*)&\le[2+\lambda(a+b-a\epsilon)]h_*,\\
+ \Phi_L(P_*)=\Ktv(P_*)=\Kex(P_*)=K_1(P_*)&=[2+\lambda(a+b)]h_* .
+ \end{aligned}
+\end{equation}
+
+\lead{嵌套上界。}
+沿用图~\ref{fig:and} 的标签，在 $r>b$、$a<r\le b$、$0<r\le a$ 三段分别取常量、$C$ 和 $(C,A)$。第一段用两个删点集。第二段给定 $C$，只需向 $R\cup\{i\}$ 提供 $B$。第三段只有 $C=0$ 时需要 $i$ 私下抽取 $B$。三段的互信息为 $0,h_*,(2-\epsilon)h_*$，即使 $a=b$ 也成立。积分得到第一行。分别把 $B,C$ 送给两个删点集的真实方案给出第二行的单次上界。
+
+\lead{从任意实现归约。}
+将覆盖 $R$ 全体的源，按同时到达的端点为两者、仅 $i$、仅 $j$、两者皆无，依次合并为 $U,I,J,Z$。其余所有源合为 $G$，包括只给两端的共享源。这些元组相互独立。只考虑正支撑，固定 $U=u$。每次改变 $G$ 中的一份源，总有一个 $R$ 中的站点不受影响。所有副本在整个正支撑上都相同，故逐份替换可知 $A$ 与 $G$ 的取值无关。两端看不到 $Z$，又因 $A=B\land C$，$Z$ 不影响任何输出。因此
+\[
+ B=f_u(I,G),\quad C=g_u(J,G),\quad
+ f_u(i',k)\land g_u(j',k)=A_u(i',j')\quad\text{对所有正支撑输入}.
+\]
+允许两端读取整个 $G$ 并忽略多余坐标，把 $G$ 中所有源的空间价格降至零。对原方案，每一阈值的新昂贵源元组都可由旧元组投影得到，故其积分只会减小。
+
+\lead{同一张价格表控制所有分支。}
+令 $X=(B,C)$，其余输出由它决定。记 $Q_u$ 为其条件律，$H_u$ 表示给定 $U=u$ 的熵。降价后依次揭示 $U,J,I,G$，与按全局长度提供全部信息相比，未乘费率的节省为 $\Ex s_U$，其中
+\begin{equation}\label{eq:saving}
+ s_u=(D-b)H(Q_u)+(b-a)H_u(X\mid J)+a H_u(X\mid I,J).
+\end{equation}
+这由 $D H(X)-[D I(X;U)+b I(X;J\mid U)+a I(X;I\mid U,J)]$ 展开即得。给四格标价
+\[
+ t_{xy}=(D-a)\log\frac1{\pi(x)}+(D-b)\log\frac1{\pi(y)} .
+\]
+若 $Q_u(11)>0$，引理~\ref{th:rigid} 迫使 $B$ 只依赖 $I$、$C$ 只依赖 $J$。式~\eqref{eq:saving} 最后一项为零，中项内的熵至多为 $H_u(B)$。由 Gibbs 不等式，
+\[
+ s_u\le(D-a)H_u(B)+(D-b)H_u(C)\le\langle Q_u,t\rangle .
+\]
+若 $Q_u(11)=0$，三个熵均至多为 2，故 $s_u\le2D$。其余每格至少有一个零，式~\eqref{eq:bias} 恰使 $t_{xy}\ge(D-b)\log(1/\epsilon)=2D$。这一步使任意小的正差 $D-b$ 都能被检出。
+
+由于 $\sum_u\Pr(U=u)Q_u=\pi\otimes\pi$，平均节省至多为 $(2D-a-b)h_*$。从 $2Dh_*$ 扣除并恢复费率，得到真实费用下界 $[2+\lambda(a+b)]h_*$。定理~\ref{th:one} 完成式~\eqref{eq:witness} 的夹逼。因此
+\[
+ \boxed{\Phi_L(P_*)-\Nes(P_*)\ \ge\ \lambda a\epsilon h_*>0 .}
+\]
+这与条件 2 矛盾，主定理~\ref{th:tree} 得证。该下界无须假定所展示的嵌套链最优。\done
+
+\subsection{赋值树、路径距离与检验规模}
+在有限个互异的 $p$ 进数上，令 $d(x,y)=p^{-v_p(x-y)}$，其中 $p$ 为素数，$v_p(0)=+\infty$。赋值不等式 $v_p(x-z)\ge\min\{v_p(x-y),v_p(y-z)\}$ 给出超度量性。任取集合内一点为球心，用其直径作半径就能覆盖全体，而任何覆盖球的半径都不小于此直径。故按最小包含闭球半径计价时，式~\eqref{eq:bell} 完全精确。
+
+一般树的路径距离有不同结论。直线上的 $0,1,2$ 按直径计价，取中点输出逻辑与，$a=b=1,D=2,\epsilon=1/16$。单位费率下，$\Nes\le(63/16)h(1/16)<4h(1/16)=\Phi_L$。平面平均宽度下，任意三个不同站点也都能分离。若最长边唯一，则强三角不等式失败。若最长边并列，则三点不共线，半周长严格超过最长边。
+
+四个结果足够，所需站点数却没有统一上界。令 $|V|\ge3$，含至少两点的真子集都取长度 1，全集取 2。每个真子集都满足主定理的条件 4，唯独全集失败。另须注意正性假设。若三条边均为零而三点全集收费，则只有一个正层，全局标签可以选择每个免费分支的方案，嵌套依然精确，式~\eqref{eq:union} 却失败。若 $\lambda=0$，各层都退化为联合熵。
+
+
+\clearpage
+\section{次可加性与物理解释的边界}\label{sec:limits}
+
+\subsection{同一分布的两种计量}
+若 $X$ 完整记录有限微观状态，吉布斯熵为 $\sg=-\kb\sum_x P(x)\ln P(x)=\kb\ln 2\,H(P)$。等概率的 $\Omega$ 个微观状态给出 $\kb\ln\Omega$。粗粒化读数本身的熵不包含每个读数内部的简并度。定义 $\sgeo=\kb\ln 2\,\Phi_L$，使两种计量具有相同的单位。
+
+固定温度 $T>0$ 和能量函数 $E(x)$，令 $F_T(Q)=\Ex_Q E-T\sg(Q)$。每个正概率条件分支都采用同一能量函数。平均能量相消，得到信息热力学的标准恒等式\cite{parrondo}
+\[
+ \Delta F_T(X;U):=\sum_u P(u)F_T(P_{X|u})-F_T(P)
+ =\kb T\ln2\,I(X;U).
+\]
+将它逐层代入式~\eqref{eq:phi} 得
+\begin{equation}\label{eq:phys}
+ T(\sgeo-\sg)=\lambda\inf_{\mathcal Y\to P}\int_0^D\Delta F_T(X;U_r)\,dr .
+\end{equation}
+下确界在积分之外。若 $P$ 为正则平衡律，则 $F_T(Q)-F_T(P)=\kb T D_{\rm KL}(Q\Vert P)$，此处相对熵用自然对数。一般情形下式~\eqref{eq:phys} 也成立。能量项的消去说明这条等式无法单独决定实际制备功。各层还可能重复计入同一份信息。
+
+\subsection{双自旋的精确解}
+取 $\sigma_1,\sigma_2\in\{-1,1\}$，能量为 $-J\sigma_1\sigma_2$，$\beta=1/(\kb T)$，两点距离 $d$，$\alpha=\lambda d$。配分函数为 $4\cosh(\beta J)$，平衡律及相关系数为
+\[
+ P_\rho(x,y)=(1+\rho xy)/4,\qquad \rho=\tanh(\beta J).
+\]
+两边缘均匀。定义 $s(t)=(\ln 2)h((1+\sqrt t)/2)$。记以自然对数计的 Wyner 公共信息为 $\CW^{(e)}=(\ln2)\CW$。
+
+\claim{命题}{双自旋价格}\label{th:spins}
+对 $-1\le\rho\le1$，含连续延拓的两个端点，
+\begin{equation}\label{eq:spin}
+ \begin{aligned}
+ \sg/\kb&=\ln2+s(\rho^2),\\
+ \CW^{(e)}(\rho)&=\ln2+s(\rho^2)-2s(|\rho|),\\
+ \sgeo/\kb&=\ln2+s(\rho^2)+\alpha\CW^{(e)}(\rho).
+ \end{aligned}
+\end{equation}
+
+\lead{证明。}
+第一式按两自旋是否同向计算。两站点只有一份共享源，给定它后两端独立，反向可按条件律私下取样，故各层从 $\E$ 到 $\Phi_L$ 一致，空间项由 Wyner 公共信息给出。为说明平方根的来源，重证对称二元源公式\cite{wyner,lapidoth}。设条件独立标签 $U$ 给出的两个条件均值为 $m_U,n_U$，则 $\Ex m_Un_U=\rho$。由对数级数，
+\[
+ s(t)=\ln2-\sum_{k\ge1}\frac{t^k}{2k(2k-1)}.
+\]
+它在 $[0,1]$ 上递减且凹。因此
+\[
+ \Ex[s(m_U^2)+s(n_U^2)]\le
+ 2s\bigl(\Ex[m_U^2+n_U^2]/2\bigr)\le 2s(|\rho|).
+\]
+取公平符号 $U=\pm1$，在分支内独立取样，条件均值分别为 $U\sqrt{|\rho|}$ 和 $\operatorname{sgn}(\rho)U\sqrt{|\rho|}$。两边缘与乘积均值确定整个二元律，故恰好实现 $P_\rho$ 且处处取等。用联合熵减去最大条件熵即得第二式，从而得到第三式。\done
+
+\begin{figure}[htb]
+\centering
+\includegraphics[width=.98\linewidth]{ising-entropy.png}
+\caption{双自旋在 $\lambda d=1/2$ 时的两种熵。右图减去独立点的共同取值 $2\kb\ln2$，显出一次尖角与二次损失的差异。}\label{fig:spin}
+\end{figure}
+
+\subsection{任意正费率的次可加性障碍}
+将式~\eqref{eq:spin} 在独立点展开，固定 $\alpha$ 得
+\begin{equation}\label{eq:cusp}
+ \begin{aligned}
+ \sg/\kb &=2\ln2-\tfrac12\rho^2+O(\rho^4),\\
+ \CW^{(e)} &=|\rho|-\tfrac13\rho^2+O(|\rho|^3),\\
+ \sgeo/\kb &=2\ln2+\alpha|\rho|-
+             (\tfrac12+\tfrac{\alpha}{3})\rho^2+O(|\rho|^3).
+ \end{aligned}
+\end{equation}
+图~\ref{fig:spin} 中，平方根出现在最优条件均值里，熵的尖角主项为 $|\rho|$。有限系统的配分函数在 $J=0$ 附近解析，尖角来自优化。
+
+\claim{定理}{次可加性不可能定理}\label{th:nogo}
+固定任意 $\lambda d>0$。若一个以比特计的泛函 $F$ 在单点等于香农熵，在两点满足 $F\ge\E$，则存在严格正的二元联合律使
+\[
+ F(X,Y)>F(X)+F(Y).
+\]
+\lead{证明。}
+对充分小的非零 $\rho$，由式~\eqref{eq:cusp}，$\E(P_\rho)=\Phi_L(P_\rho)>2$，而两边缘各为一比特。\done
+
+这也排除了 $\E,\Nes,\Phi_L$ 在所有子集上的强次可加性。要求交集非空时，添一个常量站点即可。该结论涉及相关站点的拆分，与独立系统的乘积可加性相容。又因 $P_0=(P_\rho+P_{-\rho})/2$，两端费用均严格高于中点，故无标签混合一般不凹。
+
+最后令能量恒为零，初态为小正相关的 $P_{\rho_0}$。各自旋以相同速率 $\gamma>0$ 独立翻转，正反跃迁率相同，对均匀平衡律满足细致平衡。单个自旋均值的衰减因子为 $e^{-2\gamma t}$，故 $\rho(t)=\rho_0e^{-4\gamma t}$。沿这条路径，$\sg$ 严格增加，$\sgeo$ 严格减少。后者由正半轴上收敛级数的右导数在零点趋于 $\alpha>0$ 得出。
+
+\lead{结论。}
+式~\eqref{eq:oper} 赋予几何熵一个操作含义，即在指定接收范围、局部规则及费率下形成空间关联态所需的渐近随机性费用。超度量判据精确回答了何时能只用一条标签链计算它。式~\eqref{eq:phys} 提供条件自由能表示，双自旋反例则划定了它与热力学状态熵的界限。
+
+
+\clearpage
+\begingroup
+\small
+\linespread{1.07}\selectfont
+\begin{thebibliography}{99}
+\setlength{\itemsep}{5pt plus 1pt}
+\setlength{\parskip}{0pt}
+\bibitem{openaiE}
+OpenAI. \emph{Euclidean Geometry in the Asymptotic Spectrum of Tensors}.
+\href{https://github.com/openai/math/blob/main/preprints/Euclidean-geometry-in-the-asymptotic-spectrum-of-tensors-November-24-2026/paper.pdf}{Preprint, 24 November 2026}.
+\bibitem{openaiA}
+OpenAI. \emph{Arithmetic Tensor Geometry}.
+\href{https://github.com/openai/math/blob/main/preprints/Arithmetic-tensor-geometry-December-11-2026/paper.pdf}{Preprint, 11 December 2026}.
+\bibitem{gk}
+P. Gács and J. Körner.
+\href{https://cs-web.bu.edu/faculty/gacs/papers/commoninf.pdf}{Common information is far less than mutual information}.
+\emph{Problems of Control and Information Theory}, 2(2), 149--162, 1973.
+\bibitem{wyner}
+A. D. Wyner. The common information of two dependent random variables.
+\emph{IEEE Transactions on Information Theory}, 21(2), 163--179, 1975. \doi{10.1109/TIT.1975.1055346}.
+\bibitem{liu}
+W. Liu, G. Xu and B. Chen. The common information of $N$ dependent random variables.
+\emph{48th Annual Allerton Conference on Communication, Control, and Computing}, 2010. \arxiv{1010.3613}.
+\bibitem{yu}
+L. Yu and V. Y. F. Tan. Common information, noise stability, and their extensions.
+\emph{Foundations and Trends in Communications and Information Theory}, 19(3), 264--546, 2022. \doi{10.1561/0100000122}.
+\bibitem{gray}
+R. M. Gray and A. D. Wyner. Source coding for a simple network.
+\emph{Bell System Technical Journal}, 53(9), 1681--1721, 1974. \doi{10.1002/j.1538-7305.1974.tb02812.x}.
+\bibitem{kumar}
+G. R. Kumar, C. T. Li and A. El Gamal. Exact common information.
+\emph{IEEE International Symposium on Information Theory}, 2014. \arxiv{1402.0062}.
+\bibitem{chit}
+E. Chitambar, M.-H. Hsieh and A. Winter. The private and public correlation cost of three random variables with collaboration.
+\emph{IEEE Transactions on Information Theory}, 62(4), 2034--2043, 2016. \doi{10.1109/TIT.2016.2530086}.
+\bibitem{kurri}
+G. R. Kurri, V. M. Prabhakaran and A. D. Sarwate. Coordination through shared randomness.
+\emph{IEEE Transactions on Information Theory}, 67(8), 4948--4974, 2021. \doi{10.1109/TIT.2021.3091604}.
+\bibitem{cuff}
+P. Cuff. Distributed channel synthesis.
+\emph{IEEE Transactions on Information Theory}, 59(11), 7071--7096, 2013. \doi{10.1109/TIT.2013.2279330}.
+\bibitem{frey}
+M. Frey, I. Bjelaković and S. Stańczak. MAC resolvability: First and second order results.
+\emph{IEEE Conference on Communications and Network Security}, 560--564, 2017. \doi{10.1109/CNS.2017.8228683}.
+\bibitem{frey2}
+M. Frey, I. Bjelaković and S. Stańczak. The MAC resolvability region, semantic security and its operational implications.
+Preprint, 2017. \arxiv{1710.02342}.
+\bibitem{rosset}
+D. Rosset, N. Gisin and E. Wolfe. Universal bound on the cardinality of local hidden variables in networks.
+\emph{Quantum Information and Computation}, 18(11--12), 910--926, 2018. \arxiv{1709.00707}.
+\bibitem{rado}
+R. Rado. Note on independence functions.
+\emph{Proceedings of the London Mathematical Society}, (3) 7, 300--320, 1957. \doi{10.1112/plms/s3-7.1.300}.
+\bibitem{edmonds}
+J. Edmonds. Matroids and the greedy algorithm.
+\emph{Mathematical Programming}, 1, 127--136, 1971. \doi{10.1007/BF01584082}.
+\bibitem{carlsson}
+G. Carlsson and F. Mémoli.
+\href{https://www.jmlr.org/papers/v11/carlsson10a.html}{Characterization, stability and convergence of hierarchical clustering methods}.
+\emph{Journal of Machine Learning Research}, 11, 1425--1470, 2010.
+\bibitem{parrondo}
+J. M. R. Parrondo, J. M. Horowitz and T. Sagawa. Thermodynamics of information.
+\emph{Nature Physics}, 11, 131--139, 2015. \doi{10.1038/nphys3230}.
+\bibitem{lapidoth}
+A. Lapidoth and M. Wigger.
+\href{https://perso.telecom-paristech.fr/wigger/lapidothwigger_ISIT2016.pdf}{A necessary condition for the transmissibility of correlated sources over a MAC}.
+\emph{IEEE International Symposium on Information Theory}, 2016, Example 2.
+\end{thebibliography}
+\endgroup
+
+\clearpage
+\appendix
+\section{证明与复验索引}\label{sec:audit}
+每个定理的数学论证均在正文给出。表中列出独立核验覆盖的具体步骤，模块名省略 \file{.lean}。破折号表示该行依赖正文证明。形式化以有限类型表示正支撑和读数，需要从读数还原输出时要求联合读数单射。部分模块将 $\lambda$ 吸收到长度中。
+
+\begin{center}
+\small
+\linespread{1.13}\selectfont
+\setlength{\tabcolsep}{4pt}
+\renewcommand{\arraystretch}{1.54}
+\begin{tabular}{@{}p{.20\linewidth}p{.32\linewidth}p{.43\linewidth}@{}}
+\toprule
+\textbf{正文结果} & \textbf{Lean 模块或 Python 脚本} & \textbf{核验覆盖及文字证明范围}\\
+\midrule
+第~\ref{sec:model} 节，平面切割 & \file{GeoMI} & 切割积分、三角形宽度、副本与校验同切割。生成费用下界见正文。\\
+命题~\ref{th:hier} &
+\raggedright\file{Entropy}、\file{EntropyLaws}、\newline\file{Roof}、\file{Bridge} &
+支撑下界、账单积分、冻结源、对偶下界与积分夹逼。紧性和强对偶见正文。\\
+定理~\ref{th:one}，引理~\ref{th:sparse} & --- &
+多码本覆盖、极点平均、全单纯形连续性和一般块反向界均用解析证明。\\
+定理~\ref{th:laws} &
+\raggedright\file{FreeClosure}、\file{Nested}，\newline 另见上列模块 &
+免费族乘积及边缘封闭，$\B,W_r,\Nes$ 可加性。$\Phi_L$ 可加性及带标签混合律见正文。\\
+定理~\ref{th:lin}、推论~\ref{th:vector} &
+\raggedright\file{LinearCost}、\file{Triangle}、\file{GeneralizedEntropy} &
+单射编码、最低成本列交换、非线性竞争者下界和全熵向量分离。长块结论用定理~\ref{th:one}。\\
+定理~\ref{th:copy}、例~\ref{th:copygap} &
+\raggedright\file{Gap}、\file{GapStability}、\file{GapBlocks}、\file{GapTV}、\file{Repair} &
+三结果例的证书、稳定化、块下界及原始网络修复。一般端点公式和等号判据见正文。\\
+命题~\ref{th:cut} &
+\raggedright\file{Visibility}、\file{CutBound}、\file{Scalene} &
+独立于定理~\ref{th:one} 的嵌套上界与双切割块下界，得到 $6<13/2$ 的分离。\\
+引理~\ref{th:rigid}，表~\ref{tab:bounds}，推论~\ref{th:strict} &
+\file{check_scalene.py} &
+有理区间验证三次方程、曲率与梯度界。分支分类、对偶推导和乘积例见正文。\\
+主定理~\ref{th:tree}，引理~\ref{th:fork}，命题~\ref{th:bell} &
+\raggedright\file{TreeGeometry}、\file{TreeSplit}、\file{check_tree.py} &
+几何等价、双删点、单次因子化与二分递推。脚本枚举 3082 张长度表。整树实现见正文。\\
+式~\eqref{eq:witness}--\eqref{eq:saving} &
+\raggedright\file{TreeGate}、\file{TreeWitness}、\file{TreeRouting} &
+矩形刚性、分支价格、见证链及原始网络到降价证书的归约。降价与原积分的换算见正文。\\
+命题~\ref{th:spins}、定理~\ref{th:nogo} &
+\file{check_ising.py} &
+199 个有符号相关值、端点、级数及松弛的浮点核对。恒等式与不可能性由解析证明给出。\\
+历史附录 &
+\file{Masked}、\file{Fixed}、\newline\file{fixed_demo.py} &
+早期切割反演的独立结果，后续主定理不依赖这条支线。\\
+\bottomrule
+\end{tabular}
+\end{center}
+
+\lead{复验。}
+依照仓库 \file{README.md} 配置环境后，运行 \file{python verify_all.py}。随稿记录 \file{full-verification.txt} 包含 25 个模块的摘要、342 条定理声明的计数、111 项指定声明的公理依赖报告及四个脚本的输出。公理报告仅涉及 \file{propext}、\file{Classical.choice}、\file{Quot.sound}。这些抽查与全模块编译互补。单样本变分定理和普遍精确性定理尚未整体验证为 Lean 命题。
+\end{document}

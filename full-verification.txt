@@ -1,0 +1,168 @@
+Lean (version 4.19.0, x86_64-w64-windows-gnu, commit 6caaee842e94, Release)
+mathlib c44e0c8ee63ca166450922a373c7409c5d26b00b
+Clean temporary build, all project modules
+GeoMI.lean  exit 0  47 theorems  19 audits  SHA256 c4cc435588416097d1aa8359aa474da492712d997c8e1ba4c918cae3cd707872
+Entropy.lean  exit 0  13 theorems  0 audits  SHA256 c0f066ff35f9e92bd29ef244bb64f30e208a39561d65247b08011a6c8ed28e53
+Masked.lean  exit 0  18 theorems  8 audits  SHA256 b0e5ff4066e98bb4b647eaeee768af8d0024702e0c3fdcc1c454e05d79ce441a
+EntropyLaws.lean  exit 0  4 theorems  2 audits  SHA256 981a23534f0b9ee426ce2233d07bf05be2a3ed0991aa1554927bf938c82ec336
+LinearCost.lean  exit 0  10 theorems  0 audits  SHA256 b53279e200f0f3e8d692d4fd019a3dbf60a6ad8e473b580059fa875990c3ff06
+Roof.lean  exit 0  11 theorems  0 audits  SHA256 2247988e6d441687d20d4c53a9b8430698c587636ea883a73a097f1978b99a71
+Fixed.lean  exit 0  25 theorems  10 audits  SHA256 e0d8d19e1c3ea91f1cf6f6addfc588770904d1285f2d31509e1be2cd502b5885
+Triangle.lean  exit 0  12 theorems  2 audits  SHA256 30001490f75d779af6687d637062095f91dd7ec09daf52bfbd84277ffc097a24
+Bridge.lean  exit 0  12 theorems  0 audits  SHA256 84fc5dbff1de1e830cf8686e4ce46e7cc1dc01c394a65fc4282f108a0aeaab0d
+FreeClosure.lean  exit 0  8 theorems  4 audits  SHA256 50ae28d8ca60567757e3e081498e70fff319051aa64e03cbf46335fa493494c4
+Gap.lean  exit 0  29 theorems  4 audits  SHA256 f5a00fdeda487efc19d56c47a14637a134f705f020207df704e30e1152cc35fe
+GeneralizedEntropy.lean  exit 0  3 theorems  13 audits  SHA256 786aa6378f7f621f457dd5c5e1ff7009ffd4da8e9c69aaa9f6938923a789a7c4
+Nested.lean  exit 0  6 theorems  4 audits  SHA256 bb083a1f9cb5eab8c098765412eb57a6c3f202ec81a20dc60e82a79b8d28e2d7
+GapStability.lean  exit 0  13 theorems  4 audits  SHA256 ec22c6a85a0a70b72eeebfee04a4f9089b517ac07b3d0e82401588f57893295a
+TreeGeometry.lean  exit 0  3 theorems  2 audits  SHA256 e0baca52d02e6bb1626ae54fa4076e763930a3cc784e6ea8ad48ef63e1fe4cb8
+TreeSplit.lean  exit 0  4 theorems  2 audits  SHA256 3a457ac2bf2c5519dea0a4819aaa08ed1c59be3f3af5ba3b61f7136c4d4af890
+Visibility.lean  exit 0  10 theorems  2 audits  SHA256 e2b46b21b02b96340cf86dbeb698038bdb491666cf23cc3f80ab3441c02047a1
+GapBlocks.lean  exit 0  14 theorems  2 audits  SHA256 f36fd224df847b2f5c7af2f4abdd6f350e64883c9caa3a597e38ac913c152299
+TreeGate.lean  exit 0  17 theorems  4 audits  SHA256 a9a4752264f48ab15ea4aab0d0466e69da86a6b30b199fd7f1b30c2eabf754ec
+GapTV.lean  exit 0  15 theorems  4 audits  SHA256 6c6303c4feb4c37311cad711471fae47ceb67ab237170bf0ba38f11db31da3d5
+TreeWitness.lean  exit 0  19 theorems  7 audits  SHA256 179234050d365ad2c1ac3666549ce1649746601b9696c8e2ac8959ea8e2a132c
+Repair.lean  exit 0  18 theorems  6 audits  SHA256 0f704a4d7a263478a428347bcb6772b40705bb9123155034dda9a05aafb3a122
+TreeRouting.lean  exit 0  6 theorems  5 audits  SHA256 ca8575d331ca3c24b6f8b02ff9232dec75af9b916f76263ecc39fa71a8c279c9
+CutBound.lean  exit 0  16 theorems  0 audits  SHA256 ad08547ccf9fc60ab71d2795a1db32bd091b139b04c24cf28f6eb230a34cbb64
+Scalene.lean  exit 0  9 theorems  7 audits  SHA256 55445b7813823d50d3b6cdb500258e234f859d9ad04fb6afca91623892ec021a
+
+check_scalene.py  exit 0  SHA256 c7b2ba608d2de32103c76c9c7b864c66da23a35db8d5610cb3306ef15d234b3d
+E_nest in [5.820671522868, 5.820671522869]
+K_tv in [6.960730680702, 6.960730680703]
+gap in [1.140059157833, 1.140059157834]
+
+check_tree.py  exit 0  SHA256 543507e651379025a87e188ca710dc9e561240cc7041b7dbb866c0fce9ece530
+3 vertices 36 monotone tables {'tree': 12, 'surcharge': 6, 'non-ultra': 18}
+4 vertices 3046 monotone tables {'tree': 60, 'surcharge': 381, 'non-ultra': 2605}
+
+check_ising.py  exit 0  SHA256 1c85360180e36eb9f34380101e539cbf1f211399ae9218d9c2fc86a567afd302
+PASS  199 signed correlations, both endpoints, series and relaxation
+rho     S_G/k_B     C_W (nat)   S_geo/k_B    lambda*d=0.5
+0.00    1.3862944    0.0000000    1.3862944
+0.01    1.3862444    0.0099667    1.3912277
+0.10    1.3812860    0.0967288    1.4296504
+0.50    1.2554823    0.4224913    1.4667280
+1.00    0.6931472    0.6931472    1.0397208
+
+fixed_demo.py  exit 0  SHA256 ccb0ddf4ed8b75089bd60244a5e1e3164df85b81ff18460c2c5438fab8862a24
+horizontal: 16 subsets, max error 0 bits
+vertical: 16 subsets, max error 0 bits
+same full/single-deletion readings, different pair AB: 1.0 0.0
+irregular: 64 subsets, max error 8.88e-16 bits
+collinear: 64 subsets, max error 4.44e-16 bits
+parity: 16 subsets, max error 0 bits
+
+PASS  25 Lean modules, 342 theorem declarations, 111 axiom reports, 4 Python checks
+
+'GeoMI.strip_integral' depends on axioms: [propext, Classical.choice, Quot.sound]
+'GeoMI.geometric_formula' depends on axioms: [propext, Classical.choice, Quot.sound]
+'GeoMI.independent_formula' depends on axioms: [propext, Classical.choice, Quot.sound]
+'GeoMI.signed_formula' depends on axioms: [propext, Classical.choice, Quot.sound]
+'GeoMI.shannon_formula' depends on axioms: [propext, Classical.choice, Quot.sound]
+'GeoMI.cut_nonneg' depends on axioms: [propext, Classical.choice, Quot.sound]
+'GeoMI.G_nonneg' depends on axioms: [propext, Classical.choice, Quot.sound]
+'GeoMI.G_add' depends on axioms: [propext, Classical.choice, Quot.sound]
+'GeoMI.read_cut' depends on axioms: [propext, Classical.choice, Quot.sound]
+'GeoMI.distinguish' depends on axioms: [propext, Classical.choice, Quot.sound]
+'GeoMI.sharp_bound' depends on axioms: [propext, Classical.choice, Quot.sound]
+'GeoMI.probe_width' depends on axioms: [propext, Classical.choice, Quot.sound]
+'GeoMI.edge_integral' depends on axioms: [propext, Classical.choice, Quot.sound]
+'GeoMI.polygon' depends on axioms: [propext, Classical.choice, Quot.sound]
+'GeoMI.boundary' depends on axioms: [propext, Classical.choice, Quot.sound]
+'GeoMI.uniform_entropy' depends on axioms: [propext, Classical.choice, Quot.sound]
+'GeoMI.triangle' depends on axioms: [propext, Classical.choice, Quot.sound]
+'GeoMI.Example.same_G' depends on axioms: [propext, Classical.choice, Quot.sound]
+'GeoMI.Example.different_H' depends on axioms: [propext, Classical.choice, Quot.sound]
+'GeoMI.Masked.recover_step' depends on axioms: [propext, Classical.choice, Quot.sound]
+'GeoMI.Masked.complete' depends on axioms: [propext, Classical.choice, Quot.sound]
+'GeoMI.Masked.obstruction' depends on axioms: [propext, Classical.choice, Quot.sound]
+'GeoMI.Masked.one_mask' depends on axioms: [propext, Classical.choice, Quot.sound]
+'GeoMI.Masked.signed_triangle' depends on axioms: [propext, Classical.choice, Quot.sound]
+'GeoMI.Masked.opposite' depends on axioms: [propext, Classical.choice, Quot.sound]
+'GeoMI.Masked.threshold' depends on axioms: [propext, Classical.choice, Quot.sound]
+'GeoMI.Masked.recover_entropy' depends on axioms: [propext, Classical.choice, Quot.sound]
+'GeoEntropy.additive' depends on axioms: [propext, Classical.choice, Quot.sound]
+'GeoEntropy.planar_mono' depends on axioms: [propext, Classical.choice, Quot.sound]
+'GeoMI.Fixed.diagonal' depends on axioms: [propext, Classical.choice, Quot.sound]
+'GeoMI.Fixed.width_pos' depends on axioms: [propext, Classical.choice, Quot.sound]
+'GeoMI.Fixed.invert' depends on axioms: [propext, Classical.choice, Quot.sound]
+'GeoMI.Fixed.fixed_iff' depends on axioms: [propext, Classical.choice, Quot.sound]
+'GeoMI.Fixed.visible_iff' depends on axioms: [propext, Classical.choice, Quot.sound]
+'GeoMI.Fixed.error_identity' depends on axioms: [propext, Classical.choice, Quot.sound]
+'GeoMI.Fixed.local_iff' depends on axioms: [propext, Classical.choice, Quot.sound]
+'GeoMI.Fixed.order_iff' depends on axioms: [propext, Classical.choice, Quot.sound]
+'GeoMI.Fixed.synthesize' depends on axioms: [propext, Classical.choice, Quot.sound]
+'GeoMI.Fixed.indispensable' depends on axioms: [propext, Classical.choice, Quot.sound]
+'GeoEntropy.Triangle.same_marginals' depends on axioms: [propext, Classical.choice, Quot.sound]
+'GeoEntropy.Triangle.planar_gap' depends on axioms: [propext, Classical.choice, Quot.sound]
+'GeoEntropy.Roof.free_tensor' depends on axioms: [propext, Classical.choice, Quot.sound]
+'GeoEntropy.Roof.free_fst' depends on axioms: [propext, Classical.choice, Quot.sound]
+'GeoEntropy.Roof.free_snd' depends on axioms: [propext, Classical.choice, Quot.sound]
+'GeoEntropy.Roof.W_tensor' depends on axioms: [propext, Classical.choice, Quot.sound]
+'TwoScale.oldValue' depends on axioms: [propext, Classical.choice, Quot.sound]
+'TwoScale.compatible_lower' depends on axioms: [propext, Classical.choice, Quot.sound]
+'TwoScale.compatible_attained' depends on axioms: [propext, Classical.choice, Quot.sound]
+'TwoScale.separation' depends on axioms: [propext, Classical.choice, Quot.sound]
+'GeoEntropy.processing' depends on axioms: [propext, Classical.choice, Quot.sound]
+'GeoEntropy.collapsed' depends on axioms: [propext, Classical.choice, Quot.sound]
+'GeoEntropy.splice' depends on axioms: [propext, Classical.choice, Quot.sound]
+'GeoEntropy.lower' depends on axioms: [propext, Classical.choice, Quot.sound]
+'GeoEntropy.Code.choose_minimum' depends on axioms: [propext, Classical.choice, Quot.sound]
+'GeoEntropy.Code.exchange' depends on axioms: [propext, Classical.choice, Quot.sound]
+'GeoEntropy.Code.against_any' depends on axioms: [propext, Classical.choice, Quot.sound]
+'GeoEntropy.Roof.additive' depends on axioms: [propext, Classical.choice, Quot.sound]
+'GeoEntropy.Roof.certificate' depends on axioms: [propext, Classical.choice, Quot.sound]
+'GeoEntropy.Roof.sandwich' depends on axioms: [propext, Classical.choice, Quot.sound]
+'GeoEntropy.Roof.integrated' depends on axioms: [propext, Classical.choice, Quot.sound]
+'GeoEntropy.linear_optimal' depends on axioms: [propext, Classical.choice, Quot.sound]
+'GeoEntropy.Triangle.separation' depends on axioms: [propext, Classical.choice, Quot.sound]
+'GeoEntropy.Nested.choose' depends on axioms: [propext, Classical.choice, Quot.sound]
+'GeoEntropy.Nested.project_bound' depends on axioms: [propext, Classical.choice, Quot.sound]
+'GeoEntropy.Nested.product_lower' depends on axioms: [propext, Classical.choice, Quot.sound]
+'GeoEntropy.Nested.additive' depends on axioms: [propext, Classical.choice, Quot.sound]
+'TwoScale.robust' depends on axioms: [propext, Classical.choice, Quot.sound]
+'TwoScale.uniform_converse' depends on axioms: [propext, Classical.choice, Quot.sound]
+'TwoScale.asymptotic_converse' depends on axioms: [propext, Classical.choice, Quot.sound]
+'TwoScale.strict_asymptotic' depends on axioms: [propext, Classical.choice, Quot.sound]
+'GeoEntropy.Tree.geometry' depends on axioms: [propext, Classical.choice, Quot.sound]
+'GeoEntropy.Tree.obstruction' depends on axioms: [propext, Classical.choice, Quot.sound]
+'GeoEntropy.Tree.factors' depends on axioms: [propext, Classical.choice, Quot.sound]
+'GeoEntropy.Tree.bellman' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Visibility.nested_upper' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Visibility.packing' depends on axioms: [propext, Classical.choice, Quot.sound]
+'TwoScale.Model.accounting' depends on axioms: [propext, Classical.choice, Quot.sound]
+'TwoScale.Model.block_converse' depends on axioms: [propext, Classical.choice, Quot.sound]
+'GeoEntropy.Tree.Gate.Branch.rigid' depends on axioms: [propext, Classical.choice, Quot.sound]
+'GeoEntropy.Tree.Gate.envelope' depends on axioms: [propext, Classical.choice, Quot.sound]
+'GeoEntropy.Tree.Gate.lower' depends on axioms: [propext, Classical.choice, Quot.sound]
+'GeoEntropy.Tree.Gate.bias' depends on axioms: [propext, Classical.choice, Quot.sound]
+'TwoScale.entropy_close' depends on axioms: [propext, Classical.choice, Quot.sound]
+'TwoScale.targetH' depends on axioms: [propext, Classical.choice, Quot.sound]
+'TwoScale.tv_converse' depends on axioms: [propext, Classical.choice, Quot.sound]
+'TwoScale.tv_gap' depends on axioms: [propext, Classical.choice, Quot.sound]
+'GeoEntropy.Tree.Gate.allFree' depends on axioms: [propext, Classical.choice, Quot.sound]
+'GeoEntropy.Tree.Gate.gain' depends on axioms: [propext, Classical.choice, Quot.sound]
+'GeoEntropy.Tree.Gate.gap' depends on axioms: [propext, Classical.choice, Quot.sound]
+'GeoEntropy.Tree.Gate.output_direct' depends on axioms: [propext, Classical.choice, Quot.sound]
+'GeoEntropy.Tree.Gate.calibrated' depends on axioms: [propext, Classical.choice, Quot.sound]
+'GeoEntropy.Tree.Gate.detector' depends on axioms: [propext, Classical.choice, Quot.sound]
+'GeoEntropy.Tree.Gate.classification' depends on axioms: [propext, Classical.choice, Quot.sound]
+'TwoScale.Repair.Raw.mismatch_bound' depends on axioms: [propext, Classical.choice, Quot.sound]
+'TwoScale.Repair.Raw.repair_out' depends on axioms: [propext, Classical.choice, Quot.sound]
+'TwoScale.Repair.Raw.bill_bound' depends on axioms: [propext, Classical.choice, Quot.sound]
+'TwoScale.Repair.Raw.distance_bound' depends on axioms: [propext, Classical.choice, Quot.sound]
+'TwoScale.Repair.Network.full_converse' depends on axioms: [propext, Classical.choice, Quot.sound]
+'TwoScale.Repair.Network.full_gap' depends on axioms: [propext, Classical.choice, Quot.sound]
+'GeoEntropy.Tree.Gate.common' depends on axioms: [propext, Classical.choice, Quot.sound]
+'GeoEntropy.Tree.Gate.decode' depends on axioms: [propext, Classical.choice, Quot.sound]
+'GeoEntropy.Tree.Gate.splice_avg' depends on axioms: [propext, Classical.choice, Quot.sound]
+'GeoEntropy.Tree.Gate.joint' depends on axioms: [propext, Classical.choice, Quot.sound]
+'GeoEntropy.Tree.Gate.raw_gap' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Visibility.stable' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Visibility.cut_estimate' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Visibility.cutB' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Visibility.cutC' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Visibility.finite_bound' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Visibility.converse' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Visibility.separation' depends on axioms: [propext, Classical.choice, Quot.sound]
