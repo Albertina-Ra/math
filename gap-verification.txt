@@ -1,0 +1,27 @@
+Lean (version 4.19.0, x86_64-w64-windows-gnu, commit 6caaee842e94, Release)
+mathlib c44e0c8ee63ca166450922a373c7409c5d26b00b
+Mode isolated local build
+GeoMI.lean  exit 0  47 theorems  19 audits  SHA256 c4cc435588416097d1aa8359aa474da492712d997c8e1ba4c918cae3cd707872
+Entropy.lean  exit 0  13 theorems  0 audits  SHA256 c0f066ff35f9e92bd29ef244bb64f30e208a39561d65247b08011a6c8ed28e53
+Roof.lean  exit 0  11 theorems  0 audits  SHA256 2247988e6d441687d20d4c53a9b8430698c587636ea883a73a097f1978b99a71
+Bridge.lean  exit 0  12 theorems  0 audits  SHA256 84fc5dbff1de1e830cf8686e4ce46e7cc1dc01c394a65fc4282f108a0aeaab0d
+Gap.lean  exit 0  29 theorems  4 audits  SHA256 f5a00fdeda487efc19d56c47a14637a134f705f020207df704e30e1152cc35fe
+GapStability.lean  exit 0  13 theorems  4 audits  SHA256 ec22c6a85a0a70b72eeebfee04a4f9089b517ac07b3d0e82401588f57893295a
+GapBlocks.lean  exit 0  14 theorems  2 audits  SHA256 f36fd224df847b2f5c7af2f4abdd6f350e64883c9caa3a597e38ac913c152299
+GapTV.lean  exit 0  15 theorems  4 audits  SHA256 6c6303c4feb4c37311cad711471fae47ceb67ab237170bf0ba38f11db31da3d5
+PASS  71 theorem declarations, 14 audits in Gap modules
+
+'TwoScale.oldValue' depends on axioms: [propext, Classical.choice, Quot.sound]
+'TwoScale.compatible_lower' depends on axioms: [propext, Classical.choice, Quot.sound]
+'TwoScale.compatible_attained' depends on axioms: [propext, Classical.choice, Quot.sound]
+'TwoScale.separation' depends on axioms: [propext, Classical.choice, Quot.sound]
+'TwoScale.robust' depends on axioms: [propext, Classical.choice, Quot.sound]
+'TwoScale.uniform_converse' depends on axioms: [propext, Classical.choice, Quot.sound]
+'TwoScale.asymptotic_converse' depends on axioms: [propext, Classical.choice, Quot.sound]
+'TwoScale.strict_asymptotic' depends on axioms: [propext, Classical.choice, Quot.sound]
+'TwoScale.Model.accounting' depends on axioms: [propext, Classical.choice, Quot.sound]
+'TwoScale.Model.block_converse' depends on axioms: [propext, Classical.choice, Quot.sound]
+'TwoScale.entropy_close' depends on axioms: [propext, Classical.choice, Quot.sound]
+'TwoScale.targetH' depends on axioms: [propext, Classical.choice, Quot.sound]
+'TwoScale.tv_converse' depends on axioms: [propext, Classical.choice, Quot.sound]
+'TwoScale.tv_gap' depends on axioms: [propext, Classical.choice, Quot.sound]

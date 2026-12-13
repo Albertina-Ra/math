@@ -1,6 +1,7 @@
 """Rebuild and audit the geometric entropy development. Python 3.10+, stdlib only."""
 from pathlib import Path
 from tempfile import TemporaryDirectory
+import argparse
 import hashlib
 import os
 import re
@@ -22,6 +23,14 @@ def run(*args, env=None):
 
 
 def main():
+    parser = argparse.ArgumentParser(description=__doc__)
+    parser.add_argument("--gap", action="store_true", help="Check the two-scale counterexample")
+    gap = parser.parse_args().gap
+    modules = (("GeoMI", "Entropy", "Roof", "Bridge", "Gap", "GapStability", "GapBlocks", "GapTV")
+               if gap else MODULES)
+    entry = "GapTV" if gap else "GeneralizedEntropy"
+    check = "TwoScale.tv_gap" if gap else "Triangle.separation"
+    record = "gap-verification.txt" if gap else "entropy-verification.txt"
     tools = ROOT / ".tools"
     cached = tools / "minimal/lean-4.19.0-windows/bin/lean.exe"
     local = cached.is_file() and (tools / "mathlib/.lake/build/lib/lean").is_dir()
@@ -36,7 +45,7 @@ def main():
     if "version 4.19.0," not in version:
         raise SystemExit(version)
     if not local:
-        run("lake", "build", "GeneralizedEntropy")
+        run("lake", "build", entry)
     report = [version, f"mathlib {revision}", "Mode " +
               ("isolated local build" if local else "Lake build and individual checks")]
     checks = []
@@ -47,7 +56,7 @@ def main():
             packages = [mathlib, *(mathlib / ".lake/packages").iterdir()]
             env["LEAN_PATH"] = os.pathsep.join([tmp, *(str(p / ".lake/build/lib/lean")
                                                       for p in packages if p.is_dir())])
-        for name in MODULES:
+        for name in modules:
             source = ROOT / f"{name}.lean"
             text = source.read_text(encoding="utf-8-sig")
             if re.search(r"\b(sorry|admit|axiom|native_decide|unsafe)\b", text):
@@ -59,15 +68,17 @@ def main():
             if len(lines) != expected or any(not line.endswith(ALLOWED) for line in lines):
                 raise SystemExit(f"Unexpected Lean output for {name}\n{output}")
             count = len(re.findall(r"^theorem ", text, re.MULTILINE))
-            if name != "GeoMI":
+            if (gap and name.startswith("Gap")) or (not gap and name != "GeoMI"):
                 total += count
                 checks.extend(lines)
             digest = hashlib.sha256(source.read_bytes()).hexdigest()
             report.append(f"{source.name}  exit 0  {count} theorems  {expected} audits  SHA256 {digest}")
     summary = f"PASS  {total} new theorem declarations, {len(checks)} audits excluding GeoMI"
-    if not any("Triangle.separation'" in line for line in checks):
+    if gap:
+        summary = f"PASS  {total} theorem declarations, {len(checks)} audits in Gap modules"
+    if not any(check + "'" in line for line in checks):
         raise SystemExit("Missing final audit")
-    (ROOT / "entropy-verification.txt").write_bytes(
+    (ROOT / record).write_bytes(
         ("\n".join(report + [summary, ""] + checks) + "\n").encode("utf-8"))
     print(summary)
 

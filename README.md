@@ -1,12 +1,22 @@
 # 几何成本与广义熵
 
-[阅读新论文](GeometricEntropy.md) · [Lean 总入口](GeneralizedEntropy.lean) · [完整复验脚本](verify_entropy.py) · [验证记录](entropy-verification.txt)
+## 最新结果　逐尺度最优与共同生成的差距
+
+[阅读后续论文](TwoScale.md) · [有限优化证明](Gap.lean) · [分块下界证明](GapTV.lean) · [核验记录](gap-verification.txt)
+
+**原积分可以严格低估渐近生成费用。** 三个二元站点，三个可能结果。对单位费率和位置 $0,1,2$，当 $000,110,001$ 的概率分别为 $1/3,1/2,1/6$ 时，原积分为 $3$，最小渐近费用为 $\log_2 9$。论文还求出了任意有限重复观测 $(A,A,C)$ 的费用和取等条件。
+
+后续论文新增 4 个 Lean 模块、71 个定理声明，14 项公理审计。已验证原积分、联合优化和修复后块模型在总变差误差趋零时的严格下界。从任意生成器到该模型的归约与渐近上界采用文字证明。
+
+## 第一篇　从共享随机性的几何成本到广义熵
+
+[阅读论文](GeometricEntropy.md) · [Lean 总入口](GeneralizedEntropy.lean) · [复验脚本](verify_entropy.py) · [验证记录](entropy-verification.txt)
 
 制造一比特需要一份随机性，把它交给相隔很远的站点还需要付出空间费用。哪些信息必须跨越给定的空间尺度？本文把这个问题写成分布生成的变分问题，用逐尺度的公共信息定义广义熵。
 
 **核心结果**　在有限域线性空间的均匀分布上，几何费用等于最低成本基的费用，任意非线性局部生成器都无法更便宜。三个站点可以有完全相同的全部子集熵，几何费用却相差 $\lambda(a+b-c)/2$，其中 $c$ 是三角形最长边。单位等边三角形、单位费率下，两套系统的成本分别为 6 和 6.5。
 
-新增 7 个 Lean 文件，含 65 个定理声明与 17 项公理审计。已形式化有限精确生成的上下界、最低成本基定理和三站点分离。渐近误差、连续性和混合律等采用文字证明，详见[论文第 7 节](GeometricEntropy.md)。文中没有声称一般非线性分布的最优渐近费用已经解出。
+第一篇新增 7 个 Lean 文件，含 65 个定理声明与 17 项公理审计。已形式化有限精确生成的上下界、最低成本基定理和三站点分离。渐近误差、连续性和混合律等采用文字证明，详见[论文第 7 节](GeometricEntropy.md)。文中没有声称一般非线性分布的最优渐近费用已经解出。
 
 ## 前期工作　平面切割互信息的几何分解与可辨识性
 
@@ -42,7 +52,7 @@
 
 ## 本地复验
 
-新论文使用 Python 3.10 以上的标准库，运行 `python verify_entropy.py`。脚本会重新检查 GeoMI 和新论文涉及的所有模块，验证 Lean 版本、mathlib 提交及公理审计，并生成 `entropy-verification.txt`。已有本地缓存时会在临时目录重新构建，否则使用下方已初始化的 Lake 环境。
+广义熵的两篇论文使用 Python 3.10 以上的标准库。运行 `python verify_entropy.py --gap` 核验反例，运行 `python verify_entropy.py` 核验第一篇。脚本分别检查所需的模块、Lean 版本、mathlib 提交及公理依赖，生成 `gap-verification.txt` 和 `entropy-verification.txt`。已有本地缓存时会在临时目录重新构建，否则使用下方已初始化的 Lake 环境。
 
 已配置好依赖后，可以在 PowerShell 7 中复验主论文。verify.ps1 优先使用本地 .tools 下的缓存，否则使用已初始化的 Lake 项目。检查成功会刷新 verification.txt，并写入证明文件的 SHA-256。
 
@@ -62,6 +72,7 @@ lake env lean GeoMI.lean
 lake env lean Masked.lean
 lake env lean Fixed.lean
 python verify_entropy.py
+python verify_entropy.py --gap
 ```
 
 数值实验单独运行 `python fixed_demo.py`（Python 3.10 以上，无第三方依赖）。GeoMI-v1.zip 与 GeoMI-Masked.zip 是早期快照，最新的完整工作可从仓库的 Code 菜单下载。

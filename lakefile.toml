@@ -1,6 +1,6 @@
 name = "geomi"
 version = "1.0.0"
-defaultTargets = ["GeoMI", "Masked", "Fixed", "GeneralizedEntropy"]
+defaultTargets = ["GeoMI", "Masked", "Fixed", "GeneralizedEntropy", "GapTV"]
 
 [[lean_lib]]
 name = "GeoMI"
@@ -31,6 +31,18 @@ name = "Triangle"
 
 [[lean_lib]]
 name = "GeneralizedEntropy"
+
+[[lean_lib]]
+name = "Gap"
+
+[[lean_lib]]
+name = "GapStability"
+
+[[lean_lib]]
+name = "GapBlocks"
+
+[[lean_lib]]
+name = "GapTV"
 
 [[require]]
 name = "mathlib"
