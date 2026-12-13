@@ -1,6 +1,6 @@
 name = "geomi"
 version = "1.0.0"
-defaultTargets = ["GeoMI", "Masked", "Fixed", "GeneralizedEntropy", "GapTV"]
+defaultTargets = ["GeoMI", "Masked", "Fixed", "GeneralizedEntropy", "GapTV", "Scalene"]
 
 [[lean_lib]]
 name = "GeoMI"
@@ -43,6 +43,24 @@ name = "GapBlocks"
 
 [[lean_lib]]
 name = "GapTV"
+
+[[lean_lib]]
+name = "FreeClosure"
+
+[[lean_lib]]
+name = "Nested"
+
+[[lean_lib]]
+name = "Repair"
+
+[[lean_lib]]
+name = "Visibility"
+
+[[lean_lib]]
+name = "CutBound"
+
+[[lean_lib]]
+name = "Scalene"
 
 [[require]]
 name = "mathlib"

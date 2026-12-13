@@ -24,13 +24,24 @@ def run(*args, env=None):
 
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
-    parser.add_argument("--gap", action="store_true", help="Check the two-scale counterexample")
-    gap = parser.parse_args().gap
+    group = parser.add_mutually_exclusive_group()
+    group.add_argument("--gap", action="store_true", help="Check the two-scale counterexample")
+    group.add_argument("--nested", action="store_true", help="Check nested prices and both block converses")
+    args = parser.parse_args()
+    gap = args.gap
     modules = (("GeoMI", "Entropy", "Roof", "Bridge", "Gap", "GapStability", "GapBlocks", "GapTV")
                if gap else MODULES)
     entry = "GapTV" if gap else "GeneralizedEntropy"
     check = "TwoScale.tv_gap" if gap else "Triangle.separation"
     record = "gap-verification.txt" if gap else "entropy-verification.txt"
+    new = ("FreeClosure", "Nested", "Repair", "Visibility", "CutBound", "Scalene")
+    if args.nested:
+        modules = ("GeoMI", "Entropy", "EntropyLaws", "Roof", "Bridge", "Gap",
+                   "GapStability", "GapBlocks", "GapTV", *new)
+        entry, check, record = "Scalene", "Visibility.separation", "nested-verification.txt"
+    counted = set(new) if args.nested else {
+        name for name in modules if (name.startswith("Gap") if gap else name != "GeoMI")
+    }
     tools = ROOT / ".tools"
     cached = tools / "minimal/lean-4.19.0-windows/bin/lean.exe"
     local = cached.is_file() and (tools / "mathlib/.lake/build/lib/lean").is_dir()
@@ -68,7 +79,7 @@ def main():
             if len(lines) != expected or any(not line.endswith(ALLOWED) for line in lines):
                 raise SystemExit(f"Unexpected Lean output for {name}\n{output}")
             count = len(re.findall(r"^theorem ", text, re.MULTILINE))
-            if (gap and name.startswith("Gap")) or (not gap and name != "GeoMI"):
+            if name in counted:
                 total += count
                 checks.extend(lines)
             digest = hashlib.sha256(source.read_bytes()).hexdigest()
@@ -76,6 +87,12 @@ def main():
     summary = f"PASS  {total} new theorem declarations, {len(checks)} audits excluding GeoMI"
     if gap:
         summary = f"PASS  {total} theorem declarations, {len(checks)} audits in Gap modules"
+    if args.nested:
+        summary = f"PASS  {total} theorem declarations, {len(checks)} audits in six new modules"
+        required = ("GeoEntropy.Roof.W_tensor", "GeoEntropy.Nested.additive",
+                    "TwoScale.Repair.Network.full_gap", "Visibility.converse")
+        if not all(any(name + "'" in line for line in checks) for name in required):
+            raise SystemExit("Missing nested-price audit")
     if not any(check + "'" in line for line in checks):
         raise SystemExit("Missing final audit")
     (ROOT / record).write_bytes(

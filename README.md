@@ -1,12 +1,28 @@
 # 几何成本与广义熵
 
-## 最新结果　逐尺度最优与共同生成的差距
+## 最新结果　尺度嵌套与接收者的可见性
+
+[嵌套链与第二个间隙](NestedEntropy.md) · [真实生成费用的变分公式](VisibleCost.md) · [三角形求值](ScaleneValue.md) · [Lean 核验记录](nested-verification.txt)
+
+同一组相关性需要跨越哪些距离？每个站点能看见哪些信息？在独立有限随机源、局部确定性输出、全部随机性收费的模型中，这两个问题会给出不同的价格。
+
+$$
+H(P)\le\mathcal E(P)\le\mathcal E^{\rm nest}(P)\le K_{\rm tv}(P)=\Phi_L(P).
+$$
+
+- 对重复观测 $(A,A,C)$，一条嵌套链就能得到真实渐近费用。原来的逐尺度优化可能严格低估。
+- 取 $B,C$ 为独立公平比特，$A=B\land C$，三条边 $AB,AC,BC$ 长度为 $2,3,9/2$。单位费率下，[Lean](Scalene.lean) 证明 $\mathcal E^{\rm nest}\le6<13/2\le K_{\rm tv}$。进一步的[解析证书](ScaleneValue.md)将两种价格分别定位在 $5.820671522869$ 和 $6.960730680702$ 附近，差约 $1.140059$。
+- [一般公式](VisibleCost.md)在精确单样本实现中按费用由高到低揭示各份源，每次对新增的输出互信息收费。这给出允许总变差趋零时的操作价格，并推出独立乘积可加性。推导包括支撑压缩、连续性和多码本可达性，采用文字证明。
+
+新增 6 个 Lean 模块，共 67 条定理声明和 23 项公理审计。[FreeClosure](FreeClosure.lean) 和 [Nested](Nested.lean) 证明实际源模型的乘积、边缘封闭性及任意有限嵌套层的可加性。[Repair](Repair.lean) 把任意三站点块生成器接入第一个间隙的渐近下界。[Visibility](Visibility.lean)、[CutBound](CutBound.lean) 和 [Scalene](Scalene.lean) 证明第二个间隙。两个分离下界均不依赖一般公式的解析证明。
+
+## 第二篇　逐尺度最优与共同生成的差距
 
 [阅读后续论文](TwoScale.md) · [有限优化证明](Gap.lean) · [分块下界证明](GapTV.lean) · [核验记录](gap-verification.txt)
 
 **原积分可以严格低估渐近生成费用。** 三个二元站点，三个可能结果。对单位费率和位置 $0,1,2$，当 $000,110,001$ 的概率分别为 $1/3,1/2,1/6$ 时，原积分为 $3$，最小渐近费用为 $\log_2 9$。论文还求出了任意有限重复观测 $(A,A,C)$ 的费用和取等条件。
 
-后续论文新增 4 个 Lean 模块、71 个定理声明，14 项公理审计。已验证原积分、联合优化和修复后块模型在总变差误差趋零时的严格下界。从任意生成器到该模型的归约与渐近上界采用文字证明。
+后续论文新增 4 个 Lean 模块、71 个定理声明，14 项公理审计。已验证原积分、联合优化和修复后块模型在总变差误差趋零时的严格下界。从任意生成器到该模型的归约现已由 [Repair.lean](Repair.lean) 补齐，渐近上界采用文字证明。
 
 ## 第一篇　从共享随机性的几何成本到广义熵
 
@@ -52,7 +68,7 @@
 
 ## 本地复验
 
-广义熵的两篇论文使用 Python 3.10 以上的标准库。运行 `python verify_entropy.py --gap` 核验反例，运行 `python verify_entropy.py` 核验第一篇。脚本分别检查所需的模块、Lean 版本、mathlib 提交及公理依赖，生成 `gap-verification.txt` 和 `entropy-verification.txt`。已有本地缓存时会在临时目录重新构建，否则使用下方已初始化的 Lake 环境。
+广义熵部分的复验脚本使用 Python 3.10 以上的标准库。运行 `python verify_entropy.py --nested` 核验嵌套可加性和两个间隙的块下界，运行 `python verify_entropy.py --gap` 单独核验第二篇的原始模块，运行 `python verify_entropy.py` 核验第一篇。脚本检查所需的模块、Lean 版本、mathlib 提交及公理依赖，分别生成 `nested-verification.txt`、`gap-verification.txt` 和 `entropy-verification.txt`。三角形的有理区间可单独运行 `python check_scalene.py` 复验。已有本地缓存时会在临时目录重新构建，否则使用下方已初始化的 Lake 环境。
 
 已配置好依赖后，可以在 PowerShell 7 中复验主论文。verify.ps1 优先使用本地 .tools 下的缓存，否则使用已初始化的 Lake 项目。检查成功会刷新 verification.txt，并写入证明文件的 SHA-256。
 
@@ -73,6 +89,8 @@ lake env lean Masked.lean
 lake env lean Fixed.lean
 python verify_entropy.py
 python verify_entropy.py --gap
+python verify_entropy.py --nested
+python check_scalene.py
 ```
 
 数值实验单独运行 `python fixed_demo.py`（Python 3.10 以上，无第三方依赖）。GeoMI-v1.zip 与 GeoMI-Masked.zip 是早期快照，最新的完整工作可从仓库的 Code 菜单下载。
