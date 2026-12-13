@@ -1,0 +1,9 @@
+.tools/
+.lake/
+*.aux
+*.log
+*.out
+*.xdv
+*.olean
+*.synctex.gz
+
