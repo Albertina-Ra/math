@@ -1,5 +1,11 @@
 # 几何成本与广义熵
 
+## 研究备忘录　几何熵与统计物理的自由能
+
+[阅读备忘录](Thermodynamics.md) · [双自旋曲线](ising-entropy.png) · [数值复验](check_ising.py)
+
+几何熵超出吉布斯熵的部分，乘以温度后可以写成跨尺度条件自由能增量的加权积分。两个自旋发生微弱关联时，吉布斯熵的损失从 $\rho^2$ 开始，几何修正从 $|\rho|$ 开始。备忘录还给出一个满足细致平衡的松弛过程，其中吉布斯熵增加，几何熵下降。文中区分了自由能恒等式与实际制备功，采用解析推导和数值核对。
+
 ## 最新结果　四种输出就能识别超度量几何
 
 [普遍精确性的充要条件](TreeCriterion.md) · [几何判据](TreeGeometry.lean) · [分支递推](TreeSplit.lean) · [反例证书](TreeWitness.lean) · [原始源归约](TreeRouting.lean) · [核验记录](tree-verification.txt)
@@ -110,6 +116,7 @@ python verify_entropy.py --nested
 python verify_entropy.py --tree
 python check_tree.py
 python check_scalene.py
+python check_ising.py
 ```
 
 数值实验单独运行 `python fixed_demo.py`（Python 3.10 以上，无第三方依赖）。GeoMI-v1.zip 与 GeoMI-Masked.zip 是早期快照，最新的完整工作可从仓库的 Code 菜单下载。
