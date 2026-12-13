@@ -1,0 +1,15 @@
+Masked.lean
+Lean 4.19.0, mathlib c44e0c8ee63ca166450922a373c7409c5d26b00b
+GeoMI.lean SHA256 C4CC435588416097D1AA8359AA474DA492712D997C8E1BA4C918CAE3CD707872
+Masked.lean SHA256 B0E5FF4066E98BB4B647EAEEE768AF8D0024702E0C3FDCC1C454E05D79CE441A
+Exit code 0
+Audited 8 declarations
+
+'GeoMI.Masked.recover_step' depends on axioms: [propext, Classical.choice, Quot.sound]
+'GeoMI.Masked.complete' depends on axioms: [propext, Classical.choice, Quot.sound]
+'GeoMI.Masked.obstruction' depends on axioms: [propext, Classical.choice, Quot.sound]
+'GeoMI.Masked.one_mask' depends on axioms: [propext, Classical.choice, Quot.sound]
+'GeoMI.Masked.signed_triangle' depends on axioms: [propext, Classical.choice, Quot.sound]
+'GeoMI.Masked.opposite' depends on axioms: [propext, Classical.choice, Quot.sound]
+'GeoMI.Masked.threshold' depends on axioms: [propext, Classical.choice, Quot.sound]
+'GeoMI.Masked.recover_entropy' depends on axioms: [propext, Classical.choice, Quot.sound]

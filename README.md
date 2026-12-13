@@ -1,0 +1,55 @@
+# 平面切割互信息的几何分解与可辨识性
+
+[阅读全文](GeoMI.pdf) · [论文源文件](GeoMI.tex) · [Lean 证明](GeoMI.lean) · [复验记录](verification.txt)
+
+[单点遮挡研究](Masked.md) · [补充证明](Masked.lean) · [补充验证记录](masked-verification.txt)
+
+**研究问题**　如果用直线把一组站点分开，两侧共享的信息能告诉我们多少关于整个系统的事？主论文给出几何分解，并找到了无法区分的副本与异或系统。补充研究证明，在可自由布置站点的前提下，恢复所有子集的总相关量所需的单点遮挡名单最少包含 $n-2$ 个站点（$n\ge 2$）。这个阈值只计算名单中的站点数。
+
+这是一份中文研究札记。它讨论有限离散变量在平面上的关联，使用真实积分和任意有限类型。本文未做文献优先权认定，也未经过同行评议。引用的两篇 OpenAI 手稿只提供问题背景。
+
+## 结果与覆盖范围
+
+| 论文 | 证明入口，命名空间为 GeoMI |
+|---|---|
+| 定理 1／有符号分解 | cumulative、reconstruct、signed_formula、shannon_formula |
+| 定理 2／独立源 | mass_pos、entropy_indep、source_profile、independent_formula、uniform_entropy |
+| 定理 3／最优界 | read_cut、probe_width、sharp_bound、distinguish |
+| 定理 4／三站点反例 | Example.count_copy、Example.count_parity、Example.same_G、Example.different_H |
+| 非负性与加法 | ratio_bound、entropy_subadd、cut_nonneg、G_nonneg、G_add |
+| 几何标定 | strip、strip_integral、abs_sine、edge_integral、pair_width、triangle、polygon、boundary |
+
+- 每个样本有正概率，零概率样本先从有限空间移除。观测以等价关系编码。独立源的输入条件是所有子族的观测类概率乘积分解。一般分布的公式无独立性假设。所有对数以自然对数除以 ln 2 转成比特。
+- 读数采用实际的勒贝格积分和角度区间积分。有限和、积分交换所需的可积性和连续性均有证明。反例从四个样本出发，以内核可归约的 decide 核对纤维大小，没有数值积分或浮点判等。
+- 宽度是主定理使用的几何量。三点半周长无附加假设。对于任意多边形，boundary 接受切边计数条件，polygon 接受投影变差条件。把一个任意平面点集自动变成满足这些条件的凸包边表，属于文中引用的经典几何步骤，未在本项目中形式化。没有验证一般张量谱、算术近似下界、物理熵或开放猜想。
+- 证明文件含 47 个 theorem 声明。文件末尾对 19 项代表性结论用 #print axioms 检查传递依赖，详见 verification.txt。数学库为 mathlib v4.19.0，提交 c44e0c8ee63ca166450922a373c7409c5d26b00b。
+
+## 本地复验
+
+已配置好依赖后，可以在 PowerShell 7 中复验主论文。verify.ps1 优先使用本地 .tools 下的缓存，否则使用已初始化的 Lake 项目。检查成功会刷新 verification.txt，并写入证明文件的 SHA-256。
+
+```powershell
+./verify.ps1
+```
+
+## 在其他电脑上复验
+
+克隆仓库或解压后，在项目根目录运行下列命令。需要安装 Lean 官方的 elan 与 Git。首次运行需要网络，Lean 版本由 lean-toolchain 确定。Lake 会读取 lakefile.toml 中的 mathlib 版本。
+
+```sh
+lake update
+lake exe cache get Mathlib.Analysis.SpecialFunctions.Integrals Mathlib.Tactic.Linarith Mathlib.Tactic.Ring Mathlib.Tactic.FinCases
+lake build GeoMI
+lake env lean Masked.lean
+```
+
+以最后一个命令退出码 0 且审计记录中只有 propext、Classical.choice、Quot.sound 为成功标准。也可在初始化依赖后使用 PowerShell 脚本。实际本地检测走已下载工具链分支。没有在第二台电脑上重装。
+
+## 重排论文
+
+使用 Tectonic 编译 GeoMI.tex，或用 XeLaTeX 连续编译两遍。当前 PDF 使用 Windows 的宋体与黑体。没有这两种字体时源文件尝试用 Fandol，换字体后分页可能变化。
+
+```sh
+tectonic GeoMI.tex
+```
+

@@ -1,0 +1,26 @@
+GeoMI.lean
+Lean (version 4.19.0, x86_64-w64-windows-gnu, commit 6caaee842e94, Release)
+mathlib c44e0c8ee63ca166450922a373c7409c5d26b00b
+SHA256 C4CC435588416097D1AA8359AA474DA492712D997C8E1BA4C918CAE3CD707872
+Exit code 0
+Audited 19 declarations
+
+'GeoMI.strip_integral' depends on axioms: [propext, Classical.choice, Quot.sound]
+'GeoMI.geometric_formula' depends on axioms: [propext, Classical.choice, Quot.sound]
+'GeoMI.independent_formula' depends on axioms: [propext, Classical.choice, Quot.sound]
+'GeoMI.signed_formula' depends on axioms: [propext, Classical.choice, Quot.sound]
+'GeoMI.shannon_formula' depends on axioms: [propext, Classical.choice, Quot.sound]
+'GeoMI.cut_nonneg' depends on axioms: [propext, Classical.choice, Quot.sound]
+'GeoMI.G_nonneg' depends on axioms: [propext, Classical.choice, Quot.sound]
+'GeoMI.G_add' depends on axioms: [propext, Classical.choice, Quot.sound]
+'GeoMI.read_cut' depends on axioms: [propext, Classical.choice, Quot.sound]
+'GeoMI.distinguish' depends on axioms: [propext, Classical.choice, Quot.sound]
+'GeoMI.sharp_bound' depends on axioms: [propext, Classical.choice, Quot.sound]
+'GeoMI.probe_width' depends on axioms: [propext, Classical.choice, Quot.sound]
+'GeoMI.edge_integral' depends on axioms: [propext, Classical.choice, Quot.sound]
+'GeoMI.polygon' depends on axioms: [propext, Classical.choice, Quot.sound]
+'GeoMI.boundary' depends on axioms: [propext, Classical.choice, Quot.sound]
+'GeoMI.uniform_entropy' depends on axioms: [propext, Classical.choice, Quot.sound]
+'GeoMI.triangle' depends on axioms: [propext, Classical.choice, Quot.sound]
+'GeoMI.Example.same_G' depends on axioms: [propext, Classical.choice, Quot.sound]
+'GeoMI.Example.different_H' depends on axioms: [propext, Classical.choice, Quot.sound]

@@ -1,0 +1,305 @@
+% !TeX program = xelatex
+\documentclass[a4paper,11pt]{article}
+\usepackage[left=25mm,right=25mm,top=25mm,bottom=25mm,headheight=15pt,headsep=9mm,footskip=12mm]{geometry}
+\usepackage{amsmath,amssymb,xeCJK,xcolor,booktabs,tikz,fancyhdr,hyperref}
+\IfFontExistsTF{SimSun}{\setCJKmainfont{SimSun}[BoldFont=SimHei]\setCJKsansfont{SimHei}}{\setCJKmainfont{FandolSong-Regular.otf}[BoldFont=FandolHei-Regular.otf]\setCJKsansfont{FandolHei-Regular.otf}}
+\definecolor{ink}{HTML}{142F43}
+\definecolor{blue}{HTML}{006C71}
+\definecolor{rust}{HTML}{AD492A}
+\definecolor{light}{HTML}{EAF4F3}
+\hypersetup{colorlinks=true,urlcolor=blue,linkcolor=blue,pdftitle={平面切割互信息的几何分解与可辨识性},pdfauthor={研究札记}}
+\pagestyle{fancy}\fancyhf{}
+\fancyhead[L]{\color{blue}\sffamily\small 信息论与积分几何}
+\fancyhead[R]{\color{ink}\small\textsf{CUT INFORMATION\quad /\quad 2026.12}}
+\fancyfoot[L]{\color{ink}\small 平面切割互信息的几何分解与可辨识性}
+\fancyfoot[R]{\sffamily\color{blue}\thepage}
+\setlength{\parindent}{0pt}
+\setlength{\parskip}{5pt}
+\linespread{1.42}
+\setlength{\abovedisplayskip}{7pt}
+\setlength{\belowdisplayskip}{7pt}
+\raggedbottom
+\newcommand{\sect}[2]{\par{\sffamily\fontsize{19}{25}\selectfont\color{ink}\textcolor{blue}{#1}\quad #2\par}\vspace{4pt}}
+\newcommand{\subh}[1]{\par\smallskip{\color{blue}\sffamily\large #1\par}\nobreak}
+\newcommand{\claim}[1]{\par{\color{blue}\sffamily #1}\quad}
+\newcommand{\code}[1]{\textcolor{blue}{\small\texttt{\detokenize{#1}}}}
+\newcommand{\eqbox}[1]{\par\smallskip\noindent\colorbox{light}{\parbox{\dimexpr\linewidth-2\fboxsep}{\vspace{5pt}\centering\color{ink}$\displaystyle #1$\par\vspace{5pt}}}\par\smallskip}
+\newcommand{\mi}{\mathcal I}
+\newcommand{\ind}{\mathbf 1}
+\newcommand{\R}{\mathbb R}
+\newcommand{\G}{\mathcal G}
+\newcommand{\HH}{\mathsf H}
+\newcommand{\captext}[1]{{\small\color{ink}#1\par}}
+\newcommand{\src}[1]{\par\vfill{\small\color{blue}\sffamily 形式化索引\quad #1\par}}
+\begin{document}
+{\sffamily\small\color{blue}研究札记\quad 2026 年 12 月 13 日\quad / \quad 预印本 1.0\par}
+\vspace{4pt}
+{\fontsize{22}{30}\selectfont\sffamily\color{ink}平面切割互信息的几何分解与可辨识性\par}
+{\large\color{blue}从共享指标的半周长成本到有限联合分布\par}
+\medskip
+{\small\textsf{Geometric decomposition and identifiability of integrated cut mutual information}\par}
+\medskip
+{\sffamily 摘要}\quad
+把同一个公平比特交给三个人，三人靠在一起或相距很远，联合熵始终是一比特。若用直线把他们分开，对每条直线两侧的互信息积分，位置就会影响结果。本文刻画了这个积分究竟保留了哪些信息。
+
+对于任意有限联合分布，我们把积分精确分解成各站点子集的归一化平均宽度与有符号信息权重的乘积之和。独立共享源给出更简单的非负分解。允许改变站点位置时，全体积分读数与全体互补二分互信息等价，并满足常数最优的稳定性界。一个三站点反例表明，即使取得全部读数，也不能确定联合熵。主结论在 Lean 4 中给出机器证明。
+
+\begin{center}
+\begin{tikzpicture}[x=1cm,y=1cm,every node/.style={font=\small}]
+\foreach \x in {0,5.1,10.2}{
+  \begin{scope}[shift={(\x,0)}]
+    \fill[light] (0,0) rectangle (4.4,2.65);
+    \draw[white,line width=1.2pt] (2.2,0)--(2.2,2.65);
+  \end{scope}}
+\foreach \x/\y in {2.2/1.3,6.3/1.3,7.3/1.3,8.3/1.3,11.4/.46,13.4/.46,12.4/2.192}
+  \fill[blue] (\x,\y) circle (2.9pt);
+\draw[blue] (6.3,1.3)--(8.3,1.3);
+\draw[blue] (11.4,.46)--(13.4,.46)--(12.4,2.192)--cycle;
+\foreach \x in {1.34,6.45,12.05} \draw[rust,thick,dashed] (\x,0)--++(.5,2.65);
+\node at (2.2,-.42) {同址\quad $0$};
+\node at (7.3,-.42) {共线，跨度 $1$\quad $1$};
+\node at (12.4,-.42) {等边，边长 $1$\quad $3/2$};
+\end{tikzpicture}
+\end{center}
+\captext{图 1\quad 三个站点共享一个公平比特。橙色虚线为示意切割，数字是对所有直线积分后的值，单位为比特乘长度。三幅图使用同一尺度。}
+\subh{问题的来源}
+OpenAI 的张量几何手稿 [1,2] 给共享指标赋予几何成本。一个均匀的 $d$ 值指标在平面上的成本是凸包半周长乘 $\log_2 d$。若指标取值有偏，仍按状态数计算会忽略概率。本文考察用香农熵加权时，哪些几何结论仍然成立。
+
+论证只用有限概率、集合函数与实积分。张量手稿提供问题背景，本文不依赖其中关于算法下界或算术近似的证明。本文也不把这个积分等同于一般张量的谱泛函。\par
+全文的关键区别在于，联合熵衡量所有站点合起来的不确定性，切割积分则衡量同一份信息在空间两侧出现的程度。第 05 节给出了二者分离的三站点示例。
+\vfill
+{\small\color{blue}关键词\quad 切割互信息\quad 有符号信息测度\quad 超图源\quad 平均宽度\quad 形式化证明}
+\newpage
+
+\sect{01}{把一条直线变成一次观测}
+设 $V$ 为有限站点集，$p_i\in\R^2$ 为站点 $i$ 的位置，允许位置重合。先取任意实值集合函数 $H:2^V\to\R$，只要求 $H(\varnothing)=0$。记
+\[
+ C_H(A)=H(A)+H(V\setminus A)-H(V).
+\]
+当 $H(A)=\HH(X_A)$ 为有限随机变量子族的联合香农熵 [3] 时，$C_H(A)$ 正是 $I(X_A;X_{V\setminus A})$。不带下标的补集均相对于 $V$。
+
+\subh{方向、偏移与尺度}
+以 $n_\theta=(\cos\theta,\sin\theta)$ 为单位法向量。令 $u_i(\theta)=p_i\cdot n_\theta$，并将落在线上的点归入左侧：
+\[
+ A_{\theta,t}=\{i:u_i(\theta)\le t\}.
+\]
+角度取 $[0,\pi)$，每条无向直线只计一次。我们定义积分切割互信息
+\eqbox{\G_H(p)=\frac12\int_0^\pi\!\int_{\R} C_H(A_{\theta,t})\,dt\,d\theta.}
+内层积分使用勒贝格测度。由于两种平凡切割的值均为零，只有穿过点集投影范围的偏移才有贡献。角度端点的选取不改变积分。因子 $1/2$ 使距离为一的两站共享一比特时读数为一。
+
+对非空子集 $B\subseteq V$ 记
+\[
+ w_B(\theta)=\max_{i\in B}u_i(\theta)-\min_{i\in B}u_i(\theta),
+ \qquad L_p(B)=\frac12\int_0^\pi w_B(\theta)\,d\theta .
+\]
+空集的宽度规定为零。单点的宽度自然为零。这里的 $L_p$ 等于通常方向平均宽度的 $\pi/2$ 倍，采用线段长度归一化。
+
+\subh{单条切割的代数}
+令 $\delta_B(A)$ 在 $B$ 同时接触 $A$ 与 $A^c$ 时为一，否则为零。对每个非空 $B$，
+\[
+ \delta_B(A_{\theta,t})
+ =\ind_{[\min_{i\in B}u_i(\theta),\ \max_{i\in B}u_i(\theta))}(t).
+\]
+左端取等是因为线上站点归入左侧。两个极值相等时区间为空。由此，若 $C_H=\sum_e b_e\delta_{B_e}$ 为任意有限实线性组合，就有
+\begin{equation}
+ \G_H(p)=\sum_e b_e L_p(B_e). \tag{1}
+\end{equation}
+对偏移的积分是区间长度，各宽度又是有限个连续函数的极值之差，因此全部交换都只涉及可积函数的有限和。
+
+\src{\code{strip}\quad\code{strip_integral}\quad\code{width_cont}\quad\code{geometric_formula}}
+\newpage
+
+\sect{02}{任意有限分布的有符号分解}
+用一个反向的问题确定权重。若每个站点持有若干共享变量，哪些变量只在集合 $B$ 内部可见？在独立模型里，删去 $B$ 后损失的熵就是这些变量的总熵。对一般 $H$，也可以用同一差值构造权重。
+
+\claim{定理 1\quad 有符号宽度公式}
+令 $F(B)=H(V)-H(B^c)$。按集合大小递增定义
+\[
+ a_B=F(B)-\sum_{D\subsetneq B}a_D.
+\]
+则对任意布局 $p$ 都有
+\eqbox{\G_H(p)=\sum_{B\subseteq V}a_B\,L_p(B).}
+这里不需要独立性，也不要求 $H$ 为概率分布的熵。对于香农熵，这个递推是有限集合格上的 Möbius 反演，对应 Yeung 有符号信息测度的原子权重 [4]。
+
+\claim{证明}
+递推给出 $\sum_{D\subseteq B}a_D=F(B)$，尤其 $a_\varnothing=0$ 且权重总和为 $H(V)$。对每个 $A$，
+\[
+ \sum_{B\cap A\ne\varnothing}a_B
+ =\sum_{B\subseteq V}a_B-\sum_{B\subseteq A^c}a_B
+ =H(V)-F(A^c)=H(A).
+\]
+把这个表达式代入 $C_H(A)$。完全在一侧的非空集合贡献一次后被减去一次，跨越两侧的集合贡献两次后被减去一次。因此 $C_H(A)=\sum_B a_B\delta_B(A)$。代入式 (1) 即得结论。\hfill$\square$
+
+\subh{有负权重时，读数为何仍非负？}
+当 $H$ 来自联合分布时，每个被积项均为互信息。记某次切割的两侧变量为 $U,W$，联合概率和边缘概率为 $q_{uw},q_u,q_w$。在正概率支撑上用 $\ln r\le r-1$ 得
+\[
+ -(\ln2)\,I(U;W)
+ =\sum_{q_{uw}>0} q_{uw}\ln\frac{q_uq_w}{q_{uw}}
+ \le \sum_{q_{uw}>0}q_uq_w-1\le 0 .
+\]
+故 $\G_H(p)\ge0$。这一结论依赖熵的次可加性。任意实值集合函数不必满足它。
+
+对两个归一化集合函数，切割和积分的线性还给出
+$\G_{H+K}(p)=\G_H(p)+\G_K(p)$。它适用于在各站点叠加两个相互独立的系统。下一节将直接从独立性验证共享变量的特殊情形。
+\src{\code{cumulative}\quad\code{reconstruct}\quad\code{shannon_formula}\quad\code{G_nonneg}\quad\code{G_add}}
+
+
+\newpage
+\sect{03}{独立共享源与半周长成本}
+设 $\{Y_e:e\in E\}$ 是一族相互独立的有限随机变量。每个源 $Y_e$ 由站点集合 $B_e$ 共同持有，站点 $i$ 观测到所有满足 $i\in B_e$ 的源及其标签。这是信息论中的超图源模型 [5]。允许不同源覆盖相同的一组站点。
+
+\claim{定理 2\quad 共享源公式}
+若 $H(A)$ 是站点子族 $A$ 的联合熵，则
+\eqbox{\G_H(p)=\sum_{e\in E} L_p(B_e)\,\HH(Y_e).}
+\claim{证明}
+令 $J(A)=\{e:B_e\cap A\ne\varnothing\}$。同一个值在多个位置的副本只产生一次信息。子族 $A$ 的观测等价于知道 $(Y_e)_{e\in J(A)}$。由独立性，每一观测结果的概率是各源对应概率的乘积。取负对数再求期望得
+\[
+ H(A)=\sum_{e\in J(A)}\HH(Y_e).
+\]
+在 $C_H(A)$ 中，只有同时出现在两侧的源会保留一次。由式 (1) 得证。\hfill$\square$
+
+\subh{几何标定}
+对位移向量 $v$，选 $\phi$ 使 $v\cdot n_\theta=\|v\|\sin(\theta+\phi)$。函数 $|\sin|$ 以 $\pi$ 为周期，故
+\[
+ \int_0^\pi |v\cdot n_\theta|\,d\theta=2\|v\|.
+\]
+这说明两点的 $L_p$ 等于两点间距。对三点，任意三个实数 $x,y,z$ 都满足
+\[
+ |x-y|+|y-z|+|z-x|=2\big(\max(x,y,z)-\min(x,y,z)\big).
+\]
+令三数等于三个投影并积分，得 $L_p(\{i,j,k\})$ 等于三边长度之和的一半。共线和重合情形也成立。
+
+一般平面凸包的半周长解释来自柯西投影公式 [6]。也可沿凸多边形边界走一圈，投影从最小到最大再返回，故各边投影长度之和为两倍宽度。形式化版本将“每次分开顶点的切割恰好切过两条边”作为可检验前提，随后推导半周长。三点公式无需此前提。
+
+\subh{与张量几何的交点}
+若各源均匀分布于 $d_e$ 个值，则 $\HH(Y_e)=\log_2 d_e$，得到 [1,2] 的共享指标成本。偏置比特的权重则为 $-q\log_2q-(1-q)\log_2(1-q)$。即使状态数仍为二，读数也随概率变化。
+\src{\code{independent_formula}\quad\code{uniform_entropy}\quad\code{edge_integral}\quad\code{triangle}\quad\code{boundary}}
+
+\newpage
+\sect{04}{改变布局，能恢复多少信息？}
+把站点摆放看成实验者可以控制的参数。只测一个布局时，积分会将许多切割混合。允许移动站点后，可以单独测出任意指定的切割。
+
+\claim{定理 3\quad 二点布局与最优稳定性}
+对任意 $A\subseteq V$，将 $A$ 中的站点全部放在 $(0,0)$，将其余站点全部放在 $(0,1)$，记此布局为 $p^A$。则
+\[
+ \G_H(p^A)=C_H(A).
+\]
+设 $H(\varnothing)=K(\varnothing)=0$。对任意 $M\ge0$，下列两条陈述等价：
+\eqbox{\begin{aligned}
+ &|C_H(A)-C_K(A)|\le M &&\text{对所有 }A\subseteq V,\\[-1pt]
+ &\hspace{34mm}\Updownarrow & &\\[-1pt]
+ &|\G_H(p)-\G_K(p)|\le M L_p(V) &&\text{对所有布局 }p.
+\end{aligned}}
+\begin{center}
+\begin{tikzpicture}[x=1cm,y=1cm,every node/.style={font=\small}]
+\draw[thin,ink!55,->] (0,0)--(3,0);
+\draw[thin,ink!55,->] (1,0)--(1,2.7);
+\draw[blue,thick] (1,0)--(1,2.1);
+\fill[blue] (1,0) circle (3pt) node[below] {$A$};
+\fill[blue] (1,2.1) circle (3pt) node[above left] {$A^c$};
+\draw[rust,dashed,thick] (-.3,1.7)--(2.6,.32);
+\node at (2.1,1.7) {$1$};
+\begin{scope}[shift={(5,0)}]
+\draw[->,ink!65] (0,0)--(7.1,0) node[right] {$\theta$};
+\draw[->,ink!65] (0,0)--(0,2.7);
+\fill[light] (0,0) plot[domain=0:6.28318,samples=80] (\x,{2.1*sin(\x*28.64789)}) -- cycle;
+\draw[blue,thick] plot[domain=0:6.28318,samples=80] (\x,{2.1*sin(\x*28.64789)});
+\draw[rust,dashed] (0,2.1)--(3.14159,2.1)--(3.14159,0);
+\node[below] at (0,0) {$0$};
+\node[below] at (3.14159,0) {$\pi/2$};
+\node[below] at (6.28318,0) {$\pi$};
+\node[left] at (0,2.1) {$1$};
+\node at (3.14159,.85) {$\sin\theta$};
+\end{scope}
+\end{tikzpicture}
+\end{center}
+\captext{图 2\quad 二点布局。右图纵轴表示把两点分开的偏移区间长度。曲线下的面积为 2，恰好抵消定义中的 $1/2$。}
+
+\claim{证明}
+二点布局的投影只有 $0$ 与 $\sin\theta$ 两个可能值。区间 $[0,\sin\theta)$ 内的切割读出 $C_H(A)$，区间外读数为零。对 $\theta$ 积分得到第一式。
+
+若切割差至多 $M$，在任意方向上，只有长度为 $w_V(\theta)$ 的偏移区间可能产生差异，积分差的绝对值至多 $M w_V(\theta)$。再积分即得上界。反向对每个非平凡切割取 $p^A$，此时 $L_{p^A}(V)=1$。平凡切割自动满足要求。\hfill$\square$
+
+因此在 $|V|\ge2$ 时，最大切割误差恰等于所有 $L_p(V)=1$ 布局中的最大读数误差。特别地，令 $M=0$ 即得精确的可辨识性结论。
+\src{\code{read_cut}\quad\code{probe_width}\quad\code{distinguish}\quad\code{sharp_bound}}
+
+
+\newpage
+\sect{05}{一个无法由任何布局区分的反例}
+取两个独立公平比特 $U,W$。在同一组三个站点上分别布置两套观测：
+\[
+ X=(U,U,U),\qquad Y=(U,W,U\oplus W).
+\]
+符号 $\oplus$ 表示模二加法。左边三个人拿到同一份消息。右边任意两人看到的比特相互独立，但合起来可以推断第三人的比特。
+
+\begin{center}
+\renewcommand{\arraystretch}{1.12}
+\begin{tabular*}{.86\linewidth}{@{\extracolsep{\fill}}cccc@{}}
+\toprule
+$(U,W)$ & 概率 & 副本 $X$ & 异或 $Y$\\
+\midrule
+$(0,0)$ & $1/4$ & $000$ & $000$\\
+$(0,1)$ & $1/4$ & $000$ & $011$\\
+$(1,0)$ & $1/4$ & $111$ & $101$\\
+$(1,1)$ & $1/4$ & $111$ & $110$\\
+\bottomrule
+\end{tabular*}
+\end{center}
+
+\claim{定理 4\quad 不可辨识性}
+对任意平面布局 $p$，均有 $\G_{H_X}(p)=\G_{H_Y}(p)$，但 $H_X(V)=1$ 且 $H_Y(V)=2$。
+
+\claim{证明}
+对任意非空 $A$，$H_X(A)=1$。对异或系统，单站点均匀取两种值，任意两个站点的值唯一确定四种样本中的一种，故 $H_Y(A)=\min(|A|,2)$。任意非平凡二分都是一站对两站，读数分别为
+\[
+ C_{H_X}(A)=1+1-1=1,\qquad C_{H_Y}(A)=1+2-2=1 .
+\]
+两种平凡切割均返回零。由定理 3 得证。\hfill$\square$
+
+\subh{负权重究竟做了什么？}
+副本系统只有 $a_V=1$ 非零。异或系统中三个二元子集各有权重 $1$，三元集合的权重为 $-1$，其余为零。写 $d_{ij}=\|p_i-p_j\|$，由定理 1 可直接检查
+\[
+ \G_{H_Y}(p)=d_{12}+d_{23}+d_{31}-L_p(V)=L_p(V)=\G_{H_X}(p).
+\]
+每个非平凡切割切开两条边，又切开一个权重为负的三元集合，净值恰好为一。这种抵消是有符号分解的性质，负号不表示存在负熵的独立信源。
+
+\subh{作为广义熵的边界}
+若站点完全独立，各切割互信息都为零，即使联合熵很大。这个量适合度量空间分离下两侧可共享的信息。若还希望区分冗余副本与异或结构，至少需要增加其他观测，例如两个单站点之间的互信息。
+\src{\code{Example.count_parity}\quad\code{Example.copy_H}\quad\code{Example.same_G}\quad\code{Example.different_H}}
+
+\newpage
+\sect{06}{形式化范围与参考文献}
+\subh{从概率样本到实积分}
+证明文件 \code{GeoMI.lean} 采用 Lean 4.19.0 与 mathlib v4.19.0。有限概率空间取正概率支撑 $\Omega$，$q_x>0$ 且 $\sum_x q_x=1$。每个观测用“两个样本给出同一读数”的等价关系 $R$ 表示。代码直接对样本求期望：
+\[
+ m_R(x)=\sum_{y:R(x,y)}q_y,\qquad
+ \HH(R)=\sum_x q_x\,\frac{-\ln m_R(x)}{\ln 2}.
+\]
+同一等价类样本合并后即为香农熵。联合观测取等价关系的交。独立性要求每个子族的联合观测类概率等于各类概率之积。非负性证明先将各样本按共同观测归类，再应用对数不等式，避免对零取对数。
+
+\subh{哪些结论经过机器检查}
+{\small
+\renewcommand{\arraystretch}{1.25}
+\begin{tabular*}{\linewidth}{@{\extracolsep{\fill}}ll@{}}
+\toprule
+结论 & Lean 声明（均位于 \code{GeoMI} 下）\\
+\midrule
+定理 1，任意集合函数及香农熵特例 & \code{signed_formula}，\code{shannon_formula}\\
+定理 2，含独立性到覆盖函数的转换 & \code{source_profile}，\code{independent_formula}\\
+定理 3，恢复公式和双向误差界 & \code{read_cut}，\code{sharp_bound}\\
+定理 4，四样本的反例 & \code{Example.same_G}，\code{Example.different_H}\\
+非负性、可加性和三点几何标定 & \code{G_nonneg}，\code{G_add}，\code{triangle}\\
+\bottomrule
+\end{tabular*}\par}
+形式化主定理以积分宽度定义 $L_p$，使用实数上的勒贝格积分。一般多边形的 \code{boundary} 以切边计数为前提，\code{polygon} 以投影总变差为前提。从任意凸包的边界枚举推出这些前提，本文采用经典平面几何结果 [6]，未在 Lean 中重新建立凸包理论。此处的验证不涉及 OpenAI 手稿的一般张量下界。
+
+\subh{参考文献}
+{\small\setlength{\parskip}{3pt}
+[1] OpenAI. \href{https://github.com/openai/math/blob/main/preprints/Euclidean-geometry-in-the-asymptotic-spectrum-of-tensors-November-24-2026/paper.pdf}{Euclidean geometry in the asymptotic spectrum of tensors}. 2026-11-24.\par
+[2] OpenAI. \href{https://github.com/openai/math/blob/main/preprints/Arithmetic-tensor-geometry-December-11-2026/paper.pdf}{Arithmetic tensor geometry}. 2026-12-11.\par
+[3] C. E. Shannon. \href{https://doi.org/10.1002/j.1538-7305.1948.tb01338.x}{A mathematical theory of communication}. Bell System Technical Journal, 27, 1948.\par
+[4] R. W. Yeung. \href{https://doi.org/10.1109/18.79902}{A new outlook on Shannon's information measures}. IEEE Transactions on Information Theory, 37(3), 466--474, 1991.\par
+[5] C. Chan. \href{https://doi.org/10.3390/e19100545}{Compressed secret key agreement: maximizing multivariate mutual information per bit}. Entropy, 19(10), 545, 2017.\par
+[6] E. Tsukerman and E. Veomett. \href{https://arxiv.org/abs/1604.05815}{A simple proof of Cauchy's surface area formula}. arXiv:1604.05815, 2016.\par}
+\end{document}
+
